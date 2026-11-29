@@ -7,7 +7,8 @@
   "scripts": {
     "capture": "node capture.mjs",
     "boards": "node boards.mjs",
-    "all": "node capture.mjs && node boards.mjs"
+    "all": "node capture.mjs",
+    "page": "node capture.mjs"
   },
   "dependencies": {
     "puppeteer": "^24.43.1"

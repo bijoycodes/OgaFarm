@@ -1,6 +1,6 @@
 {
   "app": "http://localhost:8090",
-  "captured": "2026-11-28T06:46:18.194Z",
+  "captured": "2026-11-29T04:39:03.012Z",
   "screens": [
     {
       "group": "Sign-in & account",
@@ -12,10 +12,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "01-01-welcome--default--day.png",
+      "file": "001-sign-in-account--welcome--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 1
     },
     {
       "group": "Sign-in & account",
@@ -27,10 +28,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "01-01-welcome--default--night.png",
+      "file": "002-sign-in-account--welcome--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 2
     },
     {
       "group": "Sign-in & account",
@@ -42,25 +44,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "01-02-sign-up--default--day.png",
+      "file": "003-sign-in-account--sign-up--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Sign-in & account",
-      "groupIndex": 0,
-      "screenIndex": 1,
-      "title": "Sign up",
-      "version": "V1",
-      "href": "/auth/signup",
-      "state": "Error",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "01-02-sign-up--error--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 3
     },
     {
       "group": "Sign-in & account",
@@ -72,10 +60,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "01-02-sign-up--default--night.png",
+      "file": "004-sign-in-account--sign-up--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 4
+    },
+    {
+      "group": "Sign-in & account",
+      "groupIndex": 0,
+      "screenIndex": 1,
+      "title": "Sign up",
+      "version": "V1",
+      "href": "/auth/signup",
+      "state": "Error",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "005-sign-in-account--sign-up--error--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 5
     },
     {
       "group": "Sign-in & account",
@@ -87,10 +92,11 @@
       "state": "Error",
       "stateIndex": 1,
       "look": "Night",
-      "file": "01-02-sign-up--error--night.png",
+      "file": "006-sign-in-account--sign-up--error--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 6
     },
     {
       "group": "Sign-in & account",
@@ -102,10 +108,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "01-03-confirm-email-one-time--default--day.png",
+      "file": "007-sign-in-account--confirm-email-one-time--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 7
+    },
+    {
+      "group": "Sign-in & account",
+      "groupIndex": 0,
+      "screenIndex": 2,
+      "title": "Confirm email (one time)",
+      "version": "V1",
+      "href": "/auth/confirm-email",
+      "state": "Default",
+      "stateIndex": 0,
+      "look": "Night",
+      "file": "008-sign-in-account--confirm-email-one-time--default--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 8
     },
     {
       "group": "Sign-in & account",
@@ -117,25 +140,11 @@
       "state": "Wrong code",
       "stateIndex": 1,
       "look": "Day",
-      "file": "01-03-confirm-email-one-time--wrong-code--day.png",
+      "file": "009-sign-in-account--confirm-email-one-time--wrong-code--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Sign-in & account",
-      "groupIndex": 0,
-      "screenIndex": 2,
-      "title": "Confirm email (one time)",
-      "version": "V1",
-      "href": "/auth/confirm-email",
-      "state": "Default",
-      "stateIndex": 0,
-      "look": "Night",
-      "file": "01-03-confirm-email-one-time--default--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 9
     },
     {
       "group": "Sign-in & account",
@@ -147,10 +156,11 @@
       "state": "Wrong code",
       "stateIndex": 1,
       "look": "Night",
-      "file": "01-03-confirm-email-one-time--wrong-code--night.png",
+      "file": "010-sign-in-account--confirm-email-one-time--wrong-code--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 10
     },
     {
       "group": "Sign-in & account",
@@ -162,10 +172,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "01-04-sign-in--default--day.png",
+      "file": "011-sign-in-account--sign-in--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 11
+    },
+    {
+      "group": "Sign-in & account",
+      "groupIndex": 0,
+      "screenIndex": 3,
+      "title": "Sign in",
+      "version": "V1",
+      "href": "/auth/signin",
+      "state": "Default",
+      "stateIndex": 0,
+      "look": "Night",
+      "file": "012-sign-in-account--sign-in--default--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 12
     },
     {
       "group": "Sign-in & account",
@@ -177,25 +204,11 @@
       "state": "Wrong password",
       "stateIndex": 1,
       "look": "Day",
-      "file": "01-04-sign-in--wrong-password--day.png",
+      "file": "013-sign-in-account--sign-in--wrong-password--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Sign-in & account",
-      "groupIndex": 0,
-      "screenIndex": 3,
-      "title": "Sign in",
-      "version": "V1",
-      "href": "/auth/signin",
-      "state": "Default",
-      "stateIndex": 0,
-      "look": "Night",
-      "file": "01-04-sign-in--default--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 13
     },
     {
       "group": "Sign-in & account",
@@ -207,10 +220,11 @@
       "state": "Wrong password",
       "stateIndex": 1,
       "look": "Night",
-      "file": "01-04-sign-in--wrong-password--night.png",
+      "file": "014-sign-in-account--sign-in--wrong-password--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 14
     },
     {
       "group": "Sign-in & account",
@@ -222,25 +236,11 @@
       "state": "Email",
       "stateIndex": 0,
       "look": "Day",
-      "file": "01-05-forgot-password--email--day.png",
+      "file": "015-sign-in-account--forgot-password--email--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Sign-in & account",
-      "groupIndex": 0,
-      "screenIndex": 4,
-      "title": "Forgot password",
-      "version": "V1",
-      "href": "/auth/forgot-password",
-      "state": "Reset",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "01-05-forgot-password--reset--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 15
     },
     {
       "group": "Sign-in & account",
@@ -252,10 +252,27 @@
       "state": "Email",
       "stateIndex": 0,
       "look": "Night",
-      "file": "01-05-forgot-password--email--night.png",
+      "file": "016-sign-in-account--forgot-password--email--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 16
+    },
+    {
+      "group": "Sign-in & account",
+      "groupIndex": 0,
+      "screenIndex": 4,
+      "title": "Forgot password",
+      "version": "V1",
+      "href": "/auth/forgot-password",
+      "state": "Reset",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "017-sign-in-account--forgot-password--reset--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 17
     },
     {
       "group": "Sign-in & account",
@@ -267,10 +284,11 @@
       "state": "Reset",
       "stateIndex": 1,
       "look": "Night",
-      "file": "01-05-forgot-password--reset--night.png",
+      "file": "018-sign-in-account--forgot-password--reset--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 18
     },
     {
       "group": "Sign-in & account",
@@ -282,10 +300,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "01-06-account-and-settings-all-roles--default--day.png",
+      "file": "019-sign-in-account--account-and-settings-all-roles--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 19
     },
     {
       "group": "Sign-in & account",
@@ -297,10 +316,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "01-06-account-and-settings-all-roles--default--night.png",
+      "file": "020-sign-in-account--account-and-settings-all-roles--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 20
     },
     {
       "group": "Sign-in & account",
@@ -312,10 +332,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "01-07-avatar-menu-sheet--default--day.png",
+      "file": "021-sign-in-account--avatar-menu-sheet--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 21
     },
     {
       "group": "Sign-in & account",
@@ -327,10 +348,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "01-07-avatar-menu-sheet--default--night.png",
+      "file": "022-sign-in-account--avatar-menu-sheet--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 22
     },
     {
       "group": "Buyer",
@@ -342,10 +364,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-01-browse-produce--default--day.png",
+      "file": "023-buyer--browse-produce--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 23
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 0,
+      "title": "Browse produce",
+      "version": "V1",
+      "href": "/buyer/browse",
+      "state": "Default",
+      "stateIndex": 0,
+      "look": "Night",
+      "file": "024-buyer--browse-produce--default--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 24
     },
     {
       "group": "Buyer",
@@ -357,10 +396,27 @@
       "state": "Loading",
       "stateIndex": 1,
       "look": "Day",
-      "file": "02-01-browse-produce--loading--day.png",
+      "file": "025-buyer--browse-produce--loading--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 25
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 0,
+      "title": "Browse produce",
+      "version": "V1",
+      "href": "/buyer/browse",
+      "state": "Loading",
+      "stateIndex": 1,
+      "look": "Night",
+      "file": "026-buyer--browse-produce--loading--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 26
     },
     {
       "group": "Buyer",
@@ -372,10 +428,27 @@
       "state": "Empty",
       "stateIndex": 2,
       "look": "Day",
-      "file": "02-01-browse-produce--empty--day.png",
+      "file": "027-buyer--browse-produce--empty--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 27
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 0,
+      "title": "Browse produce",
+      "version": "V1",
+      "href": "/buyer/browse",
+      "state": "Empty",
+      "stateIndex": 2,
+      "look": "Night",
+      "file": "028-buyer--browse-produce--empty--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 28
     },
     {
       "group": "Buyer",
@@ -387,55 +460,11 @@
       "state": "Error",
       "stateIndex": 3,
       "look": "Day",
-      "file": "02-01-browse-produce--error--day.png",
+      "file": "029-buyer--browse-produce--error--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 0,
-      "title": "Browse produce",
-      "version": "V1",
-      "href": "/buyer/browse",
-      "state": "Default",
-      "stateIndex": 0,
-      "look": "Night",
-      "file": "02-01-browse-produce--default--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 0,
-      "title": "Browse produce",
-      "version": "V1",
-      "href": "/buyer/browse",
-      "state": "Loading",
-      "stateIndex": 1,
-      "look": "Night",
-      "file": "02-01-browse-produce--loading--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 0,
-      "title": "Browse produce",
-      "version": "V1",
-      "href": "/buyer/browse",
-      "state": "Empty",
-      "stateIndex": 2,
-      "look": "Night",
-      "file": "02-01-browse-produce--empty--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 29
     },
     {
       "group": "Buyer",
@@ -447,10 +476,11 @@
       "state": "Error",
       "stateIndex": 3,
       "look": "Night",
-      "file": "02-01-browse-produce--error--night.png",
+      "file": "030-buyer--browse-produce--error--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 30
     },
     {
       "group": "Buyer",
@@ -462,10 +492,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-02-filters-sheet--default--day.png",
+      "file": "031-buyer--filters-sheet--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 31
     },
     {
       "group": "Buyer",
@@ -477,10 +508,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-02-filters-sheet--default--night.png",
+      "file": "032-buyer--filters-sheet--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 32
     },
     {
       "group": "Buyer",
@@ -492,25 +524,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-03-product--default--day.png",
+      "file": "033-buyer--product--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 2,
-      "title": "Product",
-      "version": "V1",
-      "href": "/buyer/product",
-      "state": "Sold out",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-03-product--sold-out--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 33
     },
     {
       "group": "Buyer",
@@ -522,10 +540,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-03-product--default--night.png",
+      "file": "034-buyer--product--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 34
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 2,
+      "title": "Product",
+      "version": "V1",
+      "href": "/buyer/product",
+      "state": "Sold out",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "035-buyer--product--sold-out--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 35
     },
     {
       "group": "Buyer",
@@ -537,10 +572,11 @@
       "state": "Sold out",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-03-product--sold-out--night.png",
+      "file": "036-buyer--product--sold-out--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 36
     },
     {
       "group": "Buyer",
@@ -552,10 +588,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-04-farm-storefront--default--day.png",
+      "file": "037-buyer--farm-storefront--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 37
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 3,
+      "title": "Farm storefront",
+      "version": "V1",
+      "href": "/buyer/storefront",
+      "state": "Default",
+      "stateIndex": 0,
+      "look": "Night",
+      "file": "038-buyer--farm-storefront--default--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 38
     },
     {
       "group": "Buyer",
@@ -567,25 +620,11 @@
       "state": "Loading",
       "stateIndex": 1,
       "look": "Day",
-      "file": "02-04-farm-storefront--loading--day.png",
+      "file": "039-buyer--farm-storefront--loading--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 3,
-      "title": "Farm storefront",
-      "version": "V1",
-      "href": "/buyer/storefront",
-      "state": "Default",
-      "stateIndex": 0,
-      "look": "Night",
-      "file": "02-04-farm-storefront--default--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 39
     },
     {
       "group": "Buyer",
@@ -597,10 +636,11 @@
       "state": "Loading",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-04-farm-storefront--loading--night.png",
+      "file": "040-buyer--farm-storefront--loading--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 40
     },
     {
       "group": "Buyer",
@@ -612,40 +652,11 @@
       "state": "Pickup",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-05-checkout-pickup-or-delivery--pickup--day.png",
+      "file": "041-buyer--checkout-pickup-or-delivery--pickup--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 4,
-      "title": "Checkout (pickup or delivery)",
-      "version": "V2",
-      "href": "/buyer/checkout",
-      "state": "Delivery",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-05-checkout-pickup-or-delivery--delivery--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 4,
-      "title": "Checkout (pickup or delivery)",
-      "version": "V2",
-      "href": "/buyer/checkout",
-      "state": "Price changed",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "02-05-checkout-pickup-or-delivery--price-changed--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 41
     },
     {
       "group": "Buyer",
@@ -657,10 +668,27 @@
       "state": "Pickup",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-05-checkout-pickup-or-delivery--pickup--night.png",
+      "file": "042-buyer--checkout-pickup-or-delivery--pickup--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 42
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 4,
+      "title": "Checkout (pickup or delivery)",
+      "version": "V2",
+      "href": "/buyer/checkout",
+      "state": "Delivery",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "043-buyer--checkout-pickup-or-delivery--delivery--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 43
     },
     {
       "group": "Buyer",
@@ -672,10 +700,27 @@
       "state": "Delivery",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-05-checkout-pickup-or-delivery--delivery--night.png",
+      "file": "044-buyer--checkout-pickup-or-delivery--delivery--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 44
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 4,
+      "title": "Checkout (pickup or delivery)",
+      "version": "V2",
+      "href": "/buyer/checkout",
+      "state": "Price changed",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "045-buyer--checkout-pickup-or-delivery--price-changed--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 45
     },
     {
       "group": "Buyer",
@@ -687,10 +732,11 @@
       "state": "Price changed",
       "stateIndex": 2,
       "look": "Night",
-      "file": "02-05-checkout-pickup-or-delivery--price-changed--night.png",
+      "file": "046-buyer--checkout-pickup-or-delivery--price-changed--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 46
     },
     {
       "group": "Buyer",
@@ -702,25 +748,11 @@
       "state": "Waiting",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-06-delivery-quotes--waiting--day.png",
+      "file": "047-buyer--delivery-quotes--waiting--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 5,
-      "title": "Delivery quotes",
-      "version": "V2",
-      "href": "/buyer/quotes",
-      "state": "Ready",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-06-delivery-quotes--ready--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 47
     },
     {
       "group": "Buyer",
@@ -732,10 +764,27 @@
       "state": "Waiting",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-06-delivery-quotes--waiting--night.png",
+      "file": "048-buyer--delivery-quotes--waiting--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 48
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 5,
+      "title": "Delivery quotes",
+      "version": "V2",
+      "href": "/buyer/quotes",
+      "state": "Ready",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "049-buyer--delivery-quotes--ready--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 49
     },
     {
       "group": "Buyer",
@@ -747,10 +796,11 @@
       "state": "Ready",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-06-delivery-quotes--ready--night.png",
+      "file": "050-buyer--delivery-quotes--ready--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 50
     },
     {
       "group": "Buyer",
@@ -762,85 +812,11 @@
       "state": "Driver assigned",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-07-order-status-and-tracking--driver-assigned--day.png",
+      "file": "051-buyer--order-status-and-tracking--driver-assigned--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 6,
-      "title": "Order status and tracking",
-      "version": "V2",
-      "href": "/buyer/order",
-      "state": "In transit",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-07-order-status-and-tracking--in-transit--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 6,
-      "title": "Order status and tracking",
-      "version": "V2",
-      "href": "/buyer/order",
-      "state": "Delivered",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "02-07-order-status-and-tracking--delivered--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 6,
-      "title": "Order status and tracking",
-      "version": "V2",
-      "href": "/buyer/order",
-      "state": "Pickup order",
-      "stateIndex": 3,
-      "look": "Day",
-      "file": "02-07-order-status-and-tracking--pickup-order--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 6,
-      "title": "Order status and tracking",
-      "version": "V2",
-      "href": "/buyer/order",
-      "state": "Confirming",
-      "stateIndex": 4,
-      "look": "Day",
-      "file": "02-07-order-status-and-tracking--confirming--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 6,
-      "title": "Order status and tracking",
-      "version": "V2",
-      "href": "/buyer/order",
-      "state": "Failed",
-      "stateIndex": 5,
-      "look": "Day",
-      "file": "02-07-order-status-and-tracking--failed--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 51
     },
     {
       "group": "Buyer",
@@ -852,10 +828,27 @@
       "state": "Driver assigned",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-07-order-status-and-tracking--driver-assigned--night.png",
+      "file": "052-buyer--order-status-and-tracking--driver-assigned--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 52
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 6,
+      "title": "Order status and tracking",
+      "version": "V2",
+      "href": "/buyer/order",
+      "state": "In transit",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "053-buyer--order-status-and-tracking--in-transit--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 53
     },
     {
       "group": "Buyer",
@@ -867,10 +860,27 @@
       "state": "In transit",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-07-order-status-and-tracking--in-transit--night.png",
+      "file": "054-buyer--order-status-and-tracking--in-transit--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 54
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 6,
+      "title": "Order status and tracking",
+      "version": "V2",
+      "href": "/buyer/order",
+      "state": "Delivered",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "055-buyer--order-status-and-tracking--delivered--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 55
     },
     {
       "group": "Buyer",
@@ -882,10 +892,27 @@
       "state": "Delivered",
       "stateIndex": 2,
       "look": "Night",
-      "file": "02-07-order-status-and-tracking--delivered--night.png",
+      "file": "056-buyer--order-status-and-tracking--delivered--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 56
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 6,
+      "title": "Order status and tracking",
+      "version": "V2",
+      "href": "/buyer/order",
+      "state": "Pickup order",
+      "stateIndex": 3,
+      "look": "Day",
+      "file": "057-buyer--order-status-and-tracking--pickup-order--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 57
     },
     {
       "group": "Buyer",
@@ -897,10 +924,27 @@
       "state": "Pickup order",
       "stateIndex": 3,
       "look": "Night",
-      "file": "02-07-order-status-and-tracking--pickup-order--night.png",
+      "file": "058-buyer--order-status-and-tracking--pickup-order--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 58
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 6,
+      "title": "Order status and tracking",
+      "version": "V2",
+      "href": "/buyer/order",
+      "state": "Confirming",
+      "stateIndex": 4,
+      "look": "Day",
+      "file": "059-buyer--order-status-and-tracking--confirming--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 59
     },
     {
       "group": "Buyer",
@@ -912,10 +956,27 @@
       "state": "Confirming",
       "stateIndex": 4,
       "look": "Night",
-      "file": "02-07-order-status-and-tracking--confirming--night.png",
+      "file": "060-buyer--order-status-and-tracking--confirming--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 60
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 6,
+      "title": "Order status and tracking",
+      "version": "V2",
+      "href": "/buyer/order",
+      "state": "Failed",
+      "stateIndex": 5,
+      "look": "Day",
+      "file": "061-buyer--order-status-and-tracking--failed--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 61
     },
     {
       "group": "Buyer",
@@ -927,10 +988,11 @@
       "state": "Failed",
       "stateIndex": 5,
       "look": "Night",
-      "file": "02-07-order-status-and-tracking--failed--night.png",
+      "file": "062-buyer--order-status-and-tracking--failed--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 62
     },
     {
       "group": "Buyer",
@@ -942,25 +1004,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-08-check-your-order-at-delivery--default--day.png",
+      "file": "063-buyer--check-your-order-at-delivery--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 7,
-      "title": "Check your order at delivery",
-      "version": "V2",
-      "href": "/buyer/receive",
-      "state": "Issue",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-08-check-your-order-at-delivery--issue--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 63
     },
     {
       "group": "Buyer",
@@ -972,10 +1020,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-08-check-your-order-at-delivery--default--night.png",
+      "file": "064-buyer--check-your-order-at-delivery--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 64
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 7,
+      "title": "Check your order at delivery",
+      "version": "V2",
+      "href": "/buyer/receive",
+      "state": "Issue",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "065-buyer--check-your-order-at-delivery--issue--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 65
     },
     {
       "group": "Buyer",
@@ -987,10 +1052,11 @@
       "state": "Issue",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-08-check-your-order-at-delivery--issue--night.png",
+      "file": "066-buyer--check-your-order-at-delivery--issue--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 66
     },
     {
       "group": "Buyer",
@@ -1002,40 +1068,11 @@
       "state": "Open",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-09-dispute-case--open--day.png",
+      "file": "067-buyer--dispute-case--open--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 8,
-      "title": "Dispute case",
-      "version": "V2",
-      "href": "/buyer/dispute",
-      "state": "Under review",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-09-dispute-case--under-review--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 8,
-      "title": "Dispute case",
-      "version": "V2",
-      "href": "/buyer/dispute",
-      "state": "Resolved",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "02-09-dispute-case--resolved--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 67
     },
     {
       "group": "Buyer",
@@ -1047,10 +1084,27 @@
       "state": "Open",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-09-dispute-case--open--night.png",
+      "file": "068-buyer--dispute-case--open--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 68
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 8,
+      "title": "Dispute case",
+      "version": "V2",
+      "href": "/buyer/dispute",
+      "state": "Under review",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "069-buyer--dispute-case--under-review--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 69
     },
     {
       "group": "Buyer",
@@ -1062,10 +1116,27 @@
       "state": "Under review",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-09-dispute-case--under-review--night.png",
+      "file": "070-buyer--dispute-case--under-review--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 70
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 8,
+      "title": "Dispute case",
+      "version": "V2",
+      "href": "/buyer/dispute",
+      "state": "Resolved",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "071-buyer--dispute-case--resolved--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 71
     },
     {
       "group": "Buyer",
@@ -1077,10 +1148,11 @@
       "state": "Resolved",
       "stateIndex": 2,
       "look": "Night",
-      "file": "02-09-dispute-case--resolved--night.png",
+      "file": "072-buyer--dispute-case--resolved--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 72
     },
     {
       "group": "Buyer",
@@ -1092,25 +1164,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-10-leave-a-review--default--day.png",
+      "file": "073-buyer--leave-a-review--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 9,
-      "title": "Leave a review",
-      "version": "V2",
-      "href": "/buyer/review",
-      "state": "Submitted",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-10-leave-a-review--submitted--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 73
     },
     {
       "group": "Buyer",
@@ -1122,10 +1180,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-10-leave-a-review--default--night.png",
+      "file": "074-buyer--leave-a-review--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 74
     },
     {
       "group": "Buyer",
@@ -1136,11 +1195,28 @@
       "href": "/buyer/review",
       "state": "Submitted",
       "stateIndex": 1,
-      "look": "Night",
-      "file": "02-10-leave-a-review--submitted--night.png",
+      "look": "Day",
+      "file": "075-buyer--leave-a-review--submitted--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 75
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 9,
+      "title": "Leave a review",
+      "version": "V2",
+      "href": "/buyer/review",
+      "state": "Submitted",
+      "stateIndex": 1,
+      "look": "Night",
+      "file": "076-buyer--leave-a-review--submitted--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 76
     },
     {
       "group": "Buyer",
@@ -1152,25 +1228,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-11-my-orders--default--day.png",
+      "file": "077-buyer--my-orders--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 10,
-      "title": "My orders",
-      "version": "V1",
-      "href": "/buyer/orders",
-      "state": "Empty",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-11-my-orders--empty--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 77
     },
     {
       "group": "Buyer",
@@ -1182,10 +1244,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-11-my-orders--default--night.png",
+      "file": "078-buyer--my-orders--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 78
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 10,
+      "title": "My orders",
+      "version": "V1",
+      "href": "/buyer/orders",
+      "state": "Empty",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "079-buyer--my-orders--empty--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 79
     },
     {
       "group": "Buyer",
@@ -1197,10 +1276,11 @@
       "state": "Empty",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-11-my-orders--empty--night.png",
+      "file": "080-buyer--my-orders--empty--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 80
     },
     {
       "group": "Buyer",
@@ -1212,25 +1292,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-12-notifications--default--day.png",
+      "file": "081-buyer--notifications--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 11,
-      "title": "Notifications",
-      "version": "V1",
-      "href": "/buyer/alerts",
-      "state": "Empty",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-12-notifications--empty--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 81
     },
     {
       "group": "Buyer",
@@ -1242,10 +1308,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-12-notifications--default--night.png",
+      "file": "082-buyer--notifications--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 82
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 11,
+      "title": "Notifications",
+      "version": "V1",
+      "href": "/buyer/alerts",
+      "state": "Empty",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "083-buyer--notifications--empty--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 83
     },
     {
       "group": "Buyer",
@@ -1257,10 +1340,11 @@
       "state": "Empty",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-12-notifications--empty--night.png",
+      "file": "084-buyer--notifications--empty--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 84
     },
     {
       "group": "Buyer",
@@ -1272,25 +1356,11 @@
       "state": "Choose",
       "stateIndex": 0,
       "look": "Day",
-      "file": "02-13-add-another-role--choose--day.png",
+      "file": "085-buyer--add-another-role--choose--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Buyer",
-      "groupIndex": 1,
-      "screenIndex": 12,
-      "title": "Add another role",
-      "version": "V1",
-      "href": "/buyer/add-role",
-      "state": "Farmer added",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "02-13-add-another-role--farmer-added--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 85
     },
     {
       "group": "Buyer",
@@ -1302,10 +1372,27 @@
       "state": "Choose",
       "stateIndex": 0,
       "look": "Night",
-      "file": "02-13-add-another-role--choose--night.png",
+      "file": "086-buyer--add-another-role--choose--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 86
+    },
+    {
+      "group": "Buyer",
+      "groupIndex": 1,
+      "screenIndex": 12,
+      "title": "Add another role",
+      "version": "V1",
+      "href": "/buyer/add-role",
+      "state": "Farmer added",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "087-buyer--add-another-role--farmer-added--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 87
     },
     {
       "group": "Buyer",
@@ -1317,10 +1404,11 @@
       "state": "Farmer added",
       "stateIndex": 1,
       "look": "Night",
-      "file": "02-13-add-another-role--farmer-added--night.png",
+      "file": "088-buyer--add-another-role--farmer-added--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 88
     },
     {
       "group": "Farmer",
@@ -1332,55 +1420,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-01-dashboard--default--day.png",
+      "file": "089-farmer--dashboard--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 0,
-      "title": "Dashboard",
-      "version": "V1",
-      "href": "/farmer/home",
-      "state": "New account",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-01-dashboard--new-account--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 0,
-      "title": "Dashboard",
-      "version": "V1",
-      "href": "/farmer/home",
-      "state": "Unverified",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "03-01-dashboard--unverified--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 0,
-      "title": "Dashboard",
-      "version": "V1",
-      "href": "/farmer/home",
-      "state": "Expired",
-      "stateIndex": 3,
-      "look": "Day",
-      "file": "03-01-dashboard--expired--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 89
     },
     {
       "group": "Farmer",
@@ -1392,10 +1436,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-01-dashboard--default--night.png",
+      "file": "090-farmer--dashboard--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 90
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 0,
+      "title": "Dashboard",
+      "version": "V1",
+      "href": "/farmer/home",
+      "state": "New account",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "091-farmer--dashboard--new-account--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 91
     },
     {
       "group": "Farmer",
@@ -1407,10 +1468,27 @@
       "state": "New account",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-01-dashboard--new-account--night.png",
+      "file": "092-farmer--dashboard--new-account--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 92
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 0,
+      "title": "Dashboard",
+      "version": "V1",
+      "href": "/farmer/home",
+      "state": "Unverified",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "093-farmer--dashboard--unverified--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 93
     },
     {
       "group": "Farmer",
@@ -1422,10 +1500,27 @@
       "state": "Unverified",
       "stateIndex": 2,
       "look": "Night",
-      "file": "03-01-dashboard--unverified--night.png",
+      "file": "094-farmer--dashboard--unverified--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 94
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 0,
+      "title": "Dashboard",
+      "version": "V1",
+      "href": "/farmer/home",
+      "state": "Expired",
+      "stateIndex": 3,
+      "look": "Day",
+      "file": "095-farmer--dashboard--expired--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 95
     },
     {
       "group": "Farmer",
@@ -1437,10 +1532,11 @@
       "state": "Expired",
       "stateIndex": 3,
       "look": "Night",
-      "file": "03-01-dashboard--expired--night.png",
+      "file": "096-farmer--dashboard--expired--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 96
     },
     {
       "group": "Farmer",
@@ -1452,10 +1548,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-02-choose-a-plan--default--day.png",
+      "file": "097-farmer--choose-a-plan--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 97
     },
     {
       "group": "Farmer",
@@ -1467,10 +1564,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-02-choose-a-plan--default--night.png",
+      "file": "098-farmer--choose-a-plan--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 98
     },
     {
       "group": "Farmer",
@@ -1482,40 +1580,11 @@
       "state": "Pending",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-03-payment-status--pending--day.png",
+      "file": "099-farmer--payment-status--pending--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 2,
-      "title": "Payment status",
-      "version": "V1",
-      "href": "/farmer/payment",
-      "state": "Active",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-03-payment-status--active--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 2,
-      "title": "Payment status",
-      "version": "V1",
-      "href": "/farmer/payment",
-      "state": "Failed",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "03-03-payment-status--failed--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 99
     },
     {
       "group": "Farmer",
@@ -1527,10 +1596,27 @@
       "state": "Pending",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-03-payment-status--pending--night.png",
+      "file": "100-farmer--payment-status--pending--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 100
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 2,
+      "title": "Payment status",
+      "version": "V1",
+      "href": "/farmer/payment",
+      "state": "Active",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "101-farmer--payment-status--active--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 101
     },
     {
       "group": "Farmer",
@@ -1542,10 +1628,27 @@
       "state": "Active",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-03-payment-status--active--night.png",
+      "file": "102-farmer--payment-status--active--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 102
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 2,
+      "title": "Payment status",
+      "version": "V1",
+      "href": "/farmer/payment",
+      "state": "Failed",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "103-farmer--payment-status--failed--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 103
     },
     {
       "group": "Farmer",
@@ -1557,10 +1660,11 @@
       "state": "Failed",
       "stateIndex": 2,
       "look": "Night",
-      "file": "03-03-payment-status--failed--night.png",
+      "file": "104-farmer--payment-status--failed--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 104
     },
     {
       "group": "Farmer",
@@ -1572,25 +1676,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-04-verify-your-farm--default--day.png",
+      "file": "105-farmer--verify-your-farm--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 3,
-      "title": "Verify your farm",
-      "version": "V1",
-      "href": "/farmer/verification",
-      "state": "Submitted",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-04-verify-your-farm--submitted--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 105
     },
     {
       "group": "Farmer",
@@ -1602,10 +1692,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-04-verify-your-farm--default--night.png",
+      "file": "106-farmer--verify-your-farm--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 106
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 3,
+      "title": "Verify your farm",
+      "version": "V1",
+      "href": "/farmer/verification",
+      "state": "Submitted",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "107-farmer--verify-your-farm--submitted--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 107
     },
     {
       "group": "Farmer",
@@ -1617,10 +1724,11 @@
       "state": "Submitted",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-04-verify-your-farm--submitted--night.png",
+      "file": "108-farmer--verify-your-farm--submitted--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 108
     },
     {
       "group": "Farmer",
@@ -1632,10 +1740,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-05-my-farm--default--day.png",
+      "file": "109-farmer--my-farm--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 109
     },
     {
       "group": "Farmer",
@@ -1647,10 +1756,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-05-my-farm--default--night.png",
+      "file": "110-farmer--my-farm--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 110
     },
     {
       "group": "Farmer",
@@ -1662,25 +1772,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-06-storefront-editor--default--day.png",
+      "file": "111-farmer--storefront-editor--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 5,
-      "title": "Storefront editor",
-      "version": "V1",
-      "href": "/farmer/storefront-editor",
-      "state": "Slug taken",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-06-storefront-editor--slug-taken--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 111
     },
     {
       "group": "Farmer",
@@ -1692,10 +1788,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-06-storefront-editor--default--night.png",
+      "file": "112-farmer--storefront-editor--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 112
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 5,
+      "title": "Storefront editor",
+      "version": "V1",
+      "href": "/farmer/storefront-editor",
+      "state": "Slug taken",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "113-farmer--storefront-editor--slug-taken--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 113
     },
     {
       "group": "Farmer",
@@ -1707,10 +1820,11 @@
       "state": "Slug taken",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-06-storefront-editor--slug-taken--night.png",
+      "file": "114-farmer--storefront-editor--slug-taken--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 114
     },
     {
       "group": "Farmer",
@@ -1722,10 +1836,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-07-listings--default--day.png",
+      "file": "115-farmer--listings--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 115
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 6,
+      "title": "Listings",
+      "version": "V1",
+      "href": "/farmer/listings",
+      "state": "Default",
+      "stateIndex": 0,
+      "look": "Night",
+      "file": "116-farmer--listings--default--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 116
     },
     {
       "group": "Farmer",
@@ -1737,25 +1868,11 @@
       "state": "Empty",
       "stateIndex": 1,
       "look": "Day",
-      "file": "03-07-listings--empty--day.png",
+      "file": "117-farmer--listings--empty--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 6,
-      "title": "Listings",
-      "version": "V1",
-      "href": "/farmer/listings",
-      "state": "Default",
-      "stateIndex": 0,
-      "look": "Night",
-      "file": "03-07-listings--default--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 117
     },
     {
       "group": "Farmer",
@@ -1767,10 +1884,11 @@
       "state": "Empty",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-07-listings--empty--night.png",
+      "file": "118-farmer--listings--empty--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 118
     },
     {
       "group": "Farmer",
@@ -1782,25 +1900,11 @@
       "state": "Add",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-08-add-or-edit-product--add--day.png",
+      "file": "119-farmer--add-or-edit-product--add--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 7,
-      "title": "Add or edit product",
-      "version": "V1",
-      "href": "/farmer/product-form",
-      "state": "Edit",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-08-add-or-edit-product--edit--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 119
     },
     {
       "group": "Farmer",
@@ -1812,10 +1916,27 @@
       "state": "Add",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-08-add-or-edit-product--add--night.png",
+      "file": "120-farmer--add-or-edit-product--add--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 120
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 7,
+      "title": "Add or edit product",
+      "version": "V1",
+      "href": "/farmer/product-form",
+      "state": "Edit",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "121-farmer--add-or-edit-product--edit--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 121
     },
     {
       "group": "Farmer",
@@ -1827,10 +1948,11 @@
       "state": "Edit",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-08-add-or-edit-product--edit--night.png",
+      "file": "122-farmer--add-or-edit-product--edit--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 122
     },
     {
       "group": "Farmer",
@@ -1842,10 +1964,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-09-update-stock-sheet--default--day.png",
+      "file": "123-farmer--update-stock-sheet--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 123
     },
     {
       "group": "Farmer",
@@ -1857,10 +1980,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-09-update-stock-sheet--default--night.png",
+      "file": "124-farmer--update-stock-sheet--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 124
     },
     {
       "group": "Farmer",
@@ -1872,25 +1996,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-10-orders--default--day.png",
+      "file": "125-farmer--orders--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 9,
-      "title": "Orders",
-      "version": "V1",
-      "href": "/farmer/orders",
-      "state": "Empty",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-10-orders--empty--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 125
     },
     {
       "group": "Farmer",
@@ -1902,10 +2012,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-10-orders--default--night.png",
+      "file": "126-farmer--orders--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 126
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 9,
+      "title": "Orders",
+      "version": "V1",
+      "href": "/farmer/orders",
+      "state": "Empty",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "127-farmer--orders--empty--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 127
     },
     {
       "group": "Farmer",
@@ -1917,10 +2044,11 @@
       "state": "Empty",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-10-orders--empty--night.png",
+      "file": "128-farmer--orders--empty--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 128
     },
     {
       "group": "Farmer",
@@ -1932,55 +2060,11 @@
       "state": "Pickup · new",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-11-order-detail-pickup-and-delivery--pickup-new--day.png",
+      "file": "129-farmer--order-detail-pickup-and-delivery--pickup-new--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 10,
-      "title": "Order detail (pickup and delivery)",
-      "version": "V2",
-      "href": "/farmer/order",
-      "state": "Pickup · ready",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-11-order-detail-pickup-and-delivery--pickup-ready--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 10,
-      "title": "Order detail (pickup and delivery)",
-      "version": "V2",
-      "href": "/farmer/order",
-      "state": "Delivery · assigned",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "03-11-order-detail-pickup-and-delivery--delivery-assigned--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 10,
-      "title": "Order detail (pickup and delivery)",
-      "version": "V2",
-      "href": "/farmer/order",
-      "state": "Delivery · handed over",
-      "stateIndex": 3,
-      "look": "Day",
-      "file": "03-11-order-detail-pickup-and-delivery--delivery-handed-over--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 129
     },
     {
       "group": "Farmer",
@@ -1992,10 +2076,27 @@
       "state": "Pickup · new",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-11-order-detail-pickup-and-delivery--pickup-new--night.png",
+      "file": "130-farmer--order-detail-pickup-and-delivery--pickup-new--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 130
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 10,
+      "title": "Order detail (pickup and delivery)",
+      "version": "V2",
+      "href": "/farmer/order",
+      "state": "Pickup · ready",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "131-farmer--order-detail-pickup-and-delivery--pickup-ready--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 131
     },
     {
       "group": "Farmer",
@@ -2007,10 +2108,27 @@
       "state": "Pickup · ready",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-11-order-detail-pickup-and-delivery--pickup-ready--night.png",
+      "file": "132-farmer--order-detail-pickup-and-delivery--pickup-ready--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 132
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 10,
+      "title": "Order detail (pickup and delivery)",
+      "version": "V2",
+      "href": "/farmer/order",
+      "state": "Delivery · assigned",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "133-farmer--order-detail-pickup-and-delivery--delivery-assigned--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 133
     },
     {
       "group": "Farmer",
@@ -2022,10 +2140,27 @@
       "state": "Delivery · assigned",
       "stateIndex": 2,
       "look": "Night",
-      "file": "03-11-order-detail-pickup-and-delivery--delivery-assigned--night.png",
+      "file": "134-farmer--order-detail-pickup-and-delivery--delivery-assigned--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 134
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 10,
+      "title": "Order detail (pickup and delivery)",
+      "version": "V2",
+      "href": "/farmer/order",
+      "state": "Delivery · handed over",
+      "stateIndex": 3,
+      "look": "Day",
+      "file": "135-farmer--order-detail-pickup-and-delivery--delivery-handed-over--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 135
     },
     {
       "group": "Farmer",
@@ -2037,10 +2172,11 @@
       "state": "Delivery · handed over",
       "stateIndex": 3,
       "look": "Night",
-      "file": "03-11-order-detail-pickup-and-delivery--delivery-handed-over--night.png",
+      "file": "136-farmer--order-detail-pickup-and-delivery--delivery-handed-over--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 136
     },
     {
       "group": "Farmer",
@@ -2052,25 +2188,11 @@
       "state": "Active",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-12-subscription--active--day.png",
+      "file": "137-farmer--subscription--active--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 11,
-      "title": "Subscription",
-      "version": "V1",
-      "href": "/farmer/subscription",
-      "state": "Expiring",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-12-subscription--expiring--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 137
     },
     {
       "group": "Farmer",
@@ -2082,10 +2204,27 @@
       "state": "Active",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-12-subscription--active--night.png",
+      "file": "138-farmer--subscription--active--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 138
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 11,
+      "title": "Subscription",
+      "version": "V1",
+      "href": "/farmer/subscription",
+      "state": "Expiring",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "139-farmer--subscription--expiring--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 139
     },
     {
       "group": "Farmer",
@@ -2097,10 +2236,11 @@
       "state": "Expiring",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-12-subscription--expiring--night.png",
+      "file": "140-farmer--subscription--expiring--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 140
     },
     {
       "group": "Farmer",
@@ -2112,10 +2252,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-13-reviews--default--day.png",
+      "file": "141-farmer--reviews--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 141
     },
     {
       "group": "Farmer",
@@ -2127,10 +2268,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-13-reviews--default--night.png",
+      "file": "142-farmer--reviews--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 142
     },
     {
       "group": "Farmer",
@@ -2142,10 +2284,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-14-ask-us-to-check-a-review--default--day.png",
+      "file": "143-farmer--ask-us-to-check-a-review--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 143
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 13,
+      "title": "Ask us to check a review",
+      "version": "V2",
+      "href": "/farmer/review-appeal",
+      "state": "Default",
+      "stateIndex": 0,
+      "look": "Night",
+      "file": "144-farmer--ask-us-to-check-a-review--default--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 144
     },
     {
       "group": "Farmer",
@@ -2157,25 +2316,11 @@
       "state": "Submitted",
       "stateIndex": 1,
       "look": "Day",
-      "file": "03-14-ask-us-to-check-a-review--submitted--day.png",
+      "file": "145-farmer--ask-us-to-check-a-review--submitted--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 13,
-      "title": "Ask us to check a review",
-      "version": "V2",
-      "href": "/farmer/review-appeal",
-      "state": "Default",
-      "stateIndex": 0,
-      "look": "Night",
-      "file": "03-14-ask-us-to-check-a-review--default--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 145
     },
     {
       "group": "Farmer",
@@ -2187,10 +2332,11 @@
       "state": "Submitted",
       "stateIndex": 1,
       "look": "Night",
-      "file": "03-14-ask-us-to-check-a-review--submitted--night.png",
+      "file": "146-farmer--ask-us-to-check-a-review--submitted--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 146
     },
     {
       "group": "Farmer",
@@ -2202,25 +2348,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "03-15-notifications--default--day.png",
+      "file": "147-farmer--notifications--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Farmer",
-      "groupIndex": 2,
-      "screenIndex": 14,
-      "title": "Notifications",
-      "version": "V1",
-      "href": "/farmer/alerts",
-      "state": "Empty",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "03-15-notifications--empty--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 147
     },
     {
       "group": "Farmer",
@@ -2232,10 +2364,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "03-15-notifications--default--night.png",
+      "file": "148-farmer--notifications--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 148
     },
     {
       "group": "Farmer",
@@ -2246,11 +2379,28 @@
       "href": "/farmer/alerts",
       "state": "Empty",
       "stateIndex": 1,
-      "look": "Night",
-      "file": "03-15-notifications--empty--night.png",
+      "look": "Day",
+      "file": "149-farmer--notifications--empty--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 149
+    },
+    {
+      "group": "Farmer",
+      "groupIndex": 2,
+      "screenIndex": 14,
+      "title": "Notifications",
+      "version": "V1",
+      "href": "/farmer/alerts",
+      "state": "Empty",
+      "stateIndex": 1,
+      "look": "Night",
+      "file": "150-farmer--notifications--empty--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 150
     },
     {
       "group": "Transporter",
@@ -2262,25 +2412,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "04-01-sign-up-vehicle-and-documents--default--day.png",
+      "file": "151-transporter--sign-up-vehicle-and-documents--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 0,
-      "title": "Sign-up: vehicle and documents",
-      "version": "V2",
-      "href": "/transporter/signup",
-      "state": "Submitted",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "04-01-sign-up-vehicle-and-documents--submitted--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 151
     },
     {
       "group": "Transporter",
@@ -2292,10 +2428,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "04-01-sign-up-vehicle-and-documents--default--night.png",
+      "file": "152-transporter--sign-up-vehicle-and-documents--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 152
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 0,
+      "title": "Sign-up: vehicle and documents",
+      "version": "V2",
+      "href": "/transporter/signup",
+      "state": "Submitted",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "153-transporter--sign-up-vehicle-and-documents--submitted--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 153
     },
     {
       "group": "Transporter",
@@ -2307,10 +2460,11 @@
       "state": "Submitted",
       "stateIndex": 1,
       "look": "Night",
-      "file": "04-01-sign-up-vehicle-and-documents--submitted--night.png",
+      "file": "154-transporter--sign-up-vehicle-and-documents--submitted--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 154
     },
     {
       "group": "Transporter",
@@ -2322,10 +2476,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "04-02-dashboard--default--day.png",
+      "file": "155-transporter--dashboard--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 155
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 1,
+      "title": "Dashboard",
+      "version": "V2",
+      "href": "/transporter/home",
+      "state": "Default",
+      "stateIndex": 0,
+      "look": "Night",
+      "file": "156-transporter--dashboard--default--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 156
     },
     {
       "group": "Transporter",
@@ -2337,25 +2508,11 @@
       "state": "Pending verification",
       "stateIndex": 1,
       "look": "Day",
-      "file": "04-02-dashboard--pending-verification--day.png",
+      "file": "157-transporter--dashboard--pending-verification--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 1,
-      "title": "Dashboard",
-      "version": "V2",
-      "href": "/transporter/home",
-      "state": "Default",
-      "stateIndex": 0,
-      "look": "Night",
-      "file": "04-02-dashboard--default--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 157
     },
     {
       "group": "Transporter",
@@ -2367,10 +2524,11 @@
       "state": "Pending verification",
       "stateIndex": 1,
       "look": "Night",
-      "file": "04-02-dashboard--pending-verification--night.png",
+      "file": "158-transporter--dashboard--pending-verification--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 158
     },
     {
       "group": "Transporter",
@@ -2382,40 +2540,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "04-03-delivery-requests--default--day.png",
+      "file": "159-transporter--delivery-requests--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 2,
-      "title": "Delivery requests",
-      "version": "V2",
-      "href": "/transporter/requests",
-      "state": "Not verified",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "04-03-delivery-requests--not-verified--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 2,
-      "title": "Delivery requests",
-      "version": "V2",
-      "href": "/transporter/requests",
-      "state": "Empty",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "04-03-delivery-requests--empty--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 159
     },
     {
       "group": "Transporter",
@@ -2427,10 +2556,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "04-03-delivery-requests--default--night.png",
+      "file": "160-transporter--delivery-requests--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 160
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 2,
+      "title": "Delivery requests",
+      "version": "V2",
+      "href": "/transporter/requests",
+      "state": "Not verified",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "161-transporter--delivery-requests--not-verified--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 161
     },
     {
       "group": "Transporter",
@@ -2442,10 +2588,27 @@
       "state": "Not verified",
       "stateIndex": 1,
       "look": "Night",
-      "file": "04-03-delivery-requests--not-verified--night.png",
+      "file": "162-transporter--delivery-requests--not-verified--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 162
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 2,
+      "title": "Delivery requests",
+      "version": "V2",
+      "href": "/transporter/requests",
+      "state": "Empty",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "163-transporter--delivery-requests--empty--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 163
     },
     {
       "group": "Transporter",
@@ -2457,10 +2620,11 @@
       "state": "Empty",
       "stateIndex": 2,
       "look": "Night",
-      "file": "04-03-delivery-requests--empty--night.png",
+      "file": "164-transporter--delivery-requests--empty--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 164
     },
     {
       "group": "Transporter",
@@ -2472,40 +2636,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "04-04-send-a-quote--default--day.png",
+      "file": "165-transporter--send-a-quote--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 3,
-      "title": "Send a quote",
-      "version": "V2",
-      "href": "/transporter/bid",
-      "state": "Too heavy",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "04-04-send-a-quote--too-heavy--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 3,
-      "title": "Send a quote",
-      "version": "V2",
-      "href": "/transporter/bid",
-      "state": "Sent",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "04-04-send-a-quote--sent--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 165
     },
     {
       "group": "Transporter",
@@ -2517,10 +2652,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "04-04-send-a-quote--default--night.png",
+      "file": "166-transporter--send-a-quote--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 166
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 3,
+      "title": "Send a quote",
+      "version": "V2",
+      "href": "/transporter/bid",
+      "state": "Too heavy",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "167-transporter--send-a-quote--too-heavy--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 167
     },
     {
       "group": "Transporter",
@@ -2532,10 +2684,27 @@
       "state": "Too heavy",
       "stateIndex": 1,
       "look": "Night",
-      "file": "04-04-send-a-quote--too-heavy--night.png",
+      "file": "168-transporter--send-a-quote--too-heavy--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 168
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 3,
+      "title": "Send a quote",
+      "version": "V2",
+      "href": "/transporter/bid",
+      "state": "Sent",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "169-transporter--send-a-quote--sent--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 169
     },
     {
       "group": "Transporter",
@@ -2547,10 +2716,11 @@
       "state": "Sent",
       "stateIndex": 2,
       "look": "Night",
-      "file": "04-04-send-a-quote--sent--night.png",
+      "file": "170-transporter--send-a-quote--sent--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 170
     },
     {
       "group": "Transporter",
@@ -2562,25 +2732,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "04-05-my-jobs--default--day.png",
+      "file": "171-transporter--my-jobs--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 4,
-      "title": "My jobs",
-      "version": "V2",
-      "href": "/transporter/jobs",
-      "state": "Empty",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "04-05-my-jobs--empty--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 171
     },
     {
       "group": "Transporter",
@@ -2592,10 +2748,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "04-05-my-jobs--default--night.png",
+      "file": "172-transporter--my-jobs--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 172
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 4,
+      "title": "My jobs",
+      "version": "V2",
+      "href": "/transporter/jobs",
+      "state": "Empty",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "173-transporter--my-jobs--empty--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 173
     },
     {
       "group": "Transporter",
@@ -2607,10 +2780,11 @@
       "state": "Empty",
       "stateIndex": 1,
       "look": "Night",
-      "file": "04-05-my-jobs--empty--night.png",
+      "file": "174-transporter--my-jobs--empty--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 174
     },
     {
       "group": "Transporter",
@@ -2622,55 +2796,11 @@
       "state": "Assigned",
       "stateIndex": 0,
       "look": "Day",
-      "file": "04-06-job-and-proof-of-delivery--assigned--day.png",
+      "file": "175-transporter--job-and-proof-of-delivery--assigned--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 5,
-      "title": "Job and proof of delivery",
-      "version": "V2",
-      "href": "/transporter/job",
-      "state": "In transit",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "04-06-job-and-proof-of-delivery--in-transit--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 5,
-      "title": "Job and proof of delivery",
-      "version": "V2",
-      "href": "/transporter/job",
-      "state": "Proof of delivery",
-      "stateIndex": 2,
-      "look": "Day",
-      "file": "04-06-job-and-proof-of-delivery--proof-of-delivery--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 5,
-      "title": "Job and proof of delivery",
-      "version": "V2",
-      "href": "/transporter/job",
-      "state": "Delivered",
-      "stateIndex": 3,
-      "look": "Day",
-      "file": "04-06-job-and-proof-of-delivery--delivered--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 175
     },
     {
       "group": "Transporter",
@@ -2682,10 +2812,27 @@
       "state": "Assigned",
       "stateIndex": 0,
       "look": "Night",
-      "file": "04-06-job-and-proof-of-delivery--assigned--night.png",
+      "file": "176-transporter--job-and-proof-of-delivery--assigned--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 176
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 5,
+      "title": "Job and proof of delivery",
+      "version": "V2",
+      "href": "/transporter/job",
+      "state": "In transit",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "177-transporter--job-and-proof-of-delivery--in-transit--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 177
     },
     {
       "group": "Transporter",
@@ -2697,10 +2844,27 @@
       "state": "In transit",
       "stateIndex": 1,
       "look": "Night",
-      "file": "04-06-job-and-proof-of-delivery--in-transit--night.png",
+      "file": "178-transporter--job-and-proof-of-delivery--in-transit--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 178
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 5,
+      "title": "Job and proof of delivery",
+      "version": "V2",
+      "href": "/transporter/job",
+      "state": "Proof of delivery",
+      "stateIndex": 2,
+      "look": "Day",
+      "file": "179-transporter--job-and-proof-of-delivery--proof-of-delivery--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 179
     },
     {
       "group": "Transporter",
@@ -2712,10 +2876,27 @@
       "state": "Proof of delivery",
       "stateIndex": 2,
       "look": "Night",
-      "file": "04-06-job-and-proof-of-delivery--proof-of-delivery--night.png",
+      "file": "180-transporter--job-and-proof-of-delivery--proof-of-delivery--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 180
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 5,
+      "title": "Job and proof of delivery",
+      "version": "V2",
+      "href": "/transporter/job",
+      "state": "Delivered",
+      "stateIndex": 3,
+      "look": "Day",
+      "file": "181-transporter--job-and-proof-of-delivery--delivered--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 181
     },
     {
       "group": "Transporter",
@@ -2727,10 +2908,11 @@
       "state": "Delivered",
       "stateIndex": 3,
       "look": "Night",
-      "file": "04-06-job-and-proof-of-delivery--delivered--night.png",
+      "file": "182-transporter--job-and-proof-of-delivery--delivered--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 182
     },
     {
       "group": "Transporter",
@@ -2742,25 +2924,11 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "04-07-profile--default--day.png",
+      "file": "183-transporter--profile--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 6,
-      "title": "Profile",
-      "version": "V2",
-      "href": "/transporter/profile",
-      "state": "Few reviews",
-      "stateIndex": 1,
-      "look": "Day",
-      "file": "04-07-profile--few-reviews--day.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 183
     },
     {
       "group": "Transporter",
@@ -2772,10 +2940,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Night",
-      "file": "04-07-profile--default--night.png",
+      "file": "184-transporter--profile--default--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 184
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 6,
+      "title": "Profile",
+      "version": "V2",
+      "href": "/transporter/profile",
+      "state": "Few reviews",
+      "stateIndex": 1,
+      "look": "Day",
+      "file": "185-transporter--profile--few-reviews--day.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 185
     },
     {
       "group": "Transporter",
@@ -2787,10 +2972,11 @@
       "state": "Few reviews",
       "stateIndex": 1,
       "look": "Night",
-      "file": "04-07-profile--few-reviews--night.png",
+      "file": "186-transporter--profile--few-reviews--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 186
     },
     {
       "group": "Transporter",
@@ -2802,10 +2988,27 @@
       "state": "Default",
       "stateIndex": 0,
       "look": "Day",
-      "file": "04-08-notifications--default--day.png",
+      "file": "187-transporter--notifications--default--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 187
+    },
+    {
+      "group": "Transporter",
+      "groupIndex": 3,
+      "screenIndex": 7,
+      "title": "Notifications",
+      "version": "V2",
+      "href": "/transporter/alerts",
+      "state": "Default",
+      "stateIndex": 0,
+      "look": "Night",
+      "file": "188-transporter--notifications--default--night.png",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "serial": 188
     },
     {
       "group": "Transporter",
@@ -2817,25 +3020,11 @@
       "state": "Empty",
       "stateIndex": 1,
       "look": "Day",
-      "file": "04-08-notifications--empty--day.png",
+      "file": "189-transporter--notifications--empty--day.png",
       "width": 390,
       "height": 844,
-      "scale": 2
-    },
-    {
-      "group": "Transporter",
-      "groupIndex": 3,
-      "screenIndex": 7,
-      "title": "Notifications",
-      "version": "V2",
-      "href": "/transporter/alerts",
-      "state": "Default",
-      "stateIndex": 0,
-      "look": "Night",
-      "file": "04-08-notifications--default--night.png",
-      "width": 390,
-      "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 189
     },
     {
       "group": "Transporter",
@@ -2847,10 +3036,11 @@
       "state": "Empty",
       "stateIndex": 1,
       "look": "Night",
-      "file": "04-08-notifications--empty--night.png",
+      "file": "190-transporter--notifications--empty--night.png",
       "width": 390,
       "height": 844,
-      "scale": 2
+      "scale": 2,
+      "serial": 190
     }
   ]
 }

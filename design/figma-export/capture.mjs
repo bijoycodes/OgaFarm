@@ -22,16 +22,34 @@ for (const m of registrySrc.matchAll(/\{ title: '([^']+)', screens: \[([\s\S]*?)
 // Sheets and menus the app's list leaves out
 const EXTRA = { '/buyer/browse': [{ href: '/buyer/filters', title: 'Filters (sheet)', version: 'V1' }], '/account': [{ href: '/role-menu?from=buyer', title: 'Avatar menu (sheet)', version: 'V1' }] };
 for (const g of groups) g.screens = g.screens.flatMap(s => [s, ...(EXTRA[s.href] ?? []).filter(e => !g.screens.some(x => x.href === e.href))]);
-// ONLY=/buyer/browse captures just matching screens (for a quick test)
-if (process.env.ONLY) for (const g of groups) g.screens = g.screens.filter(s => s.href.includes(process.env.ONLY));
+// Where each screen sits in the app's list (used for numbering)
+const ORDER = new Map();
+groups.forEach((g, gi) => g.screens.forEach((s, si) => ORDER.set(s.href, { gi, si, group: g.title })));
 
+// Pages to refresh: `node capture.mjs /buyer/browse /farmer/home` replaces only those pages' images.
+// With no pages given, everything is removed and captured again.
+const ONLY = process.argv.slice(2).filter(Boolean);
+const unknown = ONLY.filter(h => !ORDER.has(h));
+if (unknown.length) { console.error(`Not in the app's screen list: ${unknown.join(', ')}`); process.exit(1); }
+const partial = ONLY.length > 0;
+const todo = groups.map(g => ({ ...g, screens: partial ? g.screens.filter(s => ONLY.includes(s.href)) : g.screens }));
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const SCREENS_BTN = '[aria-label="Prototype: open the screens list"]';
 const HIDE_HELPERS = `${SCREENS_BTN}{display:none!important}`;
 
-/* ---------- capture ---------- */
-fs.rmSync(OUT, { recursive: true, force: true });
+/* ---------- start: clear what is being replaced ---------- */
+const MANIFEST = path.join(HERE, 'output', 'manifest.json');
+let kept = [];
+if (partial && fs.existsSync(MANIFEST)) {
+  const old = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')).screens;
+  for (const e of old) {
+    if (ONLY.includes(e.href) || !ORDER.has(e.href)) fs.rmSync(path.join(OUT, e.file), { force: true }); // old image of a refreshed (or removed) page
+    else kept.push(e);
+  }
+} else {
+  fs.rmSync(path.join(HERE, 'output'), { recursive: true, force: true }); // full run: remove every old image and board
+}
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await puppeteer.launch({ headless: true, args: ['--hide-scrollbars'] });
 const page = await browser.newPage();
@@ -75,8 +93,9 @@ const pickState = label => page.evaluate(l => {
 
 const manifest = [];
 let n = 0;
-for (const [gi, g] of groups.entries()) {
-  for (const [si, s] of g.screens.entries()) {
+for (const g of todo) {
+  for (const s of g.screens) {
+    const { gi, si } = ORDER.get(s.href);
     for (const look of LOOKS) {
       await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: look }]);
       await page.goto(APP_URL + s.href, { waitUntil: 'networkidle0', timeout: 60000 });
@@ -99,7 +118,7 @@ for (const [gi, g] of groups.entries()) {
           await page.goBack();
           await settle(500); // short: some states move on by themselves after a few seconds
         }
-        const file = `${String(gi + 1).padStart(2, '0')}-${String(si + 1).padStart(2, '0')}-${slug(s.title)}--${slug(state)}--${look === 'light' ? 'day' : 'night'}.png`;
+        const file = `new--${slug(g.title)}--${slug(s.title)}--${slug(state)}--${look === 'light' ? 'day' : 'night'}.png`; // numbered below
         await shoot(file);
         manifest.push({ group: g.title, groupIndex: gi, screenIndex: si, title: s.title, version: s.version, href: s.href, state, stateIndex: ti, look: look === 'light' ? 'Day' : 'Night', file, width: W, height: H, scale: SCALE });
         n++;
@@ -109,5 +128,22 @@ for (const [gi, g] of groups.entries()) {
   }
 }
 await browser.close();
-fs.writeFileSync(path.join(HERE, 'output', 'manifest.json'), JSON.stringify({ app: APP_URL, captured: new Date().toISOString(), screens: manifest }, null, 2));
-console.log(`\nDone: ${n} images in ${path.relative(process.cwd(), OUT)}`);
+
+/* ---------- number every image in app order: 001-, 002-, … ---------- */
+// Order: group → screen (as listed in the app) → state → day before night. Refreshed pages slot back into place.
+const all = [...kept.map(e => ({ ...e, groupIndex: ORDER.get(e.href).gi, screenIndex: ORDER.get(e.href).si, group: ORDER.get(e.href).group })), ...manifest]
+  .sort((a, b) => a.groupIndex - b.groupIndex || a.screenIndex - b.screenIndex || a.stateIndex - b.stateIndex || (a.look === 'Day' ? 0 : 1) - (b.look === 'Day' ? 0 : 1));
+const digits = Math.max(3, String(all.length).length);
+const base = f => f.replace(/^(new|\d+)--?/, '');
+// two steps so a new name never overwrites a file that has not moved yet
+for (const e of all) { const tmp = `tmp--${e.file}`; fs.renameSync(path.join(OUT, e.file), path.join(OUT, tmp)); e.file = tmp; }
+all.forEach((e, i) => {
+  const name = `${String(i + 1).padStart(digits, '0')}-${base(e.file.slice(5))}`;
+  fs.renameSync(path.join(OUT, e.file), path.join(OUT, name));
+  e.file = name; e.serial = i + 1;
+});
+fs.writeFileSync(MANIFEST, JSON.stringify({ app: APP_URL, captured: new Date().toISOString(), screens: all }, null, 2));
+console.log(`\nDone: ${n} images ${partial ? `replaced for ${ONLY.join(', ')}` : 'captured'} · ${all.length} in total, numbered 1–${all.length} in ${path.relative(process.cwd(), OUT)}`);
+
+// rebuild the Figma boards from the numbered images
+await import('./boards.mjs');
