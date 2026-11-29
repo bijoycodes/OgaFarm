@@ -58,8 +58,8 @@ export function Press({ onPress, children, style, disabled, scaleTo = 0.97, labe
   const outer: Record<string, unknown> = {}, inner: Record<string, unknown> = { ...flat };
   for (const k of OUTER) if (flat[k] !== undefined) { outer[k] = flat[k]; delete inner[k]; }
   if (outer.flex !== undefined || outer.width !== undefined || outer.flexGrow !== undefined) inner.flexGrow = 1;
-  // Items that share a row by flex get exactly their share (e.g. two buttons: 50% / 50%), not more because of a longer label
-  if (typeof outer.flex === 'number') { outer.flexBasis ??= 0; outer.minWidth ??= 0; }
+  // Items sharing a row by flex get exactly their share (two buttons: 50% / 50%). Expand `flex: n` into longhands, and so changing it never mixes shorthand with longhand (web warning)
+  if (typeof outer.flex === 'number') { outer.flexGrow ??= outer.flex; outer.flexShrink ??= 1; outer.flexBasis ??= 0; outer.minWidth ??= 0; delete outer.flex; }
   return (
     <Pressable disabled={disabled} style={outer as ViewStyle} onPress={() => { if (hapticOnPress) haptic.tap(); onPress?.(); }}
       onPressIn={() => { s.value = withTiming(scaleTo, { duration: motion.fast, easing: ease }); }}
@@ -145,7 +145,7 @@ const STATUS_TONE: Record<string, Tone> = {
   'Pending review': 'warn', 'Approved': 'ok', 'Assigned': 'info', 'In transit': 'info', 'Delivered': 'ok', 'Open': 'ok', 'Quote sent': 'info',
   'Under review': 'warn', 'Resolved': 'ok', 'Waiting for reply': 'warn', 'Published': 'ok',
   'Low stock': 'warn', 'Out of stock': 'danger', 'Expected on date': 'info', 'Draft': 'neutral', 'Quoted': 'info', 'Accepted': 'ok',
-  'Ordered': 'ok', 'Closed': 'neutral', 'Withdrawn': 'neutral', 'Not chosen': 'neutral'
+  'Ordered': 'ok', 'Closed': 'neutral', 'Withdrawn': 'neutral', 'Not chosen': 'neutral', 'Funded': 'ok', 'Refunded': 'info', 'Completed': 'neutral', 'Sourcing': 'info', 'Fulfilment': 'info'
 };
 export const Status = ({ s }: { s: string }) => <Badge tone={STATUS_TONE[s] ?? 'neutral'}>{s}</Badge>;
 export const Verified = () => <Badge tone="ok" icon="shield">Verified</Badge>;

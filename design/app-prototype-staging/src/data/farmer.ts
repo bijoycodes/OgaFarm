@@ -14,6 +14,7 @@ export const FARMER_ORDERS: { id: string; buyer: string; buyerType: string; item
 export const FARMER_NOTES: { icon: IconName; title: string; body: string; when: string; unread: boolean; href?: string; state?: string }[] = [
   { icon: 'receipt', title: 'New order OGF-10421', body: 'Ngozi Eze paid ₦7,000 for 20 kg tomatoes. Confirm within 2 hours.', when: '12 min ago', unread: true, href: '/farmer/order', state: 'pickup · new' },
   { icon: 'sparkle', title: 'Urgent request matches your ugu', body: 'A hotel in Agbor needs 80 bunches twice a week. You are one of the first 3 farms asked.', when: '15 min ago', unread: false, href: '/farmer/demand-respond', state: 'default' },
+  { icon: 'users', title: 'Group order request', body: 'Asaba Mums Co-op wants 20 × 10 bunches of ugu. Set a group price and approve the pickup point.', when: '30 min ago', unread: true, href: '/farmer/group-request', state: 'request' },
   { icon: 'truck', title: 'Transporter on the way', body: 'Ike Haulage arrives around 12:30 pm for order OGF-10452.', when: '40 min ago', unread: true, href: '/farmer/order', state: 'delivery · assigned' },
   { icon: 'star', title: 'New 5-star review', body: '“Very fresh tomatoes, well packed.” — Ngozi Eze', when: 'Yesterday', unread: false, href: '/farmer/reviews' },
   { icon: 'shield', title: 'Your farm is verified', body: 'The Verified badge now shows on your storefront.', when: 'Yesterday', unread: false },

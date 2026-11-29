@@ -55,7 +55,7 @@ export default function ScreensSheet() {
                 <Press key={s.href + s.title} disabled={!ready} onPress={() => go(s.href)} label={`${s.title}${ready ? '' : ', designed in a later batch'}`} scaleTo={0.99}
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 50, paddingHorizontal: 14, borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
                   <Text style={{ flex: 1, fontFamily: fonts.bodySemi, fontSize: size.md, color: c.ink }}>{s.title}</Text>
-                  <Badge align="center" tone={s.version === 'V3' ? 'gold' : s.version === 'V2' ? 'info' : 'neutral'}>{s.version}</Badge>
+                  <Badge align="center" tone={s.version === 'V4' ? 'ok' : s.version === 'V3' ? 'gold' : s.version === 'V2' ? 'info' : 'neutral'}>{s.version}</Badge>
                   {ready ? <Icon name="chev" size={16} color={c.muted} /> : <Badge align="center">Batch {s.batch}</Badge>}
                 </Press>
               );

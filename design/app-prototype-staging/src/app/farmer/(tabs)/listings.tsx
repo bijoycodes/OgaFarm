@@ -6,7 +6,8 @@ import { naira, PRODUCTS } from '@/data/sample';
 import { useNav, useScreenState } from '@/proto/Proto';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, size, space } from '@/theme/tokens';
-import { Badge, Button, Chip, Empty, IconButton, Press, Rise, Row, Status, T } from '@/ui/kit';
+import { Icon } from '@/ui/Icon';
+import { Badge, Button, Card, Chip, Empty, IconButton, Press, Rise, Row, Status, T } from '@/ui/kit';
 import { ListCard, Photo } from '@/ui/market';
 import { Screen, TabHeader } from '@/ui/screen';
 
@@ -47,6 +48,15 @@ export default function Listings() {
               </View>
             ))}
           </ListCard>
+        </Rise>
+        <Rise i={1}>
+          <Card tone="soft">
+            <Row gap={12} style={{ alignItems: 'flex-start' }}>
+              <View style={{ width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: c.card }}><Icon name="clock" size={22} color={c.harvest} /></View>
+              <View style={{ flex: 1, gap: 2 }}><T v="h3">Produce that must sell fast?</T><T v="small" muted>Post very ripe, marked or odd-sized produce as a rescue deal at a lower fixed price.</T></View>
+            </Row>
+            <Button title="Post a rescue deal" icon="plus" variant="secondary" onPress={() => nav.push('/farmer/rescue-form', 'add')} />
+          </Card>
         </Rise>
         <T v="xs" muted center>Tap a product to edit it. “Stock” confirms how much you have today.</T>
       </>}

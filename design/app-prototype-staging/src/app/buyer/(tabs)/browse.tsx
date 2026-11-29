@@ -3,8 +3,10 @@
    States: default, loading, empty, error. */
 import { router } from 'expo-router';
 import { ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { RescueCard } from '@/components/group';
 import { InputRow, InputTile, Seg } from '@/components/supplier';
 import { CATS } from '@/data/delivery';
+import { RESCUE } from '@/data/group';
 import { INPUT_CATS, SUPPLIER } from '@/data/supplier';
 import { useNav, useProto, useScreenState } from '@/proto/Proto';
 import { activeChips, applyFilters, applyInputs, DEFAULT_FILTERS, SECTIONS, setFilters, useFilters } from '@/proto/filters';
@@ -77,6 +79,20 @@ export default function Browse() {
     </Rise>
   );
 
+  const rescue = state === 'default' && !empty && !inputs && chips.length === 0 && !f.q && (
+    <Rise style={{ gap: 10 }}>
+      <Row between>
+        <View style={{ flex: 1 }}><T v="h3">Rescue deals</T><T v="xs" muted>Ripe or imperfect, up to 43% off. Sells fast.</T></View>
+        <Press onPress={() => nav.push('/buyer/rescue-deals', 'default')} label="See all rescue deals" style={{ minHeight: 36, justifyContent: 'center' }}>
+          <Text style={{ fontFamily: fonts.bodyBold, fontSize: size.sm, color: c.primaryInk }}>See all</Text>
+        </Press>
+      </Row>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space[4] }} contentContainerStyle={{ paddingHorizontal: space[4], gap: 10 }} accessibilityLabel="Rescue deals">
+        {[...RESCUE].sort((a, b) => a.hoursLeft - b.hoursLeft).map(r => <RescueCard key={r.id} r={r} compact onPress={() => nav.push(`/buyer/rescue?id=${r.id}`, 'default')} />)}
+      </ScrollView>
+    </Rise>
+  );
+
   return (
     <Screen tabs refresh onRefresh={() => toast('Stock and prices updated')} header={<TabHeader role="buyer" title={inputs ? 'Farm inputs' : 'Browse produce'} subtitle={inputs ? 'Seed, feed, fertiliser and tools from verified suppliers' : 'Fresh from verified farms near Asaba'} />}>
       <Seg items={SECTIONS.map(s => [s] as [(typeof SECTIONS)[number]])} value={f.section} onChange={section => setFilters({ section, cats: [], avail: [] })} />
@@ -119,6 +135,7 @@ export default function Browse() {
         </Row>
       )}
 
+      {rescue}
       {state === 'default' && !empty && (
         <Row between>
           <T v="small" muted>{count} {count === 1 ? 'result' : 'results'} · {f.radius === 'State' ? 'Delta State' : `within ${f.radius}`}</T>

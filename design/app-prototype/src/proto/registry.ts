@@ -1,10 +1,10 @@
 /* Every app screen, for the floating "Screens" helper. `batch` = when it is designed:
    Batches not yet in BUILT are shown greyed out. */
-export type Batch = 'A' | 'B' | 'C' | 'D' | 'E';
-export interface ScreenEntry { href: string; title: string; version: 'V1' | 'V2' | 'V3'; batch: Batch }
+export type Batch = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+export interface ScreenEntry { href: string; title: string; version: 'V1' | 'V2' | 'V3' | 'V4'; batch: Batch }
 export interface ScreenGroup { title: string; screens: ScreenEntry[] }
 
-export const BUILT: Batch[] = ['A', 'B', 'C', 'D', 'E'];
+export const BUILT: Batch[] = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 export const REGISTRY: ScreenGroup[] = [
   { title: 'Account and sign-in', screens: [
@@ -33,7 +33,14 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/buyer/business-profile', title: 'Business buying profile', version: 'V3', batch: 'E' },
     { href: '/buyer/requests', title: 'My buying requests', version: 'V3', batch: 'E' },
     { href: '/buyer/rfq-new', title: 'Post a buying request', version: 'V3', batch: 'E' },
-    { href: '/buyer/rfq', title: 'Request and quote comparison', version: 'V3', batch: 'E' }
+    { href: '/buyer/rfq', title: 'Request and quote comparison', version: 'V3', batch: 'E' },
+    { href: '/buyer/groups', title: 'Group orders', version: 'V4', batch: 'F' },
+    { href: '/buyer/group-new', title: 'Start a group order', version: 'V4', batch: 'F' },
+    { href: '/buyer/group', title: 'Group page (shared link)', version: 'V4', batch: 'F' },
+    { href: '/buyer/group-join', title: 'Join and pay your share', version: 'V4', batch: 'F' },
+    { href: '/buyer/rescue-deals', title: 'Rescue deals', version: 'V4', batch: 'F' },
+    { href: '/buyer/rescue', title: 'Rescue listing', version: 'V4', batch: 'F' },
+    { href: '/buyer/rescue-checkout', title: 'Rescue checkout', version: 'V4', batch: 'F' }
   ] },
   { title: 'Farmer', screens: [
     { href: '/farmer/home', title: 'Dashboard', version: 'V1', batch: 'C' },
@@ -52,7 +59,9 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/farmer/review-appeal', title: 'Ask us to check a review', version: 'V2', batch: 'C' },
     { href: '/farmer/alerts', title: 'Notifications', version: 'V1', batch: 'C' },
     { href: '/farmer/demand', title: 'Buyer demand (matching requests)', version: 'V3', batch: 'E' },
-    { href: '/farmer/demand-respond', title: 'Send a quote to a buyer', version: 'V3', batch: 'E' }
+    { href: '/farmer/demand-respond', title: 'Send a quote to a buyer', version: 'V3', batch: 'E' },
+    { href: '/farmer/group-request', title: 'Group order request', version: 'V4', batch: 'F' },
+    { href: '/farmer/rescue-form', title: 'Post a rescue deal', version: 'V4', batch: 'F' }
   ] },
   { title: 'Transporter', screens: [
     { href: '/transporter/signup', title: 'Sign-up: vehicle and documents', version: 'V2', batch: 'D' },

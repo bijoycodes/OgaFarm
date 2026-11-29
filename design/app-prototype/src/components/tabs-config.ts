@@ -7,6 +7,7 @@ export interface TabDef { name: string; label: string; sf: string; md: string; i
 export const TABS: Record<AppRole, TabDef[]> = {
   buyer: [
     { name: 'browse', label: 'Browse', sf: 'magnifyingglass', md: 'search', icon: 'search' },
+    { name: 'groups', label: 'Groups', sf: 'person.3', md: 'groups', icon: 'users' },
     { name: 'requests', label: 'Requests', sf: 'doc.text', md: 'request_quote', icon: 'doc' },
     { name: 'orders', label: 'Orders', sf: 'shippingbox', md: 'receipt_long', icon: 'receipt' },
     { name: 'alerts', label: 'Alerts', sf: 'bell', md: 'notifications', icon: 'bell', badge: '2' }
