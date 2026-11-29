@@ -4,7 +4,8 @@ import { ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AVAIL, CATS, RADIUS, SORTS } from '@/data/delivery';
 import { PRODUCTS } from '@/data/sample';
-import { applyFilters, DEFAULT_FILTERS, setFilters, useFilters } from '@/proto/filters';
+import { INPUT_AVAIL, INPUT_CATS, INPUTS } from '@/data/supplier';
+import { countFor, DEFAULT_FILTERS, setFilters, useFilters } from '@/proto/filters';
 import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, radius, size, space } from '@/theme/tokens';
@@ -38,7 +39,11 @@ export default function FiltersSheet() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
   const f = useFilters();
-  const n = applyFilters(f).length;
+  const n = countFor(f);
+  const inputs = f.section === 'Farm inputs';
+  const cats = inputs ? INPUT_CATS : CATS;
+  const avail = inputs ? INPUT_AVAIL : AVAIL.map(([a]) => a);
+  const countIn = (name: string) => inputs ? INPUTS.filter(p => p.cat === name).length : PRODUCTS.filter(p => p.cat === name).length;
   const toggle = (key: 'cats' | 'avail', v: string) => setFilters(s => ({ [key]: s[key].includes(v) ? s[key].filter(x => x !== v) : [...s[key], v] }));
   const priceBox = (label: string, value: number, set: (v: number) => void) => (
     <View style={{ flex: 1, gap: 4 }}>
@@ -57,12 +62,14 @@ export default function FiltersSheet() {
         <IconButton icon="close" label="Close filters" onPress={() => router.back()} />
       </Row>
       <ScrollView contentContainerStyle={{ paddingHorizontal: space[4], paddingBottom: space[5], gap: space[5] }} keyboardShouldPersistTaps="handled">
+        <Section title="Looking for"><Segmented items={['Produce', 'Farm inputs'] as const} value={f.section} onChange={section => setFilters({ section, cats: [], avail: [] })} label="Looking for" /></Section>
+
         <Section title="Sort by"><Row gap={8} wrap>{SORTS.map(o => <Chip key={o} label={o} on={f.sort === o} onPress={() => setFilters({ sort: o })} />)}</Row></Section>
 
         <Section title="Category" note={f.cats.length ? `${f.cats.length} selected` : 'Choose one or more'}>
           <View style={{ borderRadius: radius.lg, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, overflow: 'hidden' }}>
-            {CATS.map(([name, icon], i) => {
-              const on = f.cats.includes(name), count = PRODUCTS.filter(p => p.cat === name).length;
+            {cats.map(([name, icon], i) => {
+              const on = f.cats.includes(name), count = countIn(name);
               return (
                 <Press key={name} onPress={() => { haptic.select(); toggle('cats', name); }} role="checkbox" selected={on} label={`${name}, ${count}`} scaleTo={0.99}
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingHorizontal: 14, borderTopWidth: i ? 1 : 0, borderTopColor: c.line, backgroundColor: on ? c.primarySoft : 'transparent' }}>
@@ -89,16 +96,16 @@ export default function FiltersSheet() {
         </Section>
 
         <Section title="Availability">
-          <Row gap={8} wrap>{AVAIL.map(([a]) => <Chip key={a} label={a} on={f.avail.includes(a)} onPress={() => toggle('avail', a)} />)}</Row>
+          <Row gap={8} wrap>{avail.map(a => <Chip key={a} label={a} on={f.avail.includes(a)} onPress={() => toggle('avail', a)} />)}</Row>
         </Section>
 
         <Section title="Trust">
-          <SwitchCard label="Verified farms only" on={f.verified} onChange={verified => setFilters({ verified })} onText="Checked by the OgaFarm team" offText="Show all farms" />
+          <SwitchCard label={inputs ? 'Verified sellers only' : 'Verified farms only'} on={f.verified} onChange={verified => setFilters({ verified })} onText="Checked by the OgaFarm team" offText={inputs ? 'Show all sellers' : 'Show all farms'} />
           <SwitchCard label="Fresh stock only" on={f.fresh} onChange={fresh => setFilters({ fresh })} onText="Stock confirmed today" offText="Any confirmation date" />
         </Section>
       </ScrollView>
       <View style={{ flexDirection: 'row', gap: 10, paddingHorizontal: space[4], paddingTop: space[3], paddingBottom: Math.max(insets.bottom, space[3]), borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.card }}>
-        <Button title="Clear all" variant="secondary" onPress={() => setFilters({ ...DEFAULT_FILTERS, q: f.q })} />
+        <Button title="Clear all" variant="secondary" onPress={() => setFilters({ ...DEFAULT_FILTERS, q: f.q, section: f.section })} style={{ flex: 1 }} />
         <Button title={n ? `Show ${n} ${n === 1 ? 'result' : 'results'}` : 'No results'} onPress={() => router.back()} style={{ flex: 1 }} />
       </View>
     </View>

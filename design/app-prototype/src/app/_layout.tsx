@@ -31,6 +31,7 @@ function Root() {
           <Stack.Screen name="buyer" />
           <Stack.Screen name="farmer" />
           <Stack.Screen name="transporter" />
+          <Stack.Screen name="supplier" />
           <Stack.Screen name="account" options={{ ...stackHeader(c), headerShown: true, title: 'Account and settings' }} />
           <Stack.Screen name="role-menu" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.62, 0.95], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />
           <Stack.Screen name="screens" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.8, 1], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />

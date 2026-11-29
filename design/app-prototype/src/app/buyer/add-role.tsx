@@ -13,7 +13,7 @@ import { Alert, Badge, Button, Card, Checklist, Press, Rise, Row, T } from '@/ui
 import { Screen } from '@/ui/screen';
 
 const ID = '/buyer/add-role';
-const VERSION = 2; // prototype covers V1 + V2
+const VERSION = 3; // prototype covers V1, V2 and V3
 
 export default function AddRole() {
   const { c } = useTheme();
@@ -29,6 +29,7 @@ export default function AddRole() {
     haptic.success();
     if (chosen.key === 'farmer') { acct.addRole('farmer'); setState('farmer added'); }
     else if (chosen.key === 'transporter') { acct.addRole('transporter'); nav.push('/transporter/signup', 'default'); }
+    else if (chosen.key === 'supplier') { acct.addRole('supplier'); nav.push('/supplier/signup', 'default'); }
     else { toast(`${chosen.label} role added`); nav.replace('/buyer/browse'); }
   };
 
@@ -57,7 +58,7 @@ export default function AddRole() {
       <Stack.Screen options={{ title: '' }} />
       <Rise style={{ gap: 4 }}>
         <T v="h1">Add a role</T>
-        <T v="small" muted>Use one account for everything you do on OgaFarm. Your current {held.length > 1 ? 'roles' : 'role'}: <Text style={{ fontFamily: fonts.bodyBold, color: c.ink }}>{held.map(r => ROLE_INFO[r as AppRole].label).join(', ')}</Text>.</T>
+        <T v="small" muted>Use one account for everything you do on OgaFarm. Your current {held.length > 1 ? 'roles' : 'role'}: <Text style={{ fontFamily: fonts.bodyBold, color: c.ink }}>{held.map(r => ROLE_INFO[r as AppRole]?.label ?? r).join(', ')}</Text>.</T>
       </Rise>
       <View accessibilityRole="radiogroup" accessibilityLabel="Choose a role to add" style={{ gap: 10 }}>
         {ROLE_CATALOG.map((o, i) => {

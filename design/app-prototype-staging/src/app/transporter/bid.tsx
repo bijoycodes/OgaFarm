@@ -37,7 +37,7 @@ export default function Bid() {
 
   return (
     <Screen keyboard footer={sent
-      ? <Row gap={10}><Button title="Withdraw" variant="ghost" onPress={() => { toast('Quote withdrawn'); nav.replace('/transporter/requests'); }} /><Button title="Change quote" variant="secondary" onPress={() => setState('default')} style={{ flex: 1 }} /></Row>
+      ? <Row gap={10}><Button title="Withdraw" variant="ghost" onPress={() => { toast('Quote withdrawn'); nav.replace('/transporter/requests'); }} style={{ flex: 1 }} /><Button title="Change quote" variant="secondary" onPress={() => setState('default')} style={{ flex: 1 }} /></Row>
       : <>
           <Button title={!verified ? 'Available after verification' : heavy ? 'Too heavy for your vehicle' : `Send quote · ${naira(Number(price) || 0)}`} icon={blocked ? 'lock' : 'check'} disabled={blocked || !Number(price)} loading={busy} onPress={send} />
           {!blocked && <T v="xs" muted center>By quoting you confirm your vehicle can carry this load safely.</T>}

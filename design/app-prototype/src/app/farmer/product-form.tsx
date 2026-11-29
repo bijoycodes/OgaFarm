@@ -50,8 +50,8 @@ export default function ProductForm() {
 
   return (
     <Screen keyboard footer={<Row gap={10}>
-      <Button title="Save draft" variant="secondary" onPress={() => { toast('Saved as draft'); nav.replace('/farmer/listings'); }} />
-      <Button title={edit ? 'Save changes' : 'Publish product'} icon="check" onPress={publish} style={{ flex: 1 }} />
+      <Button title="Save draft" variant="secondary" onPress={() => { toast('Saved as draft'); nav.replace('/farmer/listings'); }} style={{ flex: 1 }} />
+      <Button title={edit ? 'Save' : 'Publish'} icon="check" onPress={publish} style={{ flex: 1 }} />
     </Row>}>
       <Stack.Screen options={{ title: '' }} />
       <Rise style={{ gap: 4 }}>

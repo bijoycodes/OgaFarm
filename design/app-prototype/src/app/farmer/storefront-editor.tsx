@@ -41,7 +41,7 @@ export default function StorefrontEditor() {
 
   return (
     <Screen keyboard footer={<Row gap={10}>
-      <Button title="Preview" icon="eye" variant="secondary" onPress={() => nav.push('/buyer/storefront?farm=okafor', 'default')} />
+      <Button title="Preview" icon="eye" variant="secondary" onPress={() => nav.push('/buyer/storefront?farm=okafor', 'default')} style={{ flex: 1 }} />
       <Button title="Save changes" icon="check" onPress={save} style={{ flex: 1 }} />
     </Row>}>
       <Stack.Screen options={{ title: 'Edit storefront' }} />

@@ -22,7 +22,7 @@ export default function ReviewAppeal() {
 
   return (
     <Screen keyboard footer={sent ? <Button title="Back to reviews" variant="secondary" onPress={() => nav.replace('/farmer/reviews')} /> : <Row gap={10}>
-      <Button title="Cancel" variant="ghost" onPress={() => nav.replace('/farmer/reviews')} />
+      <Button title="Cancel" variant="ghost" onPress={() => nav.replace('/farmer/reviews')} style={{ flex: 1 }} />
       <Button title="Send request" icon="flag" disabled={!text.trim()} onPress={() => { haptic.success(); setState('submitted'); }} style={{ flex: 1 }} />
     </Row>}>
       <Stack.Screen options={{ title: 'Check a review' }} />

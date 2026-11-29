@@ -58,6 +58,8 @@ export function Press({ onPress, children, style, disabled, scaleTo = 0.97, labe
   const outer: Record<string, unknown> = {}, inner: Record<string, unknown> = { ...flat };
   for (const k of OUTER) if (flat[k] !== undefined) { outer[k] = flat[k]; delete inner[k]; }
   if (outer.flex !== undefined || outer.width !== undefined || outer.flexGrow !== undefined) inner.flexGrow = 1;
+  // Items that share a row by flex get exactly their share (e.g. two buttons: 50% / 50%), not more because of a longer label
+  if (typeof outer.flex === 'number') { outer.flexBasis ??= 0; outer.minWidth ??= 0; }
   return (
     <Pressable disabled={disabled} style={outer as ViewStyle} onPress={() => { if (hapticOnPress) haptic.tap(); onPress?.(); }}
       onPressIn={() => { s.value = withTiming(scaleTo, { duration: motion.fast, easing: ease }); }}
@@ -88,7 +90,7 @@ export function Button({ title, onPress, variant = 'primary', icon, disabled, sm
     <Press onPress={loading ? undefined : onPress} disabled={disabled} label={loading ? `${title}, working` : title} hapticOnPress={!loading && hapticOnPress && variant === 'primary'}
       style={[{ minHeight: small ? 40 : 50, paddingHorizontal: small ? 14 : 18, borderRadius: radius.ctl, backgroundColor: l.bg, borderWidth: 1, borderColor: l.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, style]}>
       {loading ? <ActivityIndicator color={l.fg} /> : icon && <Icon name={icon} size={small ? 16 : 18} color={l.fg} />}
-      <Text style={{ fontFamily: fonts.bodyBold, fontSize: small ? size.sm : size.md, color: l.fg }}>{loading ? 'Please wait…' : title}</Text>
+      <Text numberOfLines={1} style={{ flexShrink: 1, fontFamily: fonts.bodyBold, fontSize: small ? size.sm : size.md, color: l.fg }}>{loading ? 'Please wait…' : title}</Text>
     </Press>
   );
 }
@@ -141,7 +143,9 @@ const STATUS_TONE: Record<string, Tone> = {
   'New': 'gold', 'Preparing': 'info', 'Ready for pickup': 'ok', 'Collected': 'neutral', 'Cancelled': 'danger', 'Available now': 'ok', 'Recurring supply': 'ok',
   'Expected soon': 'info', 'Seasonal': 'neutral', 'Sold out': 'danger', 'Paid': 'ok', 'Payment pending': 'warn', 'Active': 'ok', 'Expiring': 'warn', 'Expired': 'danger',
   'Pending review': 'warn', 'Approved': 'ok', 'Assigned': 'info', 'In transit': 'info', 'Delivered': 'ok', 'Open': 'ok', 'Quote sent': 'info',
-  'Under review': 'warn', 'Resolved': 'ok', 'Waiting for reply': 'warn', 'Published': 'ok'
+  'Under review': 'warn', 'Resolved': 'ok', 'Waiting for reply': 'warn', 'Published': 'ok',
+  'Low stock': 'warn', 'Out of stock': 'danger', 'Expected on date': 'info', 'Draft': 'neutral', 'Quoted': 'info', 'Accepted': 'ok',
+  'Ordered': 'ok', 'Closed': 'neutral', 'Withdrawn': 'neutral', 'Not chosen': 'neutral'
 };
 export const Status = ({ s }: { s: string }) => <Badge tone={STATUS_TONE[s] ?? 'neutral'}>{s}</Badge>;
 export const Verified = () => <Badge tone="ok" icon="shield">Verified</Badge>;

@@ -70,6 +70,7 @@ export default function Home() {
       <Rise i={5} style={{ gap: 8 }}>
         <T v="h3">Needs your attention</T>
         <Alert tone="info" icon="receipt" title="New order from Ngozi Eze" action={<View style={{ marginTop: 6 }}><TextLink title="Open order" onPress={() => nav.push('/farmer/order', 'pickup · new')} /></View>}>20 kg tomatoes · confirm within 2 hours.</Alert>
+        <Alert tone="info" icon="sparkle" title="2 buyers need produce you sell" action={<View style={{ marginTop: 6 }}><TextLink title="See buyer demand" onPress={() => nav.push('/farmer/demand', 'default')} /></View>}>A hotel in Agbor needs 80 bunches of ugu (urgent). Send a quote to win the order.</Alert>
         {!stockDone && <Alert tone="warn" icon="clock" title="Confirm stock: Yellow maize" action={<View style={{ marginTop: 6 }}><TextLink title="Update stock" onPress={() => router.push('/farmer/stock' as never)} /></View>}>Last confirmed 6 days ago. Buyers trust fresh stock.</Alert>}
       </Rise>
 

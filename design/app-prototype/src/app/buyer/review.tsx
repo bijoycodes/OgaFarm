@@ -38,7 +38,7 @@ export default function Review() {
   );
   return (
     <Screen keyboard footer={<Row gap={10}>
-      <Button title="Not now" variant="ghost" onPress={() => nav.replace('/buyer/order', 'delivered')} />
+      <Button title="Not now" variant="ghost" onPress={() => nav.replace('/buyer/order', 'delivered')} style={{ flex: 1 }} />
       <Button title="Send reviews" icon="check" onPress={() => { haptic.success(); setState('submitted'); }} style={{ flex: 1 }} />
     </Row>}>
       <Stack.Screen options={{ title: 'Leave a review' }} />

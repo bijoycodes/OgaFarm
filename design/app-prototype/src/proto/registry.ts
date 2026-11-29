@@ -1,10 +1,10 @@
 /* Every app screen, for the floating "Screens" helper. `batch` = when it is designed:
    Batches not yet in BUILT are shown greyed out. */
-export type Batch = 'A' | 'B' | 'C' | 'D';
-export interface ScreenEntry { href: string; title: string; version: 'V1' | 'V2'; batch: Batch }
+export type Batch = 'A' | 'B' | 'C' | 'D' | 'E';
+export interface ScreenEntry { href: string; title: string; version: 'V1' | 'V2' | 'V3'; batch: Batch }
 export interface ScreenGroup { title: string; screens: ScreenEntry[] }
 
-export const BUILT: Batch[] = ['A', 'B', 'C', 'D'];
+export const BUILT: Batch[] = ['A', 'B', 'C', 'D', 'E'];
 
 export const REGISTRY: ScreenGroup[] = [
   { title: 'Account and sign-in', screens: [
@@ -27,7 +27,13 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/buyer/review', title: 'Leave a review', version: 'V2', batch: 'B' },
     { href: '/buyer/orders', title: 'My orders', version: 'V1', batch: 'B' },
     { href: '/buyer/alerts', title: 'Notifications', version: 'V1', batch: 'B' },
-    { href: '/buyer/add-role', title: 'Add another role', version: 'V1', batch: 'B' }
+    { href: '/buyer/add-role', title: 'Add another role', version: 'V1', batch: 'B' },
+    { href: '/buyer/supplier', title: 'Supplier storefront', version: 'V3', batch: 'E' },
+    { href: '/buyer/enquiry', title: 'Ask a supplier for a quote', version: 'V3', batch: 'E' },
+    { href: '/buyer/business-profile', title: 'Business buying profile', version: 'V3', batch: 'E' },
+    { href: '/buyer/requests', title: 'My buying requests', version: 'V3', batch: 'E' },
+    { href: '/buyer/rfq-new', title: 'Post a buying request', version: 'V3', batch: 'E' },
+    { href: '/buyer/rfq', title: 'Request and quote comparison', version: 'V3', batch: 'E' }
   ] },
   { title: 'Farmer', screens: [
     { href: '/farmer/home', title: 'Dashboard', version: 'V1', batch: 'C' },
@@ -44,7 +50,9 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/farmer/subscription', title: 'Subscription', version: 'V1', batch: 'C' },
     { href: '/farmer/reviews', title: 'Reviews', version: 'V2', batch: 'C' },
     { href: '/farmer/review-appeal', title: 'Ask us to check a review', version: 'V2', batch: 'C' },
-    { href: '/farmer/alerts', title: 'Notifications', version: 'V1', batch: 'C' }
+    { href: '/farmer/alerts', title: 'Notifications', version: 'V1', batch: 'C' },
+    { href: '/farmer/demand', title: 'Buyer demand (matching requests)', version: 'V3', batch: 'E' },
+    { href: '/farmer/demand-respond', title: 'Send a quote to a buyer', version: 'V3', batch: 'E' }
   ] },
   { title: 'Transporter', screens: [
     { href: '/transporter/signup', title: 'Sign-up: vehicle and documents', version: 'V2', batch: 'D' },
@@ -55,5 +63,15 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/transporter/job', title: 'Job and proof of delivery', version: 'V2', batch: 'D' },
     { href: '/transporter/profile', title: 'Profile', version: 'V2', batch: 'D' },
     { href: '/transporter/alerts', title: 'Notifications', version: 'V2', batch: 'D' }
+  ] },
+  { title: 'Farm supplier', screens: [
+    { href: '/supplier/signup', title: 'Supplier setup and verification', version: 'V3', batch: 'E' },
+    { href: '/supplier/home', title: 'Dashboard', version: 'V3', batch: 'E' },
+    { href: '/supplier/catalogue', title: 'Catalogue', version: 'V3', batch: 'E' },
+    { href: '/supplier/input-form', title: 'Add or edit a farm input', version: 'V3', batch: 'E' },
+    { href: '/supplier/quotes', title: 'Enquiries and buying requests', version: 'V3', batch: 'E' },
+    { href: '/supplier/respond', title: 'Reply with a quote', version: 'V3', batch: 'E' },
+    { href: '/supplier/orders', title: 'Orders', version: 'V3', batch: 'E' },
+    { href: '/supplier/alerts', title: 'Notifications', version: 'V3', batch: 'E' }
   ] }
 ];

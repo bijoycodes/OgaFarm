@@ -53,7 +53,7 @@ export default function Job() {
         <Button title="Running late" icon="clock" variant="secondary" onPress={() => toast('The buyer is told you are running late. Add a new time.')} />
       </>
     : step === 2 ? <Button title="Confirm delivery" icon="check" disabled={code.length !== 4 || wrong} loading={busy} onPress={() => go('delivered', 'Delivery confirmed')} />
-    : <Row gap={10}><Button title="Rate the buyer" icon="star" variant="secondary" onPress={() => toast('Opens a short review of the buyer')} style={{ flex: 1 }} /><Button title="Next job" onPress={() => nav.replace('/transporter/requests')} style={{ flex: 1 }} /></Row>;
+    : <Row gap={10}><Button title="Rate buyer" icon="star" variant="secondary" onPress={() => toast('Opens a short review of the buyer')} style={{ flex: 1 }} /><Button title="Next job" onPress={() => nav.replace('/transporter/requests')} style={{ flex: 1 }} /></Row>;
 
   return (
     <Screen keyboard footer={footer}>

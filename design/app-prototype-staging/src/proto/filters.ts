@@ -2,12 +2,16 @@
 import { useSyncExternalStore } from 'react';
 import { FARMS, PRODUCTS, type Product } from '@/data/sample';
 import { AVAIL, RADIUS, SORTS } from '@/data/delivery';
+import { INPUTS, SUPPLIER, type Input } from '@/data/supplier';
 
+export const SECTIONS = ['Produce', 'Farm inputs'] as const;
 export interface Filters {
+  /** Produce and livestock from farms, or farm inputs from suppliers (V3). */
+  section: (typeof SECTIONS)[number];
   q: string; cats: string[]; avail: string[]; radius: (typeof RADIUS)[number]; min: number; max: number;
   verified: boolean; fresh: boolean; sort: (typeof SORTS)[number];
 }
-export const DEFAULT_FILTERS: Filters = { q: '', cats: [], avail: [], radius: '50 km', min: 0, max: 0, verified: false, fresh: false, sort: 'Nearest first' };
+export const DEFAULT_FILTERS: Filters = { section: 'Produce', q: '', cats: [], avail: [], radius: '50 km', min: 0, max: 0, verified: false, fresh: false, sort: 'Nearest first' };
 
 let state = DEFAULT_FILTERS;
 const subs = new Set<() => void>();
@@ -34,6 +38,20 @@ export function applyFilters(f: Filters, list: Product[] = PRODUCTS) {
   return out;
 }
 
+/** Farm inputs (supplier catalogues) with the same filters. Availability uses the input states. */
+export function applyInputs(f: Filters, list: Input[] = INPUTS) {
+  const q = f.q.trim().toLowerCase();
+  const out = list.filter(p =>
+    (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || SUPPLIER.name.toLowerCase().includes(q)) &&
+    (!f.cats.length || f.cats.includes(p.cat)) &&
+    (!f.avail.length || f.avail.includes(p.status)) &&
+    (!f.fresh || p.confirmed.startsWith('Today')) &&
+    (!f.min || p.price >= f.min) && (!f.max || p.price <= f.max));
+  if (f.sort === 'Lowest price') out.sort((a, b) => a.price - b.price);
+  return out;
+}
+export const countFor = (f: Filters) => f.section === 'Farm inputs' ? applyInputs(f).length : applyFilters(f).length;
+
 /** Removable chips shown above the results. */
 export function activeChips(f: Filters): { label: string; clear: Partial<Filters> }[] {
   const chips: { label: string; clear: Partial<Filters> }[] = [];
@@ -41,7 +59,7 @@ export function activeChips(f: Filters): { label: string; clear: Partial<Filters
   f.avail.forEach(a => chips.push({ label: a, clear: { avail: f.avail.filter(x => x !== a) } }));
   if (f.radius !== DEFAULT_FILTERS.radius) chips.push({ label: f.radius === 'State' ? 'All of Delta State' : `Within ${f.radius}`, clear: { radius: DEFAULT_FILTERS.radius } });
   if (f.min || f.max) chips.push({ label: `₦${(f.min || 0).toLocaleString('en-NG')} – ${f.max ? '₦' + f.max.toLocaleString('en-NG') : 'any'}`, clear: { min: 0, max: 0 } });
-  if (f.verified) chips.push({ label: 'Verified farms', clear: { verified: false } });
+  if (f.verified) chips.push({ label: f.section === 'Farm inputs' ? 'Verified sellers' : 'Verified farms', clear: { verified: false } });
   if (f.fresh) chips.push({ label: 'Fresh stock', clear: { fresh: false } });
   return chips;
 }
