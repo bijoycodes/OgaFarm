@@ -10,6 +10,9 @@ Every screen of the OgaFarm mobile app prototype, in **every demo state**, in **
 | `OgaFarm-app-03-farmer.svg` | Board: all Farmer screens (incl. V3 buyer demand) |
 | `OgaFarm-app-04-transporter.svg` | Board: all Transporter screens |
 | `OgaFarm-app-05-farm-supplier.svg` | Board: all Farm supplier screens (V3) |
+| `OgaFarm-app-06-job-seeker.svg` | Board: all Job seeker screens (V5) |
+| `OgaFarm-app-07-farm-owner.svg` | Board: all Farm owner screens (V5) |
+| `OgaFarm-app-08-consultant.svg` | Board: all Consultant screens (V5) |
 | `screens/` | Every frame as its own sharp PNG (2×, 780×1688), numbered in app order: `001-group--screen--state--day.png`, `002-…--night.png`, … |
 | `manifest.json` | List of every frame (group, screen, state, day/night, file) |
 

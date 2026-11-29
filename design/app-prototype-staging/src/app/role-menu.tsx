@@ -56,6 +56,7 @@ export default function RoleMenu() {
         </Press>
       </View>
       <View style={{ borderRadius: radius.lg, backgroundColor: c.card, borderWidth: 1, borderColor: c.line }}>
+        <Plain icon="chat" label="Messages" onPress={() => close(() => router.push('/messages' as never))} />
         <Plain icon="gear" label="Account and settings" onPress={() => close(() => router.push('/account' as never))} />
         <View style={{ height: 1, backgroundColor: c.line }} />
         <Plain icon="logout" label="Sign out" onPress={() => close(() => router.replace('/auth/welcome'))} />

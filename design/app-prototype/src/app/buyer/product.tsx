@@ -96,7 +96,7 @@ export default function ProductScreen() {
             <T v="small" muted>{ABOUT[p.kind]}</T>
             <Row gap={10}>
               <Button title="Share" icon="share" variant="secondary" small onPress={share} style={{ flex: 1 }} />
-              <Button title="Message" icon="chat" variant="secondary" small onPress={() => toast('Messaging arrives in version 5')} style={{ flex: 1 }} />
+              <Button title="Message" icon="chat" variant="secondary" small onPress={() => nav.push('/message-thread', 'default')} style={{ flex: 1 }} />
             </Row>
           </Card>
         </Rise>

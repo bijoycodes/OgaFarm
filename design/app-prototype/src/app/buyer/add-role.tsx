@@ -13,7 +13,7 @@ import { Alert, Badge, Button, Card, Checklist, Press, Rise, Row, T } from '@/ui
 import { Screen } from '@/ui/screen';
 
 const ID = '/buyer/add-role';
-const VERSION = 3; // prototype covers V1, V2 and V3
+const VERSION = 5; // prototype covers V1 to V5
 
 export default function AddRole() {
   const { c } = useTheme();
@@ -30,6 +30,9 @@ export default function AddRole() {
     if (chosen.key === 'farmer') { acct.addRole('farmer'); setState('farmer added'); }
     else if (chosen.key === 'transporter') { acct.addRole('transporter'); nav.push('/transporter/signup', 'default'); }
     else if (chosen.key === 'supplier') { acct.addRole('supplier'); nav.push('/supplier/signup', 'default'); }
+    else if (chosen.key === 'jobseeker') { acct.addRole('jobseeker'); nav.push('/jobseeker/profile', 'new'); }
+    else if (chosen.key === 'consultant') { acct.addRole('consultant'); nav.push('/consultant/apply', 'default'); }
+    else if (chosen.key === 'farmowner') { acct.addRole('farmowner'); nav.push('/farmowner/home', 'new'); }
     else { toast(`${chosen.label} role added`); nav.replace('/buyer/browse'); }
   };
 

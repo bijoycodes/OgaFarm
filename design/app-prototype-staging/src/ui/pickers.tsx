@@ -97,7 +97,7 @@ export function PhoneInput({ value, onChangeText }: { value: string; onChangeTex
 }
 
 /* ---------- Sign-up role picker ---------- */
-export function RolePicker({ value, onChange, version = 3 }: { value: RoleKey; onChange: (k: RoleKey) => void; version?: number }) {
+export function RolePicker({ value, onChange, version = 5 }: { value: RoleKey; onChange: (k: RoleKey) => void; version?: number }) {
   const { c } = useTheme();
   const [open, setOpen] = useState(false);
   const cur = roleDef(value);

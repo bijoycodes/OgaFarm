@@ -1,6 +1,6 @@
 /* Account and settings — one screen for every role, opened from the avatar menu.
    (Switching and adding roles, and signing out, are in the avatar menu itself.) */
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { View } from 'react-native';
 import { useAccount, useProto, useScreenState } from '@/proto/Proto';
 import { Avatar, Card, LookSwitch, Rise, Row, T } from '@/ui/kit';
@@ -47,7 +47,8 @@ export default function Account() {
       <Rise i={2} style={{ gap: 8 }}>
         <T v="eyebrow">Settings</T>
         <ListCard>
-          <ListRow first icon="bell" title="Notification settings" sub="Orders, deliveries, reminders" onPress={open('Notification settings')} />
+          <ListRow first icon="chat" title="Messages" sub="Orders, quotes, jobs and consultants" onPress={() => router.push('/messages' as never)} />
+          <ListRow icon="bell" title="Notification settings" sub="Topics, channels and quiet hours" onPress={() => router.push('/notifications' as never)} />
           <ListRow icon="lock" title="Password and security" onPress={open('Password and security')} />
           <ListRow icon="shield" title="Privacy and data" onPress={open('Privacy and data')} />
         </ListCard>

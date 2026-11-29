@@ -32,5 +32,20 @@ export const TABS: Record<AppRole, TabDef[]> = {
     { name: 'quotes', label: 'Quotes', sf: 'doc.text', md: 'request_quote', icon: 'doc', badge: '2' },
     { name: 'orders', label: 'Orders', sf: 'shippingbox', md: 'receipt_long', icon: 'receipt' },
     { name: 'alerts', label: 'Alerts', sf: 'bell', md: 'notifications', icon: 'bell', badge: '2' }
+  ],
+  farmowner: [
+    { name: 'home', label: 'Hiring', sf: 'briefcase', md: 'work', icon: 'briefcase' },
+    { name: 'alerts', label: 'Alerts', sf: 'bell', md: 'notifications', icon: 'bell', badge: '2' }
+  ],
+  jobseeker: [
+    { name: 'jobs', label: 'Jobs', sf: 'magnifyingglass', md: 'search', icon: 'search' },
+    { name: 'applications', label: 'Applied', sf: 'doc.text', md: 'description', icon: 'doc' },
+    { name: 'profile', label: 'Profile', sf: 'person', md: 'person', icon: 'user' },
+    { name: 'alerts', label: 'Alerts', sf: 'bell', md: 'notifications', icon: 'bell', badge: '2' }
+  ],
+  consultant: [
+    { name: 'home', label: 'Home', sf: 'house', md: 'home', icon: 'home' },
+    { name: 'profile', label: 'Profile', sf: 'checkmark.seal', md: 'verified', icon: 'seal' },
+    { name: 'alerts', label: 'Alerts', sf: 'bell', md: 'notifications', icon: 'bell', badge: '1' }
   ]
 };

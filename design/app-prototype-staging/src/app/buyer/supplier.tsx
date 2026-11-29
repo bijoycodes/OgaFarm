@@ -42,7 +42,7 @@ export default function SupplierStore() {
             <T v="small" muted>{SUPPLIER.about}</T>
             <Row gap={6} wrap>{CATS.map(x => <Row key={x} gap={4} style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: radius.sm, backgroundColor: c.sunken }}><Icon name={catIcon(x)} size={13} color={c.ink2} /><T v="xs">{x}</T></Row>)}</Row>
             <Row gap={10}>
-              <Button title="Message" icon="chat" variant="secondary" small onPress={() => toast('Messaging arrives in version 5')} style={{ flex: 1 }} />
+              <Button title="Message" icon="chat" variant="secondary" small onPress={() => nav.push('/message-thread', 'default')} style={{ flex: 1 }} />
               <Button title="Ask for a quote" icon="doc" small onPress={() => ask('i1')} style={{ flex: 1 }} />
             </Row>
           </Card>

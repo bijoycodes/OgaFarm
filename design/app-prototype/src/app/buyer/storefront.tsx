@@ -48,7 +48,7 @@ export default function Storefront() {
             </View>
             <Row gap={10}>
               <Button title="Share" icon="share" variant="secondary" small onPress={share} style={{ flex: 1 }} />
-              <Button title="Message" icon="chat" variant="soft" small onPress={() => toast('Messaging arrives in version 5')} style={{ flex: 1 }} />
+              <Button title="Message" icon="chat" variant="soft" small onPress={() => nav.push('/message-thread', 'default')} style={{ flex: 1 }} />
             </Row>
           </Rise>
 

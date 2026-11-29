@@ -45,7 +45,7 @@ export function useAccount() {
   const { account, setAccount, added, addRole } = useProto();
   const base = ACCOUNTS[account], extra = (added[account] ?? []).filter(r => !base.roles.includes(r));
   const sub = { ...base.sub } as Partial<Record<AppRole, string>>;
-  extra.forEach(r => { sub[r] = r === 'farmer' ? 'Setting up your farm' : r === 'supplier' ? 'Setting up your store' : 'Setting up'; });
+  extra.forEach(r => { sub[r] = r === 'farmer' ? 'Setting up your farm' : r === 'supplier' ? 'Setting up your store' : r === 'consultant' ? 'Waiting for verification' : r === 'farmowner' ? 'Setting up hiring' : 'Setting up'; });
   return { key: account, setAccount, addRole, ...base, roles: [...base.roles, ...extra], sub };
 }
 

@@ -145,7 +145,7 @@ const STATUS_TONE: Record<string, Tone> = {
   'Pending review': 'warn', 'Approved': 'ok', 'Assigned': 'info', 'In transit': 'info', 'Delivered': 'ok', 'Open': 'ok', 'Quote sent': 'info',
   'Under review': 'warn', 'Resolved': 'ok', 'Waiting for reply': 'warn', 'Published': 'ok',
   'Low stock': 'warn', 'Out of stock': 'danger', 'Expected on date': 'info', 'Draft': 'neutral', 'Quoted': 'info', 'Accepted': 'ok',
-  'Ordered': 'ok', 'Closed': 'neutral', 'Withdrawn': 'neutral', 'Not chosen': 'neutral', 'Funded': 'ok', 'Refunded': 'info', 'Completed': 'neutral', 'Sourcing': 'info', 'Fulfilment': 'info'
+  'Ordered': 'ok', 'Closed': 'neutral', 'Withdrawn': 'neutral', 'Not chosen': 'neutral', 'Funded': 'ok', 'Refunded': 'info', 'Submitted': 'info', 'Reviewed': 'info', 'Shortlisted': 'gold', 'Hired': 'ok', 'Not selected': 'neutral', 'Verified': 'ok', 'Needs updating': 'warn', 'Inactive': 'neutral', 'Paused': 'neutral', 'Completed': 'neutral', 'Sourcing': 'info', 'Fulfilment': 'info'
 };
 export const Status = ({ s }: { s: string }) => <Badge tone={STATUS_TONE[s] ?? 'neutral'}>{s}</Badge>;
 export const Verified = () => <Badge tone="ok" icon="shield">Verified</Badge>;

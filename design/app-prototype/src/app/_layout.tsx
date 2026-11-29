@@ -32,6 +32,12 @@ function Root() {
           <Stack.Screen name="farmer" />
           <Stack.Screen name="transporter" />
           <Stack.Screen name="supplier" />
+          <Stack.Screen name="farmowner" />
+          <Stack.Screen name="jobseeker" />
+          <Stack.Screen name="consultant" />
+          <Stack.Screen name="messages" options={{ ...stackHeader(c), headerShown: true, title: 'Messages' }} />
+          <Stack.Screen name="message-thread" options={{ ...stackHeader(c), headerShown: true, title: '' }} />
+          <Stack.Screen name="notifications" options={{ ...stackHeader(c), headerShown: true, title: 'Notification settings' }} />
           <Stack.Screen name="account" options={{ ...stackHeader(c), headerShown: true, title: 'Account and settings' }} />
           <Stack.Screen name="role-menu" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.62, 0.95], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />
           <Stack.Screen name="screens" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.8, 1], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />

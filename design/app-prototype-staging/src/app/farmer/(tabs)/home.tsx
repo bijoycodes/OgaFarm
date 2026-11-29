@@ -9,7 +9,7 @@ import { useAccount, useNav, useProto, useScreenState } from '@/proto/Proto';
 import { useTheme } from '@/theme/ThemeProvider';
 import { space } from '@/theme/tokens';
 import { Alert, Button, Card, Empty, Rise, Row, Stat, StatGrid, T, TextLink } from '@/ui/kit';
-import { ListCard } from '@/ui/market';
+import { ListCard, ListRow } from '@/ui/market';
 import { Screen, TabHeader } from '@/ui/screen';
 import { Icon } from '@/ui/Icon';
 import { Press } from '@/ui/kit';
@@ -76,6 +76,15 @@ export default function Home() {
       </Rise>
 
       <Rise i={6} style={{ gap: 8 }}>
+        <T v="h3">Grow your farm</T>
+        <ListCard>
+          <ListRow first icon="briefcase" title="Hire farm workers" sub="1 open job · 9 applicants" onPress={() => nav.push('/farmer/jobs', 'default')} />
+          <ListRow icon="seal" title="Find a consultant" sub="Verified agronomists, vets and more" onPress={() => nav.push('/farmer/consultants', 'default')} />
+          <ListRow icon="map" title="Local markets" sub="Where to sell near Issele-Uku" onPress={() => nav.push('/farmer/markets', 'default')} />
+        </ListCard>
+      </Rise>
+
+      <Rise i={7} style={{ gap: 8 }}>
         <Row between><T v="h3">Recent orders</T><TextLink title="View all" onPress={() => nav.replace('/farmer/orders')} /></Row>
         <ListCard>{FARMER_ORDERS.slice(0, 3).map((o, i) => <FarmerOrderRow key={o.id} o={o} first={i === 0} />)}</ListCard>
       </Rise>

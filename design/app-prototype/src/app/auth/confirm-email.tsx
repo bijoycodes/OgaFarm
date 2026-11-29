@@ -18,11 +18,11 @@ export default function ConfirmEmail() {
   const next = () => {
     if (wrong) { haptic.warn(); return; }
     haptic.success();
-    const r = (['buyer', 'farmer', 'transporter', 'supplier'].includes(role) ? role : 'buyer') as AppRole;
-    setAccount(r === 'farmer' ? 'emeka' : r === 'transporter' ? 'sunday' : r === 'supplier' ? 'bola' : 'ngozi');
+    const r = (['buyer', 'farmer', 'transporter', 'supplier', 'farmowner', 'jobseeker', 'consultant'].includes(role) ? role : 'buyer') as AppRole;
+    setAccount(r === 'farmer' ? 'emeka' : r === 'transporter' ? 'sunday' : r === 'supplier' ? 'bola' : r === 'jobseeker' ? 'tunde' : r === 'consultant' ? 'adaeze' : r === 'farmowner' ? 'daniel' : 'ngozi');
     if (router.canDismiss()) router.dismissAll();
     // Transporters add their vehicle and documents next (step 2 of 3)
-    router.replace((r === 'transporter' ? '/transporter/signup' : r === 'supplier' ? '/supplier/signup' : ROLE_HOME[r]) as never);
+    router.replace((r === 'transporter' ? '/transporter/signup' : r === 'supplier' ? '/supplier/signup' : r === 'jobseeker' ? '/jobseeker/profile' : r === 'consultant' ? '/consultant/apply' : ROLE_HOME[r]) as never);
     toast('Email confirmed. Welcome to OgaFarm');
   };
   return (

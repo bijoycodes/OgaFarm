@@ -1,10 +1,10 @@
 /* Every app screen, for the floating "Screens" helper. `batch` = when it is designed:
    Batches not yet in BUILT are shown greyed out. */
-export type Batch = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
-export interface ScreenEntry { href: string; title: string; version: 'V1' | 'V2' | 'V3' | 'V4'; batch: Batch }
+export type Batch = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
+export interface ScreenEntry { href: string; title: string; version: 'V1' | 'V2' | 'V3' | 'V4' | 'V5'; batch: Batch }
 export interface ScreenGroup { title: string; screens: ScreenEntry[] }
 
-export const BUILT: Batch[] = ['A', 'B', 'C', 'D', 'E', 'F'];
+export const BUILT: Batch[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
 export const REGISTRY: ScreenGroup[] = [
   { title: 'Account and sign-in', screens: [
@@ -13,7 +13,10 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/auth/confirm-email', title: 'Confirm email (one time)', version: 'V1', batch: 'A' },
     { href: '/auth/signin', title: 'Sign in', version: 'V1', batch: 'A' },
     { href: '/auth/forgot-password', title: 'Forgot password', version: 'V1', batch: 'A' },
-    { href: '/account', title: 'Account and settings (all roles)', version: 'V1', batch: 'A' }
+    { href: '/account', title: 'Account and settings (all roles)', version: 'V1', batch: 'A' },
+    { href: '/messages', title: 'Messages (all roles)', version: 'V5', batch: 'G' },
+    { href: '/message-thread', title: 'Conversation', version: 'V5', batch: 'G' },
+    { href: '/notifications', title: 'Notification settings', version: 'V5', batch: 'G' }
   ] },
   { title: 'Buyer', screens: [
     { href: '/buyer/browse', title: 'Browse produce', version: 'V1', batch: 'B' },
@@ -61,7 +64,15 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/farmer/demand', title: 'Buyer demand (matching requests)', version: 'V3', batch: 'E' },
     { href: '/farmer/demand-respond', title: 'Send a quote to a buyer', version: 'V3', batch: 'E' },
     { href: '/farmer/group-request', title: 'Group order request', version: 'V4', batch: 'F' },
-    { href: '/farmer/rescue-form', title: 'Post a rescue deal', version: 'V4', batch: 'F' }
+    { href: '/farmer/rescue-form', title: 'Post a rescue deal', version: 'V4', batch: 'F' },
+    { href: '/farmer/jobs', title: 'Farm jobs (hiring)', version: 'V5', batch: 'G' },
+    { href: '/farmer/job-form', title: 'Post a farm job', version: 'V5', batch: 'G' },
+    { href: '/farmer/applicants', title: 'Applicants and private matches', version: 'V5', batch: 'G' },
+    { href: '/farmer/consultants', title: 'Consultant directory', version: 'V5', batch: 'G' },
+    { href: '/farmer/consultant', title: 'Consultant profile', version: 'V5', batch: 'G' },
+    { href: '/farmer/markets', title: 'Local markets', version: 'V5', batch: 'G' },
+    { href: '/farmer/market', title: 'Market details', version: 'V5', batch: 'G' },
+    { href: '/farmer/market-suggest', title: 'Suggest a market', version: 'V5', batch: 'G' }
   ] },
   { title: 'Transporter', screens: [
     { href: '/transporter/signup', title: 'Sign-up: vehicle and documents', version: 'V2', batch: 'D' },
@@ -82,5 +93,24 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/supplier/respond', title: 'Reply with a quote', version: 'V3', batch: 'E' },
     { href: '/supplier/orders', title: 'Orders', version: 'V3', batch: 'E' },
     { href: '/supplier/alerts', title: 'Notifications', version: 'V3', batch: 'E' }
+  ] },
+  { title: 'Job seeker', screens: [
+    { href: '/jobseeker/jobs', title: 'Farm jobs', version: 'V5', batch: 'G' },
+    { href: '/jobseeker/job', title: 'Job page (shared link)', version: 'V5', batch: 'G' },
+    { href: '/jobseeker/apply', title: 'Apply for a job', version: 'V5', batch: 'G' },
+    { href: '/jobseeker/applications', title: 'My applications', version: 'V5', batch: 'G' },
+    { href: '/jobseeker/contact-request', title: 'Contact request', version: 'V5', batch: 'G' },
+    { href: '/jobseeker/profile', title: 'Private work profile', version: 'V5', batch: 'G' },
+    { href: '/jobseeker/alerts', title: 'Notifications', version: 'V5', batch: 'G' }
+  ] },
+  { title: 'Farm owner', screens: [
+    { href: '/farmowner/home', title: 'Hiring', version: 'V5', batch: 'G' },
+    { href: '/farmowner/alerts', title: 'Notifications', version: 'V5', batch: 'G' }
+  ] },
+  { title: 'Consultant', screens: [
+    { href: '/consultant/apply', title: 'Consultant application', version: 'V5', batch: 'G' },
+    { href: '/consultant/home', title: 'Dashboard', version: 'V5', batch: 'G' },
+    { href: '/consultant/profile', title: 'Public profile', version: 'V5', batch: 'G' },
+    { href: '/consultant/alerts', title: 'Notifications', version: 'V5', batch: 'G' }
   ] }
 ];
