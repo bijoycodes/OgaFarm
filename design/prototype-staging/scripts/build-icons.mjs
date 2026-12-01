@@ -13,7 +13,10 @@ const ICONS = {
   sack: 'Basket', fish: 'Fish', seed: 'Plant', truck: 'Truck', briefcase: 'Briefcase', filter: 'Funnel', edit: 'PencilSimple',
   image: 'Image', star: 'Star', lock: 'Lock', wifi: 'WifiSlash', phone: 'DeviceMobile', tag: 'Tag', grid: 'SquaresFour',
   doc: 'FileText', list: 'ListBullets', logout: 'SignOut', eye: 'Eye', eyeOff: 'EyeSlash', mail: 'EnvelopeSimple',
-  seal: 'SealCheck', coins: 'HandCoins', handshake: 'Handshake', scales: 'Scales', sun: 'Sun', moon: 'Moon', monitor: 'Monitor', camera: 'Camera', flag: 'Flag', map: 'MapTrifold', route: 'Path', gauge: 'Gauge', calendar: 'CalendarBlank', navigation: 'NavigationArrow', thumbsup: 'ThumbsUp'
+  seal: 'SealCheck', coins: 'HandCoins', handshake: 'Handshake', scales: 'Scales', sun: 'Sun', moon: 'Moon', monitor: 'Monitor', camera: 'Camera', flag: 'Flag', map: 'MapTrifold', route: 'Path', gauge: 'Gauge', calendar: 'CalendarBlank', navigation: 'NavigationArrow', thumbsup: 'ThumbsUp',
+  gear: 'Gear', wallet: 'Wallet', chart: 'ChartBar', trash: 'Trash', download: 'DownloadSimple', prohibit: 'Prohibit', undo: 'ArrowCounterClockwise',
+  bank: 'Bank', megaphone: 'Megaphone', key: 'Key', sparkle: 'Sparkle', userCheck: 'UserCheck', arrowRight: 'ArrowRight', dots: 'DotsThree',
+  chevDown: 'CaretDown', gavel: 'Gavel', clipboard: 'ClipboardText', storefront: 'Storefront', fingerprint: 'Fingerprint', globe: 'Globe', percent: 'Percent'
 };
 
 // A few icons also need the filled weight (e.g. star ratings). Key is the name used in <Icon name>.

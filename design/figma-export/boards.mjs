@@ -1,15 +1,25 @@
-// Builds Figma-ready SVG boards from the captured screens (output/manifest.json).
+// Builds Figma-ready SVG boards from captured screens (a folder's manifest.json).
 // One SVG per group; drag it into Figma and it becomes one board with named layers:
-// a row per screen, a pair of phone frames (Day · Night) per demo state, with titles.
+// a row per screen, a pair of frames (Day · Night) per demo state, with titles.
+// Used for the mobile app (output/app, phone frames) and the admin web app (output/admin, desktop frames).
+// Run on its own: `node boards.mjs` (app) or `node boards.mjs admin`.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(HERE, 'output');
-const { screens } = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8'));
+export const PRODUCTS = {
+  app: { dir: 'app', W: 390, H: 844, R: 36, label: 'OgaFarm app', file: 'OgaFarm-app', device: (w, h) => `iPhone ${w}×${h}` },
+  admin: { dir: 'admin', W: 1440, H: 900, R: 12, label: 'OgaFarm admin', file: 'OgaFarm-admin', device: (w, h) => `desktop browser ${w}×${h}` }
+};
 
-const W = 390, H = 844, R = 36;           // phone screen size (points) and corner radius
+export function buildBoards(kind = 'app') {
+const P = PRODUCTS[kind];
+const OUT = path.join(HERE, 'output', P.dir);
+const { screens } = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8'));
+for (const f of fs.readdirSync(OUT)) if (f.endsWith('.svg')) fs.rmSync(path.join(OUT, f)); // old boards (group names may change)
+
+const W = P.W, H = P.H, R = P.R;          // frame size (points) and corner radius
 const PAIR_GAP = 24, STATE_GAP = 72, ROW_GAP = 120, PAD = 120;
 const CAP_H = 76, LOOK_H = 30, HEAD_H = 190;
 const C = { bg: '#F5FAF6', ink: '#173D2A', muted: '#536A5D', line: '#DCEADF', green: '#2D7A4E', soft: '#E5F2E9', v2: '#285F92', v2bg: '#E7F0F8' };
@@ -53,10 +63,10 @@ for (const gi of groups) {
       const v2 = r.version === 'V2';
       // caption: screen name, version badge, state
       let card = `<text x="${x}" y="${y + 30}" font-family="${FONT}" font-size="26" font-weight="800" fill="${C.ink}">${esc(r.title)}</text>`;
-      const bw = r.version.length > 2 ? 64 : 40; // "Policy" needs a wider badge
-      card += `<rect x="${x}" y="${y + 44}" width="${bw}" height="24" rx="6" fill="${v2 ? C.v2bg : C.soft}"/>`;
-      card += `<text x="${x + bw / 2}" y="${y + 61}" text-anchor="middle" font-family="${FONT}" font-size="14" font-weight="800" fill="${v2 ? C.v2 : C.green}">${r.version}</text>`;
-      card += `<text x="${x + bw + 12}" y="${y + 62}" font-family="${FONT}" font-size="18" font-weight="700" fill="${C.muted}">${esc(st.name)}${r.states.length > 1 ? ` · state ${ti + 1} of ${r.states.length}` : ''}</text>`;
+      const bw = !r.version ? 0 : r.version.length > 2 ? 64 : 40; // "Policy" needs a wider badge; admin screens have none
+      if (bw) card += `<rect x="${x}" y="${y + 44}" width="${bw}" height="24" rx="6" fill="${v2 ? C.v2bg : C.soft}"/>`;
+      if (bw) card += `<text x="${x + bw / 2}" y="${y + 61}" text-anchor="middle" font-family="${FONT}" font-size="14" font-weight="800" fill="${v2 ? C.v2 : C.green}">${r.version}</text>`;
+      card += `<text x="${x + (bw ? bw + 12 : 0)}" y="${y + 62}" font-family="${FONT}" font-size="18" font-weight="700" fill="${C.muted}">${esc(st.name)}${r.states.length > 1 ? ` · state ${ti + 1} of ${r.states.length}` : ''}</text>`;
       for (const [k, shot] of [['Day', st.day], ['Night', st.night]]) {
         if (!shot) continue;
         const fx = k === 'Day' ? x : x + W + PAIR_GAP, fy = y + CAP_H + LOOK_H;
@@ -75,15 +85,18 @@ for (const gi of groups) {
   });
 
   const head = `<g id="Header">`
-    + `<text x="${PAD}" y="${PAD + 56}" font-family="${DISPLAY}" font-size="64" font-weight="600" fill="${C.ink}">OgaFarm app · ${esc(group)}</text>`
-    + `<text x="${PAD}" y="${PAD + 104}" font-family="${FONT}" font-size="24" fill="${C.muted}">${rows.length} screens · ${totalImages} frames (every demo state, day and night) · iPhone ${W}×${H} · sample data</text>`
+    + `<text x="${PAD}" y="${PAD + 56}" font-family="${DISPLAY}" font-size="64" font-weight="600" fill="${C.ink}">${P.label} · ${esc(group)}</text>`
+    + `<text x="${PAD}" y="${PAD + 104}" font-family="${FONT}" font-size="24" fill="${C.muted}">${rows.length} screens · ${totalImages} frames (every demo state, day and night) · ${P.device(W, H)} · sample data</text>`
     + `<rect x="${PAD}" y="${PAD + 134}" width="${width - PAD * 2}" height="2" fill="${C.line}"/></g>`;
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`
-    + `<title>OgaFarm app · ${esc(group)}</title><defs>${defs}</defs>`
+    + `<title>${P.label} · ${esc(group)}</title><defs>${defs}</defs>`
     + `<rect id="Background" width="${width}" height="${height}" fill="${C.bg}"/>${head}${body}</svg>`;
-  const name = `OgaFarm-app-${String(gi + 1).padStart(2, '0')}-${slug(group)}.svg`;
+  const name = `${P.file}-${String(gi + 1).padStart(2, '0')}-${slug(group)}.svg`;
   fs.writeFileSync(path.join(OUT, name), svg);
   written.push(`${name}  (${rows.length} screens, ${totalImages} frames, ${(Buffer.byteLength(svg) / 1048576).toFixed(1)} MB)`);
 }
 console.log(written.join('\n'));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) buildBoards(process.argv[2] === 'admin' ? 'admin' : 'app');

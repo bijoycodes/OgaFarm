@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Clickable OgaFarm UI prototype, organised by release version. Sample data only.",
+  "description": "OgaFarm admin web console prototype (staff only). Sample data only.",
   "scripts": {
     "dev": "vite --port 5173 --host 127.0.0.1",
     "tunnel": "cloudflared tunnel --url http://localhost:5173",

@@ -1,60 +1,63 @@
-# OgaFarm UI prototype (staging)
+# OgaFarm admin console (staging)
 
-> **Staging copy** of `design/prototype`. Try changes here first; once approved, copy them to `design/prototype`, which is the version shared with the client. Runs on port **5174** (main prototype: 5173).
+> **Staging copy** of `design/prototype`. Try changes here first; once approved, copy them to `design/prototype`, the version shared with the client. Runs on port **5174** (live: 5173).
 
-A clickable prototype of the OgaFarm app with sample data only, built in React (Vite + TypeScript).
-There is no backend and no real payments, and nothing is saved. Its job is to show how each release will look and work before we build it for real.
-The shared components and design tokens are written so the production apps (Next.js web and admin, Expo mobile) can reuse them.
+The web app is **for OgaFarm staff only**. Buyers, farmers, suppliers, transporters and everyone else use the mobile app (`design/app-prototype`), which has no admin login. This is a clickable prototype with sample data. There is no backend and no real payments, and nothing is saved.
 
-**Design system:** made with the UI/UX Pro Max skill (Organic Biophilic style, softened agriculture palette, Lora + Nunito Sans, Phosphor icons). Rules and reasoning: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
+**Design system:** the same as the mobile app. It was made with the UI/UX Pro Max skill (Organic Biophilic style, softened agriculture palette, Lora + Nunito Sans, Phosphor icons), with day and night modes. Rules and reasoning: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 
-## Versions
-The screens are organised by release, one folder per version, matching `docs/product/roadmap.md`:
+## Run it
+```bash
+npm run dev --prefix design/prototype-staging
+```
+Then open http://127.0.0.1:5174. Pick a staff role on the sign-in page and press Sign in. The **View as** menu in the top bar switches role without signing out.
 
-| Version | Folder | Roadmap | Status |
-|---|---|---|---|
-| V1 · MVP: Farmer sells, buyer buys | `versions/v1-mvp` | I1 | **Built** (35 screens) |
-| V2 · Delivery and trust | `versions/v2-delivery-trust` | I2 | **Built** (17 new, 3 updated) |
-| V3 · Suppliers and business buying | `versions/v3-suppliers-b2b` | I3 | Planned |
-| V4 · Group buying and rescue produce | `versions/v4-group-rescue` | I4 | Planned |
-| V5 · Jobs, consultants and markets | `versions/v5-jobs-consultants-markets` | I5 | Planned |
-| V6 · Launch polish | `versions/v6-launch` | I6 | Planned |
+## Staff roles (docs/product/roles-and-permissions.md §2)
+| Role | Sample staff | Modules |
+|---|---|---|
+| Super admin | Tunde Adeyemi | Everything, including Settings (plans, fees, policies, staff, rules) |
+| Verification reviewer | Aisha Bello | Verification queue and private documents; users (read only) |
+| Content moderator | Ifeoma Nnaji | Listings and safety reports, reviews, groups and rescue, jobs, consultants, markets, appeals |
+| Finance officer | Kelechi Obi | Orders, disputes, refunds (approve), payouts (hold and release), payments, subscriptions |
+| Support agent | Zainab Musa | Users, orders, deliveries and code help, disputes, refund requests, appeals, privacy and deletion, notifications |
 
-Each version folder has a `README.md` (what it adds) and an `index.ts` (its list of screens). In the prototype, choosing a version shows every screen that exists at that point. A later version can replace an earlier screen by reusing its `id`, and the screen index then marks it "Updated in vN".
+All roles can see the Overview and their own audit log. Opening a module your role can't use shows "You don't have access".
+
+## Screens
+- **Sign in**: work email and password (no 2-step code). Also a locked account state and a forgot-password page (resets go through a super admin).
+- **Overview**: what needs attention for the signed-in role, alerts, and money paid through the gateway in the last 7 days.
+- **People**: users (suspend, lift a suspension, password reset), the verification queue (documents, checklist, approve, ask for info, reject), and suspensions and appeals (reviewed by someone else, uphold or overturn).
+- **Marketplace**: listings and safety reports (keep, hide, remove; stale stock), reviews, orders (payment split, no commission), deliveries and code help (resend the code, call the buyer, return to the seller; staff can never confirm a delivery for the buyer), groups and rescue.
+- **Money**: disputes (hold only the amount in question, partial refunds), refunds (finance approves, back to the original payment method, tracking), payouts (24 h hold, eligible, on hold, paid out; hold and release), payments and reconciliation (mismatch on the old ₦54,000 price), subscriptions (₦30,000, ₦45,000, ₦95,000; reminders, grace period).
+- **Community**: job posts (remove ones that ask workers for a fee), consultant listings, suggested markets.
+- **Compliance**: privacy and deletion requests (identity check, blocked by open orders, what is kept), notifications (service, safety, marketing to people who opted in only), audit log, settings.
+
+Each list opens a detail panel on the right. Decisions ask for a reason, which is shown to the user and saved in the audit log. Page links work: for example `#/refunds/RF-1095`.
 
 ## Folder layout
 ```
 design/prototype-staging/
   index.html, package.json, vite.config.ts, tsconfig.json
-  public/icon.png                 app icon
-  public/images/                  sample photos (free Unsplash/Pexels licence, see images/CREDITS.md)
+  public/                         logos and app icon
+  scripts/build-icons.mjs         extracts the Phosphor icons we use into src/shared/ui/icons.generated.ts
   scripts/make-artifact.mjs       turns the build into a shareable page
-  scripts/build-icons.mjs         extracts the Phosphor icons we use (regular weight) into src/shared/ui/icons.generated.ts
-  src/
-    main.tsx                      entry point
-    app/                          prototype shell: toolbar, version picker, screen index, design system page
-    shared/
-      styles/                     tokens.css (soft palette, light and dark), base, components, layouts
-      ui/                         Icon and UI components (buttons, badges, alerts, cards, fields…)
-      layout/shells.tsx           public header/footer and the signed-in app shell (farmer, buyer, admin)
-      blocks.tsx                  plans, share sheet, stock update, marketplace browse
-      data/sample.ts              sample farms, products, orders and plans
-      registry.ts                 types for screens and versions
-  versions/
-    index.ts                      list of all versions in order
-    v1-mvp/                       built: README, index.ts, screens/
-    v2-…/ to v6-…/                planned: README and index.ts with planned screens
+  src/main.tsx                    entry point
+  src/shared/styles/              tokens.css (light and dark), components.css, motion.css (same as the app)
+  src/shared/ui/                  Icon and the generated icon set
+  src/admin/
+    App.tsx                       sign in, shell (sidebar by role, top bar), confirm dialog, toast
+    state.tsx                     signed-in role, page in the URL hash, theme, toast, dialog
+    nav.ts                        modules and which roles can open them
+    ui.tsx                        admin UI kit: table, drawer, stat, segmented filter, status badges…
+    data.ts                       sample data, matching the mobile app
+    styles.css                    admin layout
+    pages/                        overview, people, market, money, compliance
 ```
 
-## Run it
+## Checks
 ```bash
-npm install --prefix design/prototype-staging
-npm run dev --prefix design/prototype-staging      # http://127.0.0.1:5174
-npm run build --prefix design/prototype-staging    # type-check + production build in dist/
-npm run icons --prefix design/prototype-staging    # after adding an icon name to scripts/build-icons.mjs
+npm run typecheck --prefix design/prototype-staging
+npm run build --prefix design/prototype-staging
 ```
 
-## Add the next version
-1. Create screens in `versions/v2-delivery-trust/screens/` using the shared components.
-2. List them in that folder's `index.ts` (`status: 'new'`, or `'updated'` when replacing a V1 screen with the same `id`).
-3. Set the version's `status` to `'built'`.
+The old public website and the farmer, buyer and transporter web screens were removed on 1 Dec 2026, because those users now use only the mobile app. They are still in git history and in `design/prototype` until this staging copy is pushed to live.

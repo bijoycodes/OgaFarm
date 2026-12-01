@@ -8,8 +8,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@shared': fileURLToPath(new URL('./src/shared', import.meta.url)),
-      '@app': fileURLToPath(new URL('./src/app', import.meta.url))
+      '@shared': fileURLToPath(new URL('./src/shared', import.meta.url))
     }
   },
   build: { outDir: 'dist', assetsDir: 'assets', sourcemap: false }

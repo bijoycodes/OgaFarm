@@ -13,7 +13,7 @@
     "allowImportingTsExtensions": false,
     "noEmit": true,
     "baseUrl": ".",
-    "paths": { "@shared/*": ["src/shared/*"], "@app/*": ["src/app/*"] }
+    "paths": { "@shared/*": ["src/shared/*"] }
   },
-  "include": ["src", "versions", "vite-env.d.ts"]
+  "include": ["src", "vite-env.d.ts"]
 }

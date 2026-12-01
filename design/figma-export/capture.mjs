@@ -8,7 +8,8 @@ import puppeteer from 'puppeteer';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP_URL = (process.env.APP_URL ?? 'http://localhost:8090').replace(/\/$/, '');
-const OUT = path.join(HERE, 'output', 'screens');
+const ROOT = path.join(HERE, 'output', 'app');
+const OUT = path.join(ROOT, 'screens');
 const W = 390, H = 844, SCALE = 2;
 const LOOKS = ['light', 'dark'];
 
@@ -39,7 +40,7 @@ const SCREENS_BTN = '[aria-label="Prototype: open the screens list"]';
 const HIDE_HELPERS = `${SCREENS_BTN}{display:none!important}`;
 
 /* ---------- start: clear what is being replaced ---------- */
-const MANIFEST = path.join(HERE, 'output', 'manifest.json');
+const MANIFEST = path.join(ROOT, 'manifest.json');
 let kept = [];
 if (partial && fs.existsSync(MANIFEST)) {
   const old = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')).screens;
@@ -48,7 +49,7 @@ if (partial && fs.existsSync(MANIFEST)) {
     else kept.push(e);
   }
 } else {
-  fs.rmSync(path.join(HERE, 'output'), { recursive: true, force: true }); // full run: remove every old image and board
+  fs.rmSync(ROOT, { recursive: true, force: true }); // full run: remove every old app image and board (output/admin is left alone)
 }
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await puppeteer.launch({ headless: true, protocolTimeout: 300000, args: ['--hide-scrollbars'] });
@@ -146,4 +147,5 @@ fs.writeFileSync(MANIFEST, JSON.stringify({ app: APP_URL, captured: new Date().t
 console.log(`\nDone: ${n} images ${partial ? `replaced for ${ONLY.join(', ')}` : 'captured'} · ${all.length} in total, numbered 1–${all.length} in ${path.relative(process.cwd(), OUT)}`);
 
 // rebuild the Figma boards from the numbered images
-await import('./boards.mjs');
+const { buildBoards } = await import('./boards.mjs');
+buildBoards('app');
