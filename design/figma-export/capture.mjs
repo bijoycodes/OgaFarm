@@ -16,7 +16,7 @@ const LOOKS = ['light', 'dark'];
 const registrySrc = fs.readFileSync(path.join(HERE, '..', 'app-prototype-staging', 'src', 'proto', 'registry.ts'), 'utf8');
 const groups = [];
 for (const m of registrySrc.matchAll(/\{ title: '([^']+)', screens: \[([\s\S]*?)\] \}/g)) {
-  const screens = [...m[2].matchAll(/\{ href: '([^']+)', title: '([^']+)', version: '(V\d)'/g)].map(s => ({ href: s[1], title: s[2], version: s[3] }));
+  const screens = [...m[2].matchAll(/\{ href: '([^']+)', title: '([^']+)', version: '(V\d|Policy)'/g)].map(s => ({ href: s[1], title: s[2], version: s[3] }));
   groups.push({ title: m[1] === 'Account and sign-in' ? 'Sign-in & account' : m[1], screens });
 }
 // Sheets and menus the app's list leaves out
@@ -51,7 +51,7 @@ if (partial && fs.existsSync(MANIFEST)) {
   fs.rmSync(path.join(HERE, 'output'), { recursive: true, force: true }); // full run: remove every old image and board
 }
 fs.mkdirSync(OUT, { recursive: true });
-const browser = await puppeteer.launch({ headless: true, args: ['--hide-scrollbars'] });
+const browser = await puppeteer.launch({ headless: true, protocolTimeout: 300000, args: ['--hide-scrollbars'] });
 const page = await browser.newPage();
 await page.setViewport({ width: W, height: H, deviceScaleFactor: SCALE });
 // No entrance animations (the app's own web-only switch), so every capture is final

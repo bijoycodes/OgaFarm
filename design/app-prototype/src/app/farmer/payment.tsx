@@ -11,6 +11,7 @@ import { space } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
 import { Button, Card, Kv, Rise, T } from '@/ui/kit';
 import { Skel } from '@/ui/market';
+import { gatewayFee } from '@/components/policy';
 import { Screen } from '@/ui/screen';
 
 export default function Payment() {
@@ -39,7 +40,7 @@ export default function Payment() {
           {state === 'active' && <>
             <T v="h2" center>Your Annual plan is active</T>
             <T v="small" muted center>Paid until 23 Nov 2027. Next, verify your farm so buyers can see your storefront.</T>
-            <View style={{ alignSelf: 'stretch' }}><Kv rows={[['Amount', naira(95000)], ['Reference', 'OGF-SUB-88213'], ['Confirmed', '23 Nov 2026, 11:42 am']]} /></View>
+            <View style={{ alignSelf: 'stretch' }}><Kv rows={[['Annual plan', naira(95000)], ['Gateway fee', naira(gatewayFee(95000))], ['Total paid', naira(95000 + gatewayFee(95000))], ['Reference', 'OGF-SUB-88213'], ['Confirmed', '23 Nov 2026, 11:42 am']]} /></View>
             <Button title="Continue to verification" onPress={() => nav.replace('/farmer/verification', 'default')} style={{ alignSelf: 'stretch' }} />
           </>}
           {state === 'failed' && <>

@@ -271,7 +271,7 @@
       "epic": "Auth & accounts",
       "refined": true,
       "status": "pending",
-      "title": "Registration with phone/email OTP and consent",
+      "title": "Registration with password, one-time email confirmation, age check and consent",
       "surfaces": [
         "api",
         "web",
@@ -281,11 +281,13 @@
         "Register with phone (primary) or email; OTP verifies the contact",
         "Terms and privacy consent is required and stored (who, what, when, policy version); marketing opt-in is separate and optional",
         "Rate limits on registration and OTP send/verify",
-        "OTP provider sits behind an interface with a log driver for local and test"
+        "OTP provider sits behind an interface with a log driver for local and test",
+        "User confirms they are 18 or older; Terms and Privacy box is unticked by default and links to both; marketing box is separate and unticked; accepted policy versions and wording recorded"
       ],
       "refs": [
         "F02",
-        "BR-NOT-02"
+        "BR-NOT-02",
+        "BR-ACC-11"
       ],
       "depends_on": [
         "I0-09"
@@ -352,12 +354,14 @@
         "mobile"
       ],
       "acceptance": [
-        "GET /v1/plans returns Quarterly ₦30,000 / 3 months, Half-yearly ₦54,000 / 6 months, Annual ₦95,000 / 12 months, with benefits",
-        "Pricing section on the landing page and in farmer onboarding"
+        "GET /v1/plans returns Quarterly ₦30,000 / 3 months, Half-yearly ₦45,000 / 6 months, Annual ₦95,000 / 12 months, with benefits",
+        "Pricing section on the landing page and in farmer onboarding",
+        "Before paying, show price, currency, taxes, gateway fee (paid by the subscriber), plan length, renewal type, how to cancel and refund conditions"
       ],
       "refs": [
         "F04",
-        "BR-SUB-02"
+        "BR-SUB-02",
+        "D29"
       ],
       "depends_on": [
         "I1-02"
@@ -673,7 +677,9 @@
         "Buyer chooses quantity and pickup; the order total shows product subtotal and fees",
         "Stock is reserved atomically; concurrent checkouts cannot oversell (concurrency test)",
         "Unpaid reservations expire and release stock",
-        "Price change during checkout makes the buyer re-confirm"
+        "Price change during checkout makes the buyer re-confirm",
+        "Checkout breakdown shows seller, product subtotal, delivery as its own line or free delivery, gateway fee (buyer pays), taxes, total, payment recipient, cancellation and refund terms",
+        "Full payment upfront only; no deposit or pay-on-delivery options"
       ],
       "refs": [
         "F08",
@@ -681,7 +687,9 @@
         "BR-ORD-02",
         "BR-ORD-03",
         "U13",
-        "AT05"
+        "AT05",
+        "BR-PAY-10",
+        "BR-PAY-13"
       ],
       "depends_on": [
         "I1-13",
@@ -703,12 +711,21 @@
       "acceptance": [
         "Order payment uses the gateway interface from I1-05; confirmation only via verified webhook",
         "States created → payment_pending → confirmed → preparing → ready_for_pickup → delivered, plus cancelled and refunded; every transition audited",
-        "Refund webhook moves the order to refunded and releases stock where applicable"
+        "Refund webhook moves the order to refunded and releases stock where applicable",
+        "Payment goes through the gateway's marketplace split; OgaFarm never holds marketplace money; subscription revenue is recorded separately",
+        "Seller sees verified payment confirmation before preparing",
+        "Payout becomes eligible 24 hours after code-verified pickup or delivery with no dispute; admin can confirm from evidence; holds only during a documented dispute or fraud check",
+        "Seller sees net payout and payout status per order",
+        "Refunds approved by admin, full or partial, to the original payment method, started within 5 business days, tracked for the buyer and audited"
       ],
       "refs": [
         "F08",
         "BR-ORD-01",
-        "BR-PAY-04"
+        "BR-PAY-04",
+        "BR-PAY-08",
+        "BR-PAY-09",
+        "BR-PAY-12",
+        "BR-PAY-14"
       ],
       "depends_on": [
         "I1-16"
@@ -729,10 +746,13 @@
       "acceptance": [
         "Farmer sees incoming orders, confirms, marks preparing, ready for pickup, and handed over",
         "Buyer confirms collection; order becomes delivered",
-        "Only the order's farmer and buyer can view it"
+        "Only the order's farmer and buyer can view it",
+        "Handover is confirmed with the buyer's pickup code; buyer has 24 hours to report a problem"
       ],
       "refs": [
-        "F08"
+        "F08",
+        "BR-TRN-06",
+        "BR-ORD-08"
       ],
       "depends_on": [
         "I1-17"
@@ -859,12 +879,17 @@
         "web",
         "mobile"
       ],
-      "acceptance": [],
+      "acceptance": [
+        "Transporter cannot mark an order delivered without the buyer's unique PIN or OTP; buyer is told to check every item before giving it; admin help if the code can't be given",
+        "Transporter payout follows verified completion"
+      ],
       "refs": [
         "F12",
         "S10",
         "BR-TRN-05",
-        "AT08"
+        "AT08",
+        "BR-TRN-06",
+        "BR-PAY-09"
       ],
       "depends_on": [
         "I2-E2"
@@ -883,10 +908,15 @@
         "mobile",
         "admin"
       ],
-      "acceptance": [],
+      "acceptance": [
+        "Disputes must be raised within 24 hours of verified delivery; open disputes hold only that order's payout",
+        "Admin decision: no refund, partial or full refund"
+      ],
       "refs": [
         "F21",
-        "BR-ORD-08"
+        "BR-ORD-08",
+        "BR-PAY-12",
+        "BR-PAY-14"
       ],
       "depends_on": [
         "I2-E3"
@@ -1062,20 +1092,23 @@
       "epic": "Group buying",
       "refined": false,
       "status": "pending",
-      "title": "Per-member payment, funding rules, cancellation and proportional refunds",
+      "title": "Per-member payment, funding rules, cancellation and full refunds",
       "surfaces": [
         "api",
         "web",
         "mobile"
       ],
-      "acceptance": [],
+      "acceptance": [
+        "A group that misses its target by the deadline gives every member a full refund"
+      ],
       "refs": [
         "F10",
         "BR-GRP-03",
         "BR-GRP-04",
         "BR-GRP-05",
         "BR-PAY-07",
-        "AT08"
+        "AT08",
+        "D32"
       ],
       "depends_on": [
         "I4-E1"
@@ -1207,18 +1240,21 @@
       "epic": "Integrations",
       "refined": false,
       "status": "pending",
-      "title": "Live payment gateway, SMS/OTP, email, push and opt-in WhatsApp",
+      "title": "Live payment gateway, email, push and opt-in WhatsApp and SMS alerts",
       "surfaces": [
         "api",
         "web",
         "mobile"
       ],
-      "acceptance": [],
+      "acceptance": [
+        "Live marketplace payments are switched on only after the legal and regulatory check (Q18) and the gateway confirms split and delayed settlement"
+      ],
       "refs": [
         "F04",
         "F16",
         "BR-NOT-01",
-        "BR-PAY-05"
+        "BR-PAY-05",
+        "BR-PAY-08"
       ],
       "depends_on": [
         "I5-E4"

@@ -4,7 +4,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { InputTile } from '@/components/supplier';
-import { naira } from '@/data/sample';
+import { naira, qtyText } from '@/data/sample';
 import { INPUTS, SUPPLIER } from '@/data/supplier';
 import { useNav, useScreenState } from '@/proto/Proto';
 import { haptic } from '@/proto/haptics';
@@ -30,12 +30,13 @@ export default function Enquiry() {
 
   if (state === 'sent') return (
     <Screen footer={<>
-      <Button title="Back to the store" onPress={() => nav.replace('/buyer/supplier')} />
+      <Button title="See the quote status" onPress={() => nav.push('/buyer/supplier-quote', 'waiting')} />
+      <Button title="Back to the store" variant="secondary" onPress={() => nav.replace('/buyer/supplier')} />
       <Button title="Keep browsing" variant="ghost" onPress={() => nav.replace('/buyer/browse')} />
     </>}>
       <Stack.Screen options={{ title: 'Enquiry sent', headerBackVisible: false }} />
-      <Rise><Empty icon="check" tone="ok" title="Enquiry sent">{SUPPLIER.name} usually replies within 2 hours. We notify you when the quote arrives, and you decide then.</Empty></Rise>
-      <Rise i={1}><Card><Kv rows={[['Item', p.name], ['Quantity', `${qty} ${p.unit}${qty === 1 ? '' : 's'}`], ['Delivery', how], ['Needed by', when], ['Guide price', naira(p.price * qty)]]} /></Card></Rise>
+      <Rise><Empty icon="check" tone="ok" title="Enquiry sent">{SUPPLIER.name} usually replies within 2 hours. We notify you when the quote arrives. Then you can accept and pay, decline, or message them.</Empty></Rise>
+      <Rise i={1}><Card><Kv rows={[['Item', p.name], ['Quantity', qtyText(qty, p.unit)], ['Delivery', how], ['Needed by', when], ['Guide price', naira(p.price * qty)]]} /></Card></Rise>
     </Screen>
   );
 

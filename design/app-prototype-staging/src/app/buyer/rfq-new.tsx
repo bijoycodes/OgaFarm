@@ -81,6 +81,7 @@ export default function RfqNew() {
           <Field label="Deliver to" required><Input value={dest} onChangeText={setDest} /></Field>
           <Field label="How fast"><Select label="How fast" options={SPEEDS} value={speed} onChange={setSpeed} /></Field>
           <Field label="Transport" hint="Transport is always priced separately."><Select label="Transport" options={METHODS} value={method} onChange={setMethod} /></Field>
+          {method.startsWith('Air') && <Alert tone="info" icon="lock" title="Air cargo and international">You can pay only after the logistics provider confirms the shipment is allowed and sends the freight quote.</Alert>}
           <Field label="Quotes by"><Select label="Quotes by" options={DEADLINES} value={deadline} onChange={setDeadline} /></Field>
         </Card>
       </Rise>

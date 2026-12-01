@@ -13,6 +13,8 @@ import { Icon } from '@/ui/Icon';
 import { Alert, Button, Card, Field, Input, Kv, Press, Rise, Row, Status, T, Timeline } from '@/ui/kit';
 import { Choice, Route, Who } from '@/ui/market';
 import { Screen } from '@/ui/screen';
+import { TextLink } from '@/ui/kit';
+import { CodeHelpSheet } from '@/components/policy';
 import { Select } from '@/ui/select';
 
 const ID = '/transporter/job';
@@ -42,6 +44,7 @@ export default function Job() {
   const [cond, setCond] = useState(0);
   const [photo2, setPhoto2] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [help, setHelp] = useState(false);
   const wrong = code.length === 4 && code !== D.code;
   const go = (s: string, msg: string) => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); setState(s); toast(msg); }, 900); };
   const steps: [string, string?][] = [['Assigned to you', 'Today, 11:58 am'], ['Picked up at the farm', step >= 1 ? '12:41 pm' : 'By 2:00 pm'], ['On the way', step >= 1 ? '12:45 pm' : ''], ['Delivered', step >= 3 ? '3:12 pm' : 'By 3:30 pm']];
@@ -62,7 +65,7 @@ export default function Job() {
         <T v="h2">Issele-Uku → Asaba</T>
         <Row gap={8} wrap><Status s={['Assigned', 'In transit', 'In transit', 'Delivered'][step]} /><T v="xs" muted>{D.item} · {D.qty} · your price {naira(D.fee)}</T></Row>
       </Rise>
-      {step === 3 && <Rise><Alert tone="ok" icon="check" title="Delivered at 3:12 pm">The buyer confirmed with their delivery code. Thank you for delivering on time.</Alert></Rise>}
+      {step === 3 && <Rise><Alert tone="ok" icon="check" title="Delivered at 3:12 pm" action={<TextLink title="See payouts" onPress={() => nav.push('/transporter/payouts', 'default')} />}>The buyer confirmed with their delivery code. If no problem is reported in 24 hours, your {naira(D.fee)} becomes eligible for payout (3:12 pm tomorrow).</Alert></Rise>}
 
       <Rise i={1}>
         <Card>
@@ -82,17 +85,19 @@ export default function Job() {
           </>}
           {step === 2 && <>
             <T v="h3">Proof of delivery</T>
-            <T v="small" muted>Let the buyer check the order first. Then ask for their 4-digit delivery code.</T>
+            <T v="small" muted>Let the buyer check every item first. Then ask for their 4-digit delivery code. You cannot confirm delivery without it.</T>
             <Field label="Buyer's delivery code" required error={wrong ? 'That code does not match this order.' : undefined} hint="Sample code: 7316">
               <TextInput value={code} onChangeText={t => setCode(t.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" maxLength={4} placeholder="• • • •" placeholderTextColor={c.muted} accessibilityLabel="Buyer's delivery code"
                 style={{ minHeight: 60, borderWidth: 1.5, borderRadius: radius.md, borderColor: wrong ? c.danger : code.length === 4 ? c.primary : c.lineStrong, backgroundColor: c.card, textAlign: 'center', letterSpacing: 12, fontFamily: fonts.bodyHeavy, fontSize: size.x2, color: c.ink }} />
             </Field>
             <Field label="Condition"><Select label="Condition" options={DELIVERY_CONDITIONS} value={DELIVERY_CONDITIONS[cond]} onChange={v => setCond(DELIVERY_CONDITIONS.indexOf(v))} /></Field>
             <PhotoTile done={photo2} onPress={() => { setPhoto2(true); haptic.tap(); }} label="Photo at drop-off (optional)" />
+            <TextLink title="Buyer can’t give the code? Ask OgaFarm support" onPress={() => setHelp(true)} />
+            <CodeHelpSheet visible={help} onClose={() => setHelp(false)} />
           </>}
           {step === 3 && <>
             <T v="h3">Done</T>
-            <Kv rows={[['Delivered', 'Today, 3:12 pm'], ['Received by', D.buyer], ['Condition', 'Matches the order'], ['Your price', naira(D.fee)]]} />
+            <Kv rows={[['Delivered', 'Today, 3:12 pm'], ['Received by', D.buyer], ['Condition', 'Matches the order'], ['Your price', naira(D.fee)], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(D.fee)], ['Payout', 'Eligible 3:12 pm tomorrow']]} />
           </>}
         </Card>
       </Rise>

@@ -38,6 +38,7 @@ export const BUYER_ORDERS: { id: string; item: string; farm: string; total: numb
 
 export const BUYER_NOTES: { icon: IconName; title: string; body: string; when: string; unread: boolean; href?: string; state?: string }[] = [
   { icon: 'truck', title: 'Your order is on the way', body: 'Ike Haulage picked up 60 kg of tomatoes. Expected by 3:30 pm.', when: '2 min ago', unread: true, href: '/buyer/order', state: 'in transit' },
+  { icon: 'doc', title: 'GreenGrow sent your quote', body: '20 bags of NPK 15-15-15 at ₦37,500 a bag. Accept and pay by Thu 4 Dec, 6 pm.', when: '30 min ago', unread: true, href: '/buyer/supplier-quote', state: 'quoted' },
   { icon: 'coins', title: '3 delivery quotes received', body: 'Compare prices for order OGF-10452 and pick one.', when: '1 h ago', unread: true, href: '/buyer/quotes', state: 'ready' },
   { icon: 'chat', title: 'New message from Okafor Family Farm', body: '“Yes, we can pack them in 20 kg crates for you.”', when: '1 h ago', unread: false, href: '/message-thread', state: 'default' },
   { icon: 'users', title: 'Your group is 7 of 12 paid', body: 'G-208 tomatoes: 5 more shares needed by Wed 3 Dec. Share the link to fill it.', when: '2 h ago', unread: false, href: '/buyer/group', state: 'open' },

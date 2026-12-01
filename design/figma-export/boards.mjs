@@ -53,9 +53,10 @@ for (const gi of groups) {
       const v2 = r.version === 'V2';
       // caption: screen name, version badge, state
       let card = `<text x="${x}" y="${y + 30}" font-family="${FONT}" font-size="26" font-weight="800" fill="${C.ink}">${esc(r.title)}</text>`;
-      card += `<rect x="${x}" y="${y + 44}" width="40" height="24" rx="6" fill="${v2 ? C.v2bg : C.soft}"/>`;
-      card += `<text x="${x + 20}" y="${y + 61}" text-anchor="middle" font-family="${FONT}" font-size="14" font-weight="800" fill="${v2 ? C.v2 : C.green}">${r.version}</text>`;
-      card += `<text x="${x + 52}" y="${y + 62}" font-family="${FONT}" font-size="18" font-weight="700" fill="${C.muted}">${esc(st.name)}${r.states.length > 1 ? ` · state ${ti + 1} of ${r.states.length}` : ''}</text>`;
+      const bw = r.version.length > 2 ? 64 : 40; // "Policy" needs a wider badge
+      card += `<rect x="${x}" y="${y + 44}" width="${bw}" height="24" rx="6" fill="${v2 ? C.v2bg : C.soft}"/>`;
+      card += `<text x="${x + bw / 2}" y="${y + 61}" text-anchor="middle" font-family="${FONT}" font-size="14" font-weight="800" fill="${v2 ? C.v2 : C.green}">${r.version}</text>`;
+      card += `<text x="${x + bw + 12}" y="${y + 62}" font-family="${FONT}" font-size="18" font-weight="700" fill="${C.muted}">${esc(st.name)}${r.states.length > 1 ? ` · state ${ti + 1} of ${r.states.length}` : ''}</text>`;
       for (const [k, shot] of [['Day', st.day], ['Night', st.night]]) {
         if (!shot) continue;
         const fx = k === 'Day' ? x : x + W + PAIR_GAP, fy = y + CAP_H + LOOK_H;

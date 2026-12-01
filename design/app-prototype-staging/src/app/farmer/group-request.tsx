@@ -1,6 +1,7 @@
 /* Farmer · Group order request (F10 R1, R3, BR-GRP-02): the farmer sets the group unit price, caps the shares to
    available stock (BR-GRP-04), and approves or changes the collection point. Then follows funding and prepares
-   the order when funded. States: request, approved, funded. */
+   the order when funded. On collection day each member gives their own pickup code; a share is handed over only
+   when the code matches. States: request, approved, funded, collection. */
 import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
@@ -15,10 +16,12 @@ import { Icon } from '@/ui/Icon';
 import { Alert, Badge, Button, Card, Field, Input, Kv, Rise, Row, Status, T, Timeline } from '@/ui/kit';
 import { Choice, Photo, Stepper, Who } from '@/ui/market';
 import { Screen } from '@/ui/screen';
+import { CodeCheck } from '@/components/policy';
+import { Select } from '@/ui/select';
 
 export default function GroupRequest() {
   const { c } = useTheme();
-  const [state, setState] = useScreenState('/farmer/group-request', 'Group order request', ['request', 'approved', 'funded']);
+  const [state, setState] = useScreenState('/farmer/group-request', 'Group order request', ['request', 'approved', 'funded', 'collection']);
   const nav = useNav();
   const { toast } = useProto();
   const [price, setPrice] = useState('500');
@@ -31,12 +34,17 @@ export default function GroupRequest() {
   const maxCap = Math.floor(R.stock / R.perMember);
   const ready = unit > 0 && unit <= R.usual && (where !== 'other' || !!other.trim());
   const point = where === 'farm' ? 'Farm gate, Issele-Uku' : where === 'other' ? other || 'Your suggested point' : R.proposed;
-  const request = state === 'request';
+  const request = state === 'request', collection = state === 'collection';
+  const PICKUPS = [['Blessing Ikem', '2 shares', '5126'], ['Ada Nnaji', '1 share', '3390'], ['Kemi Ojo', '1 share', '7741'], ['Rita Okolie', '2 shares', '0458']] as const;
+  const [done, setDone] = useState<string[]>(['Rita Okolie']);
+  const [who, setWho] = useState<string>(PICKUPS[0][0]);
+  const pick = PICKUPS.find(p => p[0] === who) ?? PICKUPS[0];
 
   const footer = request ? <Row gap={10}>
       <Button title="Decline" variant="secondary" onPress={() => { toast('Request declined. The organiser is told.'); nav.replace('/farmer/home'); }} style={{ flex: 1 }} />
       <Button title="Approve" icon="check" disabled={!ready} loading={busy} onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); setState('approved'); toast('Group approved. Members can now join.'); }, 800); }} style={{ flex: 1 }} />
     </Row>
+    : collection ? undefined
     : state === 'funded' ? <Button title="Start preparing" icon="box" onPress={() => { haptic.success(); toast('Members told the farm is packing'); }} />
     : undefined;
 
@@ -44,7 +52,7 @@ export default function GroupRequest() {
     <Screen keyboard footer={footer}>
       <Stack.Screen options={{ title: R.id }} />
       <Rise style={{ gap: 6 }}>
-        <Row gap={8} wrap><Status s={request ? 'New' : state === 'funded' ? 'Funded' : 'Open'} /><Badge icon="users">Group order</Badge></Row>
+        <Row gap={8} wrap><Status s={request ? 'New' : collection ? 'Fulfilment' : state === 'funded' ? 'Funded' : 'Open'} /><Badge icon="users">Group order</Badge></Row>
         <T v="h2">{R.members} × {R.perMember} {R.units} of {R.item.toLowerCase()}</T>
         <T v="small" muted>{R.members * R.perMember} {R.units} in total · collect {R.date}{request ? ` · join by ${R.deadline}` : ''}</T>
       </Rise>
@@ -88,24 +96,34 @@ export default function GroupRequest() {
         <Rise i={2}>
           <Card>
             <Row between><T v="h3">Funding</T>{state === 'approved' && <Badge tone="warn" icon="clock">Closes {R.deadline}</Badge>}</Row>
-            <FundBar paid={state === 'funded' ? cap : 9} target={cap} />
-            <T v="xs" muted>{state === 'funded' ? 'Every share is paid. You are paid when members collect.' : 'Members pay their own shares. If the group does not fill by the deadline, it is cancelled and everyone is refunded.'}</T>
+            <FundBar paid={state === 'funded' || collection ? cap : 9} target={cap} />
+            <T v="xs" muted>{state === 'funded' || collection ? 'Every share is paid. Each share is paid out 24 hours after that member collects with their code.' : 'Members pay their own shares. If the group does not fill by the deadline, it is cancelled and everyone is refunded.'}</T>
           </Card>
         </Rise>
         <Rise i={3}>
           <Card>
             <Kv rows={[['Group price', `${naira(unit)} / ${R.unit}`], ['Shares', `${cap} × ${R.perMember} ${R.units}`], ['Collection', point], ['Date', `${R.date}, 9–11 am`]]} />
             <Row between style={{ alignItems: 'flex-end' }}>
-              <T v="label">{state === 'funded' ? 'You receive' : 'If it fills'}</T>
+              <T v="label">{state === 'funded' || collection ? 'You receive' : 'If it fills'}</T>
               <Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(unit * R.perMember * cap)}</Text>
             </Row>
           </Card>
         </Rise>
         {state === 'funded' && <Alert tone="ok" icon="check" title="Stock reserved">{cap * R.perMember} {R.units} are held for this group and no longer show as available.</Alert>}
+        {collection && <Rise i={4}>
+          <Card>
+            <T v="h3">Collection: check each member’s code</T>
+            <T v="small" muted>Hand over a share only when the member’s own pickup code matches. {done.length} of {PICKUPS.length} collected.</T>
+            <Field label="Member"><Select label="Member" options={PICKUPS.filter(p => !done.includes(p[0])).map(([n, sh]) => ({ value: n, sub: sh }))} value={who} onChange={setWho} /></Field>
+            {done.includes(pick[0]) ? <T v="small" muted>All members have collected.</T>
+              : <CodeCheck key={pick[0]} label={`${pick[0]}’s pickup code`} code={pick[2]} confirmTitle={`Hand over ${pick[1]}`} onConfirmed={() => { const left = PICKUPS.find(p => p[0] !== pick[0] && !done.includes(p[0])); setDone(d => [...d, pick[0]]); if (left) setWho(left[0]); toast(`${pick[0]} collected. They have 24 hours to report a problem.`); }} />}
+            {PICKUPS.map(([n, sh]) => <Row key={n} between><T v="small">{n} · {sh}</T><Status s={done.includes(n) ? 'Collected' : 'Waiting'} /></Row>)}
+          </Card>
+        </Rise>}
         <Rise i={4}>
           <Card>
             <T v="h3">Progress</T>
-            <Timeline steps={[['Approved', 'You set the price and point'], ['Funded', state === 'funded' ? 'All shares paid' : `${cap} shares needed`], ['Preparing', ''], ['Collection', R.date], ['Completed', '']]} done={state === 'funded' ? 2 : 1} />
+            <Timeline steps={[['Approved', 'You set the price and point'], ['Funded', state === 'funded' || collection ? 'All shares paid' : `${cap} shares needed`], ['Preparing', ''], ['Collection', R.date], ['Completed', '']]} done={collection ? 3 : state === 'funded' ? 2 : 1} />
           </Card>
         </Rise>
       </>}

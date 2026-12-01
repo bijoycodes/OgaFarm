@@ -78,7 +78,8 @@ export default function Notifications() {
       <Rise i={3} style={{ gap: 10 }}>
         <SwitchCard label="Quiet hours" on={quiet} onChange={setQuiet} onText="No push or SMS at night, except urgent delivery issues" offText="Off" />
         {quiet && <Field label="Quiet between"><Select label="Quiet between" options={['9 pm to 6 am', '10 pm to 6 am', '11 pm to 7 am']} value={from} onChange={setFrom} /></Field>}
-        <SwitchCard label="News and offers" on={promo} onChange={setPromo} onText="Occasional tips and offers by email" offText="Off. Order messages are never affected" />
+        <SwitchCard label="News and offers" on={promo} onChange={v => { setPromo(v); if (!v) toast('Unsubscribed. Changes apply within 10 business days.'); }} onText="Occasional tips and offers from OgaFarm by email and SMS. Every message has an unsubscribe link." offText="Off. Order, payment and safety messages are never affected." />
+        <T v="xs" muted>Changes to marketing apply within 10 business days. We keep a record of what you agreed to and when.</T>
       </Rise>
     </Screen>
   );

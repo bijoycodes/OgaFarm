@@ -1,10 +1,10 @@
 /* Every app screen, for the floating "Screens" helper. `batch` = when it is designed:
    Batches not yet in BUILT are shown greyed out. */
-export type Batch = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
-export interface ScreenEntry { href: string; title: string; version: 'V1' | 'V2' | 'V3' | 'V4' | 'V5'; batch: Batch }
+export type Batch = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+export interface ScreenEntry { href: string; title: string; version: 'V1' | 'V2' | 'V3' | 'V4' | 'V5' | 'Policy'; batch: Batch }
 export interface ScreenGroup { title: string; screens: ScreenEntry[] }
 
-export const BUILT: Batch[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+export const BUILT: Batch[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
 export const REGISTRY: ScreenGroup[] = [
   { title: 'Account and sign-in', screens: [
@@ -16,7 +16,12 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/account', title: 'Account and settings (all roles)', version: 'V1', batch: 'A' },
     { href: '/messages', title: 'Messages (all roles)', version: 'V5', batch: 'G' },
     { href: '/message-thread', title: 'Conversation', version: 'V5', batch: 'G' },
-    { href: '/notifications', title: 'Notification settings', version: 'V5', batch: 'G' }
+    { href: '/notifications', title: 'Notification settings', version: 'V5', batch: 'G' },
+    { href: '/legal', title: 'Legal and policies', version: 'Policy', batch: 'H' },
+    { href: '/privacy', title: 'Privacy and data', version: 'Policy', batch: 'H' },
+    { href: '/refunds', title: 'Refunds', version: 'Policy', batch: 'H' },
+    { href: '/delete-account', title: 'Delete account', version: 'Policy', batch: 'H' },
+    { href: '/suspended', title: 'Account restricted and appeal', version: 'Policy', batch: 'H' }
   ] },
   { title: 'Buyer', screens: [
     { href: '/buyer/browse', title: 'Browse produce', version: 'V1', batch: 'B' },
@@ -33,6 +38,7 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/buyer/add-role', title: 'Add another role', version: 'V1', batch: 'B' },
     { href: '/buyer/supplier', title: 'Supplier storefront', version: 'V3', batch: 'E' },
     { href: '/buyer/enquiry', title: 'Ask a supplier for a quote', version: 'V3', batch: 'E' },
+    { href: '/buyer/supplier-quote', title: 'Supplier quote: accept and pay', version: 'Policy', batch: 'H' },
     { href: '/buyer/business-profile', title: 'Business buying profile', version: 'V3', batch: 'E' },
     { href: '/buyer/requests', title: 'My buying requests', version: 'V3', batch: 'E' },
     { href: '/buyer/rfq-new', title: 'Post a buying request', version: 'V3', batch: 'E' },
@@ -72,7 +78,9 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/farmer/consultant', title: 'Consultant profile', version: 'V5', batch: 'G' },
     { href: '/farmer/markets', title: 'Local markets', version: 'V5', batch: 'G' },
     { href: '/farmer/market', title: 'Market details', version: 'V5', batch: 'G' },
-    { href: '/farmer/market-suggest', title: 'Suggest a market', version: 'V5', batch: 'G' }
+    { href: '/farmer/market-suggest', title: 'Suggest a market', version: 'V5', batch: 'G' },
+    { href: '/farmer/payouts', title: 'Payouts', version: 'Policy', batch: 'H' },
+    { href: '/farmer/payout-account', title: 'Payout account', version: 'Policy', batch: 'H' }
   ] },
   { title: 'Transporter', screens: [
     { href: '/transporter/signup', title: 'Sign-up: vehicle and documents', version: 'V2', batch: 'D' },
@@ -82,7 +90,9 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/transporter/jobs', title: 'My jobs', version: 'V2', batch: 'D' },
     { href: '/transporter/job', title: 'Job and proof of delivery', version: 'V2', batch: 'D' },
     { href: '/transporter/profile', title: 'Profile', version: 'V2', batch: 'D' },
-    { href: '/transporter/alerts', title: 'Notifications', version: 'V2', batch: 'D' }
+    { href: '/transporter/alerts', title: 'Notifications', version: 'V2', batch: 'D' },
+    { href: '/transporter/payouts', title: 'Payouts', version: 'Policy', batch: 'H' },
+    { href: '/transporter/payout-account', title: 'Payout account', version: 'Policy', batch: 'H' }
   ] },
   { title: 'Farm supplier', screens: [
     { href: '/supplier/signup', title: 'Supplier setup and verification', version: 'V3', batch: 'E' },
@@ -92,7 +102,9 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/supplier/quotes', title: 'Enquiries and buying requests', version: 'V3', batch: 'E' },
     { href: '/supplier/respond', title: 'Reply with a quote', version: 'V3', batch: 'E' },
     { href: '/supplier/orders', title: 'Orders', version: 'V3', batch: 'E' },
-    { href: '/supplier/alerts', title: 'Notifications', version: 'V3', batch: 'E' }
+    { href: '/supplier/alerts', title: 'Notifications', version: 'V3', batch: 'E' },
+    { href: '/supplier/payouts', title: 'Payouts', version: 'Policy', batch: 'H' },
+    { href: '/supplier/payout-account', title: 'Payout account', version: 'Policy', batch: 'H' }
   ] },
   { title: 'Job seeker', screens: [
     { href: '/jobseeker/jobs', title: 'Farm jobs', version: 'V5', batch: 'G' },

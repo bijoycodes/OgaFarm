@@ -5,9 +5,9 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { DELIVERY as D } from '@/data/delivery';
 import { naira } from '@/data/sample';
-import { useProto, useScreenState } from '@/proto/Proto';
+import { useNav, useProto, useScreenState } from '@/proto/Proto';
 import { haptic } from '@/proto/haptics';
-import { Alert, Button, Card, Kv, Rise, Row, Status, T, Timeline } from '@/ui/kit';
+import { Alert, Button, Card, Kv, Rise, Row, Status, T, TextLink, Timeline } from '@/ui/kit';
 import { Bubble, TextArea } from '@/ui/market';
 import { Screen } from '@/ui/screen';
 
@@ -19,6 +19,7 @@ export default function Dispute() {
   const [draft, setDraft] = useState('');
   const [mine, setMine] = useState<string[]>([]);
   const { toast } = useProto();
+  const nav = useNav();
   const steps: [string, string?][] = [['Problem reported', 'Today, 3:20 pm'], ['Farmer and transporter replied', step >= 1 ? 'Today, 5:05 pm' : 'Waiting, up to 24 h'], ['OgaFarm review', step >= 1 ? 'Started 6:30 pm' : ''], ['Decision', step >= 2 ? '25 Nov, 10:15 am' : '']];
   const send = () => { if (!draft.trim()) return; haptic.success(); setMine(m => [...m, draft.trim()]); setDraft(''); toast('Message sent'); };
 
@@ -29,7 +30,7 @@ export default function Dispute() {
         <T v="h1">Quantity shortfall</T>
         <Row gap={8} wrap><Status s={['Waiting for reply', 'Under review', 'Resolved'][step]} /><T v="small" muted>Order {D.id} · 8 kg missing</T></Row>
       </Rise>
-      {step === 2 && <Rise><Alert tone="ok" icon="check" title={`Decision: refund of ${naira(2800)}`}>8 kg × ₦350 is refunded to your card. Refunds usually arrive in 3–5 working days.</Alert></Rise>}
+      {step === 2 && <Rise><Alert tone="ok" icon="check" title={`Decision: partial refund of ${naira(2800)}`} action={<TextLink title="Track this refund" onPress={() => nav.push('/refunds', 'partial')} />}>8 kg × ₦350, approved by OgaFarm support, back to your card ending 4417. Refunds start within 5 business days, then your bank’s time.</Alert></Rise>}
 
       <Rise i={1}>
         <Card>
@@ -52,6 +53,7 @@ export default function Dispute() {
       </Rise>
 
       <Rise i={2}><Card><T v="h3">Progress</T><Timeline steps={steps} done={step === 0 ? 1 : step === 1 ? 2 : 4} /></Card></Rise>
+      {step < 2 && <Rise i={2}><Alert tone="info" icon="coins">While this case is open, the payment for the missing 8 kg is held, not released to the farm or transporter. The rest is paid as normal.</Alert></Rise>}
       <Rise i={3}><Card><T v="h3">Evidence</T><Kv rows={[['Your photos', '3'], ['Pickup proof', '60 kg · photo'], ['Drop-off proof', '52 kg · photo']]} /></Card></Rise>
     </Screen>
   );

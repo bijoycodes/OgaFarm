@@ -7,6 +7,7 @@ import { SUPPLIER_INBOX, SUPPLIER_ORDERS } from '@/data/supplier';
 import { useAccount, useNav, useScreenState } from '@/proto/Proto';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Icon } from '@/ui/Icon';
+import { PayoutsLink } from '@/components/policy';
 import { Alert, Button, Card, Empty, Press, Rise, Row, Stat, StatGrid, Status, T, TextLink } from '@/ui/kit';
 import { ListCard } from '@/ui/market';
 import { Screen, TabHeader } from '@/ui/screen';
@@ -58,6 +59,7 @@ export default function SupplierHome() {
         <Stat i={3} icon="star" label="Rating" value="4.7" sub="31 reviews" />
       </StatGrid>
 
+      <Rise i={4}><PayoutsLink who="supplier" amount={441000} /></Rise>
       <Rise i={4}><Button title="Add farm input" icon="plus" onPress={() => nav.push('/supplier/input-form', 'add')} /></Rise>
 
       <Rise i={5} style={{ gap: 8 }}>

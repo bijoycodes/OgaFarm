@@ -1,6 +1,6 @@
 /* Buyer · Group page, shared as /group/{id} (F10 R2–R4, S08). Funding progress and deadline, the farmer-approved
    pickup point, members and who has paid, share, and the group states open → funded → sourcing → fulfilment →
-   completed | cancelled (BR-GRP-03). Cancelled groups refund each member in proportion (BR-GRP-04, BR-GRP-05).
+   completed | cancelled (BR-GRP-03). Cancelled groups give every member a full refund (client reply §6, BR-GRP-04, BR-GRP-05).
    States: waiting for farmer, open, invite, funded, fulfilment, completed, cancelled. */
 import { Stack } from 'expo-router';
 import { Text, View } from 'react-native';
@@ -12,7 +12,7 @@ import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, size } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
-import { Alert, Avatar, Badge, Button, Card, Divider, IconButton, Kv, Rise, Row, Status, T, Timeline, Verified } from '@/ui/kit';
+import { Alert, Avatar, Badge, Button, Card, Divider, IconButton, Kv, Rise, Row, Status, T, TextLink, Timeline, Verified } from '@/ui/kit';
 import { CodeCard, Photo, shareLink, Who } from '@/ui/market';
 import { Screen } from '@/ui/screen';
 
@@ -80,7 +80,7 @@ export default function Group() {
           <Card>
             <Row between><T v="h3">Funding</T>{live && <Badge tone="warn" icon="clock">Closes {G.deadline}</Badge>}</Row>
             <FundBar paid={state === 'funded' ? 14 : paid} target={G.target} cap={G.cap} />
-            <T v="xs" muted>{live ? `Needs ${G.target - paid} more paid shares. The farm can supply up to ${G.cap} shares; after that the group is closed.` : 'Target reached and capped at the farm’s stock. Payments are held until collection.'}</T>
+            <T v="xs" muted>{live ? `Needs ${G.target - paid} more paid shares. The farm can supply up to ${G.cap} shares; after that the group is closed.` : 'Target reached and capped at the farm’s stock. Payments are held by our payment provider until collection.'}</T>
           </Card>
         </Rise>
       )}
@@ -89,8 +89,9 @@ export default function Group() {
         <Rise i={3}>
           <Card>
             <T v="h3">Your refund</T>
-            <Kv rows={[['You paid', naira(share)], ['Refund', naira(share)], ['To', 'Card ending 4417'], ['Status', <Status key="s" s="Refunded" />]]} />
-            <T v="xs" muted>Sent the moment the group was cancelled. Banks take 3 to 5 working days to show it. Each member’s refund matches what they paid.</T>
+            <Kv rows={[['You paid', naira(share)], ['Refund', `${naira(share)} · full refund`], ['To', 'Card ending 4417 (the way you paid)'], ['Status', <Status key="s" s="Refund started" />]]} />
+            <T v="xs" muted>The group did not fill by the deadline, so every member gets a full refund. Refunds start within 5 business days, then your bank’s time.</T>
+            <TextLink title="Track this refund" onPress={() => nav.push('/refunds', 'default')} />
           </Card>
         </Rise>
       )}
@@ -136,7 +137,7 @@ export default function Group() {
                 </Row>
               </View>
             ))}
-            <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="lock" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>Members see first names only. Each person pays OgaFarm directly. Nobody collects money for others.</T></Row>
+            <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="lock" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>Members see first names only. Each person pays their own share through our payment provider. Nobody collects money for others.</T></Row>
           </Card>
         </Rise>
       )}
@@ -153,7 +154,7 @@ export default function Group() {
         </Rise>
       )}
 
-      {state === 'open' && <Button title="Cancel the group" variant="ghost" onPress={() => { setState('cancelled'); toast('Group cancelled. Everyone who paid is refunded.'); }} />}
+      {state === 'open' && <Button title="Cancel the group" variant="ghost" onPress={() => { setState('cancelled'); toast('Group cancelled. Everyone who paid gets a full refund.'); }} />}
       {invite && <T v="xs" muted center>You can leave before the group is full and get your money back.</T>}
     </Screen>
   );

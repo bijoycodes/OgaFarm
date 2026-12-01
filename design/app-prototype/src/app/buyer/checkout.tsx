@@ -13,6 +13,7 @@ import { Alert, Button, Card, Chip, Field, Input, Kv, Rise, Row, T } from '@/ui/
 import { Choice, Photo, Stepper } from '@/ui/market';
 import { PhoneInput } from '@/ui/pickers';
 import { Screen } from '@/ui/screen';
+import { PayBreakdown, withFee } from '@/components/policy';
 import { Select } from '@/ui/select';
 
 const ID = '/buyer/checkout';
@@ -54,12 +55,12 @@ export default function Checkout() {
   return (
     <Screen keyboard footer={<>
       <Row between>
-        <T v="label">{delivery ? 'Produce total' : 'Total'}</T>
-        <Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(total)}</Text>
+        <View><T v="label">{delivery ? 'Produce total' : 'Total'}</T><T v="xs" muted>{delivery ? 'Delivery and gateway fee added next' : 'Includes gateway fee'}</T></View>
+        <Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(delivery ? total : withFee(total))}</Text>
       </Row>
       {delivery
         ? <Button title="Get delivery quotes" icon="truck" onPress={() => nav.push('/buyer/quotes', 'waiting')} />
-        : <Button title={changed ? 'Accept new price and pay' : `Pay ${naira(total)}`} icon="lock" loading={paying} onPress={pay} />}
+        : <Button title={changed ? 'Accept new price and pay' : `Pay ${naira(withFee(total))}`} icon="lock" loading={paying} onPress={pay} />}
     </>}>
       <Stack.Screen options={{ title: 'Checkout' }} />
       <Rise><HeldTimer /></Rise>
@@ -100,14 +101,8 @@ export default function Checkout() {
       </Rise>
 
       <Rise i={4}>
-        <Card tone="sunken">
-          <T v="h3">Summary</T>
-          <Kv rows={[[`${qtyText(qty, p.unit)} × ${naira(unit)}`, naira(total)], delivery ? ['Delivery', 'Price from transporters'] : ['Pickup', 'Free']]} />
-          <Row gap={8} style={{ alignItems: 'flex-start' }}>
-            <Icon name={delivery ? 'info' : 'lock'} size={15} color={c.muted} />
-            <T v="xs" muted style={{ flex: 1 }}>{delivery ? 'Delivery is a separate cost set by the transporter, never by the farmer. You pay after you choose a quote.' : 'Paid securely through our payment provider. The farmer is paid for this order directly.'}</T>
-          </Row>
-        </Card>
+        <PayBreakdown items={[[`${qtyText(qty, p.unit)} × ${naira(unit)}`, total]]} delivery={delivery ? 'Quoted next by transporters' : 'pickup'} recipient={f.name}
+          terms={delivery ? 'Delivery is a separate cost set by the transporter, never by the farmer. You pay for produce and delivery together after you choose a quote.' : undefined} />
       </Rise>
     </Screen>
   );

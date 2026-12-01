@@ -68,7 +68,7 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 ### Auth & accounts
 | ID | Story | Key acceptance | Refs |
 |---|---|---|---|
-| I1-01 | Registration with password, one-time email confirmation and consent | Password with strength rules; 6-digit code sent by email confirms the address once (no SMS); phone stored as contact only; consent stored with policy version; marketing opt-in separate; rate limits; email sending behind an interface with a log driver | F02, BR-NOT-06, BR-NOT-02 |
+| I1-01 | Registration with password, one-time email confirmation and consent | Password with strength rules; 6-digit code sent by email confirms the address once (no SMS); phone stored as contact only; 18+ confirmation; Terms box unticked by default with links; consent stored with policy version and wording; marketing opt-in separate and unticked; rate limits; email sending behind an interface with a log driver | F02, BR-ACC-11, BR-NOT-06, BR-NOT-02 |
 | I1-02 | Login with email and password, sessions, password reset, role assignment | Email + password (hashed, rate limit, short lockout); Keep me signed in; Forgot password by email code; web cookie session, mobile secure token; roles checked server-side | F02 R6, BR-ACC-09, 10 |
 | I1-02a | Role menu: switch role and add another role | Sign-up creates one role; role menu shows held roles with unread counts; switching keeps the session; Add another role starts that role's own onboarding (plan and verification for paid roles) | F02 R2/R2a, BR-ACC-01…05 |
 | I1-03 | Preserve the deep-link destination through signup and login | User returns to the same page and action on web and mobile | BR-SHR-02, R12 |
@@ -76,7 +76,8 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 ### Subscriptions
 | ID | Story | Key acceptance | Refs |
 |---|---|---|---|
-| I1-04 | Plans endpoint and pricing UI | ₦30k / 3 mo, ₦54k / 6 mo, ₦95k / 12 mo with benefits | F04, BR-SUB-02 |
+| I1-04 | Plans endpoint and pricing UI | ₦30k / 3 mo, ₦45k / 6 mo, ₦95k / 12 mo with benefits; pre-payment disclosure (currency, tax, gateway fee, length, renewal, cancel, refund terms) | F04, BR-SUB-02 |
+| I1-06a | Renewal reminders, cancel future renewals, failed payments, subscription refunds | Reminders 7 and 1 day before; cancel keeps access to `paid_until`; refunds only per BR-SUB-11 with deadlines | F04 R6–R9, BR-SUB-06, 10, 11 |
 | I1-05 | Checkout and verified webhook activation | Gateway behind an interface (fake driver now, real sandbox after Q2); signed, idempotent webhook is the only way to activate | BR-PAY-01…03 |
 | I1-06 | Entitlement ledger, calendar expiry, expired state | `paid_until` ledger; calendar months; early renewal starts at `paid_until`; expired hides listings, never deletes | BR-SUB-03…08 |
 
@@ -90,7 +91,8 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 | ID | Story | Key acceptance | Refs |
 |---|---|---|---|
 | I1-09 | Farmer profile and storefront with five category tabs | Unique slug with suggestions; templates; renaming remaps listings; public only when entitled and verified | F05, BR-LST-01, 02, 07 |
-| I1-10 | Product listing create, edit and stock updates | Photos compressed; taxonomy; units; availability; "last confirmed" with who and when | F05, BR-LST-04 |
+| I1-10 | Product listing create, edit and stock updates | Photos compressed; taxonomy; units; availability; condition, storage, defects, expiry, registration where required; free-delivery option; prohibited-products confirmation; "last confirmed" with who and when | F05, BR-LST-04, 08, 09, 11 |
+| I1-10a | Report a product, listing or storefront; admin listing suspension | Report reasons; moderation queue; suspend at once; notify affected buyers | BR-LST-10 |
 | I1-11 | Farmer dashboard with Share my storefront | Summary cards; quick actions; copy, WhatsApp and native share; new, unverified and expired states | F05, S02 |
 
 ### Public & sharing
@@ -104,13 +106,18 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 ### Buying
 | ID | Story | Key acceptance | Refs |
 |---|---|---|---|
-| I1-16 | Buy Now with atomic stock reservation | Concurrency test proves no overselling; reservations expire; re-confirm on price change | BR-LST-06, BR-ORD-02, 03, U13, AT05 |
-| I1-17 | Order payment and order state machine | Webhook-only confirmation; audited transitions; refund handling | BR-ORD-01, BR-PAY-04 |
-| I1-18 | Farmer order management (pickup flow) | Confirm → preparing → ready for pickup → handed over; buyer confirms collection | F08 |
+| I1-16 | Buy Now with atomic stock reservation and full fee disclosure | Concurrency test proves no overselling; reservations expire; re-confirm on price change; breakdown shows seller, product, delivery, gateway fee, total, recipient, refund terms; 100% upfront | BR-LST-06, BR-ORD-02, 03, BR-PAY-10, 13, U13, AT05 |
+| I1-17 | Order payment through the gateway split, order state machine | Webhook-only confirmation; marketplace split (no funds held by OgaFarm); subscription revenue separate; audited transitions | BR-ORD-01, BR-PAY-04, 08 |
+| I1-17a | Payout eligibility and seller payout view | Seller sees payment verified before preparing; payout eligible 24 h after code-verified pickup with no dispute; net payout and status per order; payout account and settlement terms | BR-PAY-09, 11, 12, BR-ORD-08 |
+| I1-17b | Refund approval and tracking | Admin approves full or partial refund to the original method; buyer refund status; audit trail | BR-PAY-14 |
+| I1-18 | Farmer order management (pickup flow) | Confirm (only after verified payment) → preparing → ready for pickup → handed over with the buyer's pickup code; 24 h problem window | F08, BR-TRN-06 |
+| I1-18a | Account deletion, privacy settings, data requests, legal pages, suspension appeal | Deletion flow per BR-ACC-12 and BR-RET; cookie and privacy settings; download or correct data; appeal | F02 R7–R8, BR-ACC-12, 13, BR-NOT-07, 08 |
 | I1-19 | In-app notifications for orders and subscription | Inbox, unread count; events queued after commit | F16, BR-NOT-01 |
 | I1-20 | I1 end-to-end demo and mobile parity check | Scripted staging demo with seed data; acceptance results recorded in `docs/acceptance` | U01, U13, U14, R01, R10, R12, AT01, AT05, AT09 |
 
 **Exit:** the I1-20 demo runs on staging and the client signs off on the slice.
+
+**Go-live gate (D26, Q18):** live marketplace payments stay off until the legal and regulatory check of the payment structure is done and the gateway confirms its split and delayed-settlement features.
 
 ---
 
@@ -121,8 +128,9 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 |---|---|---|
 | I2-E1 | Transporter onboarding, documents, admin verification | F12, BR-TRN-02 |
 | I2-E2 | Transport quotes, bids, acceptance and assignment with capacity guard | BR-TRN-01, 03, 04, BR-ORD-07, U12 |
-| I2-E3 | Delivery status timeline and proof of delivery | S10, BR-TRN-05, AT08 |
-| I2-E4 | Delivery inspection and dispute cases | F21, BR-ORD-08 |
+| I2-E3 | Delivery status timeline and proof of delivery; transporter can't mark delivered without the buyer's PIN/OTP | S10, BR-TRN-05, 06, AT08 |
+| I2-E6 | Transport payment through the gateway (buyer pays fee), transporter payout after verified completion; international freight paid only after eligibility and quote | D29, D31, BR-PAY-09, BR-ORD-09 |
+| I2-E4 | Delivery inspection and dispute cases (24 h window, payout hold, partial refunds) | F21, BR-ORD-08, BR-PAY-12, 14 |
 | I2-E5 | Verified reviews, moderation and appeals | F20, BR-REV-01…05 |
 
 ### I3 — Suppliers + B2B procurement
@@ -138,7 +146,7 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 | ID | Epic | Refs |
 |---|---|---|
 | I4-E1 | Create, share (`/group/{id}`) and join group orders; farmer approves pickup | F10, S08, BR-GRP-01, 02, U10, R11 |
-| I4-E2 | Per-member payment, funding rules, cancellation and proportional refunds | BR-GRP-03…05, BR-PAY-07, AT08 |
+| I4-E2 | Per-member payment, funding rules, cancellation and full refunds | BR-GRP-03…05, BR-PAY-07, AT08 |
 | I4-E3 | Rescue listings with condition disclosure and fixed-price checkout | F11, S09, BR-RSC-01…03 |
 
 ### I5 — Jobs, consultants, markets
@@ -152,7 +160,8 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 ### I6 — Launch hardening
 | ID | Epic | Refs |
 |---|---|---|
-| I6-E1 | Live payment gateway, live email provider, push, opt-in WhatsApp and SMS alerts | F04, F16, BR-PAY-05 |
+| I6-E1 | Live payment gateway (after the legal check), live email provider, push, opt-in WhatsApp and SMS alerts | F04, F16, BR-PAY-05, 08 |
+| I6-E5 | Retention jobs (ID documents 90 days, chat 12 months, logs 12 months, backups 90 days), deletion completion notices, cookie register | BR-RET, BR-NOT-07 |
 | I6-E2 | Security review, fraud tests, performance tests | PRD §7 |
 | I6-E3 | Production deploy, monitoring, backups and restore drill | AT10 |
 | I6-E4 | Android/iOS build readiness, full UAT run, handover package | PRD §13 |
@@ -171,5 +180,5 @@ F31 Benefits partners · F32 Export calculator · F33 Cost calculator · F34 Col
 |---|---|
 | I1 (to swap the fake gateway for sandbox) | Q2 payment gateway, Q3 money flow and payment terms |
 | I1 sign-off | Q10 confirm decisions D2, D4, D6, D7, Q6 grace period |
-| I6 | Q4 messaging providers, Q8 app-store accounts, Q11 account ownership |
+| I6 | Q4 messaging providers, Q8 app-store accounts, Q11 account ownership, Q18 marketplace payment legal check |
 | I7+ | Q1 which P1/P2 features are in scope, Q7 French |

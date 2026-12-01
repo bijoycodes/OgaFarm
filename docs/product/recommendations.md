@@ -178,6 +178,7 @@ Each recommendation has the same layout:
   - Every payment is recorded by the gateway and in OgaFarm, which makes disputes easier to settle.
 - **Trade-off:** refunds after the seller has been paid need the seller's cooperation or a dispute process (which is in I2).
 - **Your decision:** approve split payments, and tell us whether OgaFarm takes a commission on orders.
+- **Status (1 Dec 2026):** approved. Payments go through the gateway's marketplace split; OgaFarm holds no marketplace money; no commission (PRD D26, D30). Payouts release 24 h after verified delivery with no dispute (D27).
 
 ### 13. Full payment at checkout for the first release
 - **Today:** the prototype shows "50% deposit, balance after delivery".
@@ -185,6 +186,7 @@ Each recommendation has the same layout:
 - **Why it is better for you:** partial payments double the paths that can go wrong (unpaid balances, chasing buyers, partial refunds). Starting simple gets the first release out sooner and safer.
 - **Trade-off:** some large business buyers may prefer deposits. We can add them in I3 (business buying) if the pilot shows demand.
 - **Your decision:** approve full payment for v1.
+- **Status (1 Dec 2026):** approved. 100% upfront for all buyers (PRD D28).
 
 ### 14. In-app and push notifications first; codes by email
 - **Today:** SMS, WhatsApp and email are listed as channels.
@@ -226,7 +228,7 @@ Each recommendation has the same layout:
 ## D. What we are keeping exactly as you designed it
 
 Many parts of your design are already the best choice, and we will build them as written:
-- Three subscription plans and their prices (₦30,000 / ₦54,000 / ₦95,000).
+- Three subscription plans and their prices (₦30,000 / ₦45,000 / ₦95,000).
 - Membership activates only after the payment gateway confirms payment, never from a "success" screen.
 - Stock is reserved at checkout so the same item can never be sold twice.
 - Public storefront and product links work without installing the app, and keep the buyer's place through sign-up.

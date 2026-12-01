@@ -19,7 +19,7 @@ export const catIcon = (cat: string): IconName => INPUT_CATS.find(c => c[0] === 
 /** Categories that need batch, expiry, registration or hatchery notes (extra checks). */
 export const REGULATED = ['Seeds and seedlings', 'Crop protection', 'Day-old chicks'];
 export const INPUT_AVAIL = ['Available now', 'Low stock', 'Expected on date', 'Seasonal', 'Out of stock'];
-export const INPUT_UNITS = ['bag', 'litre', 'box', 'unit', 'bundle', 'kg', 'carton'];
+export const INPUT_UNITS = ['bag', 'litre', 'box', 'unit', 'bundle', 'kg', 'carton', 'dozen', 'tray', 'gallon', 'jerrycan', 'metric tonne', 'pack', 'whole', 'bottle'];
 
 export interface Input {
   id: string; name: string; brand: string; cat: string; pack: string; price: number; unit: string; qty: string; min: number;
@@ -38,7 +38,7 @@ export const INPUTS: Input[] = [
 /* ---------- Buying requests (RFQ) and quotes ---------- */
 export const BUSINESS_TYPES = ['Wholesaler', 'Market trader', 'Restaurant or caterer', 'Hotel', 'Processor', 'Bakery', 'Retailer', 'School or institution', 'Hospital', 'Other'];
 export const SPEEDS = ['Same day', 'Within 24 hours', 'Within 72 hours', 'Within 1 week', 'Flexible'];
-export const METHODS = ['Road', 'Refrigerated', 'Air cargo'];
+export const METHODS = ['Road', 'Refrigerated', 'Air cargo / international'];
 export const FREQUENCIES = ['One time', 'Daily', 'Weekly', 'Monthly', 'Seasonal'];
 export const STOCK_STATES: { value: string; sub: string }[] = [
   { value: 'Confirmed', sub: 'I have all of it now' }, { value: 'Partial', sub: 'I can supply part of it' },
@@ -72,13 +72,17 @@ export const FARMER_DEMAND: Demand[] = [
   { id: 'RFQ-3109', buyer: 'Wholesaler · Onitsha', item: 'Ripe plantain', qty: '50 bunches', freq: 'One time', dest: 'Onitsha · 54 km', deadline: '28 Nov', match: 'Ripe plantain · expected soon', status: 'Closed', when: '26 Nov', state: 'sent' }
 ];
 
+/** GreenGrow's reply to the buyer's NPK enquiry (buyer/supplier-quote). */
+export const SUPPLIER_QUOTE = { id: 'QT-5108', enquiry: 'ENQ-2201', qty: 20, unitPrice: 37500, delivery: 15000, ready: 'Thu 4 Dec', expires: 'Thu 4 Dec, 6 pm', order: 'OGF-10461', code: '3054' };
+
 /* ---------- Supplier inbox, orders, notifications ---------- */
-export interface InboxItem { id: string; kind: 'Enquiry' | 'Buying request'; who: string; whoSub: string; item: string; qty: string; when: string; status: string; state: string; urgent?: boolean }
+export interface InboxItem { id: string; kind: 'Enquiry' | 'Buying request'; who: string; whoSub: string; item: string; qty: string; when: string; status: string; state: string; urgent?: boolean; paid?: boolean }
 export const SUPPLIER_INBOX: InboxItem[] = [
   { id: 'ENQ-2207', kind: 'Enquiry', who: 'Emeka Okafor', whoSub: 'Farmer · Issele-Uku', item: 'NPK 15-15-15 fertiliser', qty: '20 bags', when: '25 min ago', status: 'New', state: 'enquiry' },
   { id: 'RFQ-3133', kind: 'Buying request', who: 'Poultry farm · Agbor', whoSub: 'Contact shown after you are chosen', item: 'Broiler starter feed', qty: '80 bags · weekly', when: '1 h ago', status: 'New', state: 'request', urgent: true },
   { id: 'ENQ-2199', kind: 'Enquiry', who: 'Grace Ufuoma', whoSub: 'Delta Poultry · Agbor', item: 'Day-old broiler chicks', qty: '6 boxes', when: 'Yesterday', status: 'Quote sent', state: 'sent' },
-  { id: 'ENQ-2185', kind: 'Enquiry', who: 'Ibrahim Musa', whoSub: 'Asaba Grain Hub', item: 'Hybrid maize seed (SAMMAZ 52)', qty: '15 bags', when: '20 Nov', status: 'Accepted', state: 'accepted' },
+  { id: 'ENQ-2185', kind: 'Enquiry', who: 'Ibrahim Musa', whoSub: 'Asaba Grain Hub', item: 'Hybrid maize seed (SAMMAZ 52)', qty: '15 bags', when: '20 Nov', status: 'Accepted', state: 'accepted', paid: true },
+  { id: 'ENQ-2201', kind: 'Enquiry', who: 'Ngozi Eze', whoSub: 'Buyer · Asaba', item: 'NPK 15-15-15 fertiliser', qty: '20 bags', when: 'Today', status: 'Accepted', state: 'accepted', paid: false },
   { id: 'ENQ-2170', kind: 'Enquiry', who: 'Tunde Bakare', whoSub: 'Farmer · Asaba', item: 'Knapsack sprayer, 16 litre', qty: '1 unit', when: '15 Nov', status: 'Not chosen', state: 'sent' }
 ];
 
@@ -91,6 +95,6 @@ export const SUPPLIER_ORDERS: { id: string; buyer: string; item: string; qty: st
 export const SUPPLIER_NOTES: { icon: IconName; title: string; body: string; when: string; unread: boolean; href?: string; state?: string }[] = [
   { icon: 'doc', title: 'New enquiry from Emeka Okafor', body: '20 bags of NPK 15-15-15. Reply with a quote.', when: '25 min ago', unread: true, href: '/supplier/respond', state: 'enquiry' },
   { icon: 'sparkle', title: 'Urgent buying request matches your feed', body: 'A poultry farm in Agbor needs 80 bags of broiler starter weekly. You are one of the first 3 sellers asked.', when: '1 h ago', unread: true, href: '/supplier/respond', state: 'request' },
-  { icon: 'check', title: 'Quote accepted', body: 'Asaba Grain Hub accepted your quote for 15 bags of maize seed. The order is ready to prepare.', when: '20 Nov', unread: false, href: '/supplier/orders' },
+  { icon: 'check', title: 'Quote accepted', body: 'Asaba Grain Hub accepted and paid for 15 bags of maize seed. Prepare the order.', when: '20 Nov', unread: false, href: '/supplier/orders' },
   { icon: 'clock', title: 'Confirm stock: Glyphosate herbicide', body: 'Last confirmed 8 days ago. Fresh stock ranks higher in matching.', when: '19 Nov', unread: false, href: '/supplier/catalogue' }
 ];

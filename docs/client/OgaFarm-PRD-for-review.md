@@ -59,7 +59,7 @@ Please check these carefully. They shape how the whole system works.
 
 | # | Decision |
 |---|---|
-| 3.1 | **Plans and prices for paid users:** Quarterly ₦30,000, Half-yearly ₦54,000, Annual ₦95,000. **Admin can change these prices at any time** from the admin panel |
+| 3.1 | **Plans and prices for paid users:** Quarterly ₦30,000, Half-yearly ₦45,000, Annual ₦95,000 (from your Billing policy). **Admin can change prices** from the admin panel, with 30 days' notice to existing users |
 | 3.2 | **Farm Owner / Hiring Client** prices are separate from farmer prices and are **set by admin** |
 | 3.3 | **No commission** on sales. OgaFarm earns from subscriptions only |
 | 3.4 | **Free draft first:** farmers can sign up, build their storefront and add products **for free**. Paying a plan is what makes the storefront visible to buyers |
@@ -73,10 +73,32 @@ Please check these carefully. They shape how the whole system works.
 | 3.12 | **Transport prices:** farmers never set delivery prices. Transporters give a quote, the buyer accepts it, and delivery is always shown as a separate cost |
 | 3.13 | **Job seeker privacy:** employers see only anonymous matches (skill and area). Contact details are shared only when the job seeker agrees |
 | 3.14 | **Name:** the product is called **OgaFarm**; the website is farmoga.com |
+| 3.15 | **Owner:** OgaFarm is owned and operated by **Chatpliance Inc., Canada** |
+| 3.16 | **How buyers pay:** through OgaFarm's payment gateway, using its marketplace split. OgaFarm never holds sellers' money in its own account. Subscription money is kept separate. Marketplace payments go live only after the legal and regulatory check |
+| 3.17 | **Full payment first:** individual, group and business buyers pay 100% upfront in the first release |
+| 3.18 | **Fees:** the buyer pays the payment gateway fee on products and on delivery; the subscriber pays it on plans. Every fee is shown, and sellers and transporters see what they will receive |
+| 3.19 | **Delivery cost:** paid by the buyer unless the seller offers free delivery. Always a separate line at checkout |
+| 3.20 | **Delivery PIN:** the driver can't mark an order delivered without the buyer's PIN or one-time code. The buyer checks every item before giving it |
+| 3.21 | **When sellers get paid:** once pickup or delivery is verified and 24 hours pass with no problem reported, the payout is released automatically. Buyers can't hold it back by not confirming, and admin can step in |
+| 3.22 | **Refunds:** approved by admin, full or partial, back to the original payment method. If a group doesn't fill by its deadline, every member gets a full refund |
+| 3.23 | **Users must be 18 or older.** They accept the Terms and Privacy Policy at sign-up; marketing messages are a separate, optional choice |
+| 3.24 | **Privacy controls:** cookie and privacy settings, download or correct my data, and delete my account from the app or website |
+| 3.25 | **Safe listings:** each product states its condition, storage, known defects and expiry, plus NAFDAC or other registration where required. Banned products can't be listed, and any listing can be reported |
 
 **Still waiting for your answer**
-- Which payment gateway to use (Paystack, Flutterwave or other)?
-- When a buyer pays, should the money go straight to the farmer, or to OgaFarm first?
+- **Payment gateway:** you named Stripe and Flutterwave. Stripe doesn't open accounts for Nigerian businesses or pay out in naira to Nigerian banks. We suggest **Paystack** (owned by Stripe) or **Flutterwave**, both of which support marketplace splits. Which one?
+- **Refund timing:** your note says "one to two-five business days". Is it "refunds start within 5 business days of approval", as in your Billing policy?
+- **Failed group refund:** is the gateway fee refunded too?
+- **Automatic renewal:** offer it at launch, or manual renewal only?
+- **Account types in the Terms:** add individual, group and diaspora buyers, Farm Owner, Job Seeker and Consultant?
+- **Policy details:** privacy, security and legal emails, registered address, effective dates, and supplier and Farm Owner plan prices.
+- **Payment legal check:** who reviews the marketplace payment setup, and when?
+- **New requests from 24 Nov and 1 Dec:** AI chat with memory, Ask OgaFarm, AI insights, more languages, the export and cost calculators, partner rewards, and international shipping with an import check. These need a scope and budget decision before we design them. Which are in the current quote, and which are a change request?
+- **Languages:** we agreed English only at launch. You now list Hausa, Yorùbá, Igbo, Chinese and French. Which ones, and when?
+- **Partner rewards** were removed on 23 Nov. Should they come back?
+- **International shipping:** which logistics partner reviews shipments, gives freight quotes and handles documents and tracking? Who approves a shipment?
+- **Import guidance:** we suggest showing only the official links and a disclaimer, not item-by-item advice, because official rules change and the pages don't name items like pomo, crayfish or seasoning cubes. Agree?
+- **Rescue with delivery:** if no transporter accepts in time, refund the produce in full, or let the buyer switch to pickup?
 - Do you have a logo file or brand colours?
 
 ---
@@ -126,7 +148,9 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 ### 5.4 Plans and payments (paid users)
 - Choose Quarterly, Half-yearly or Annual and pay online.
 - The plan is activated only after the payment gateway confirms the payment.
-- Reminders before the plan ends, payment history and receipts.
+- Before paying, the user sees the price, currency, taxes, the gateway fee, the plan length, how renewal and cancelling work, and when refunds apply.
+- Reminders 7 days and 1 day before the plan ends, payment history and receipts.
+- Users can cancel future renewals at any time and keep access until the end of the paid period.
 - Plan benefits:
   - **Quarterly:** storefront with five categories, unlimited products, buyer orders and enquiries, order tracking.
   - **Half-yearly:** everything in Quarterly + weekly report, sales history, renewal reminders.
@@ -135,7 +159,8 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 ### 5.5 Farmer storefront and products
 - Each farm gets its own public page (farmoga.com/farm/farm-name) with cover photo, name, location, bio, opening hours, reviews and a share button.
 - Up to **five product categories** on the storefront, with ready templates for poultry, crops, livestock, fish and mixed farms.
-- **Unlimited products.** Each product has photos, category, quantity and unit (kg, bag, crate, basket, Derica, Mudu, bird, goat and more), price, pickup location and availability.
+- **Unlimited products.** Each product has photos, category, quantity and unit (kg, bag, crate, basket, Derica, Mudu, bird, goat and more), price, pickup location, availability, condition, storage, known defects and expiry where it applies.
+- Selling units cover crops, livestock and packed goods: kg, metric tonne, bags, sack, crate, tray, dozen, carton, pack, box, bottle, litre, gallon, jerrycan, Derica, Mudu, paint bucket, basket, bunch, piece, whole, bird and animal.
 - Availability options: Available now, Expected soon, Recurring, Seasonal, Reserved, Sold out, Temporarily unavailable. Each product shows when its stock was **last confirmed**.
 - Dashboard with quick actions: add product, view orders, share my storefront (WhatsApp, copy link) and renew plan.
 
@@ -145,7 +170,9 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 - Product cards show price per unit, quantity, location and "last confirmed".
 
 ### 5.7 Buying and orders
-- **Buy Now:** choose pickup or delivery, see a clear price breakdown (product, delivery separately, fees), then pay.
+- **Buy Now:** choose pickup or delivery, see a clear price breakdown (seller, product, delivery or free delivery, gateway fee, total, who receives the money, refund terms), then pay in full.
+- The seller starts preparing only after the payment is confirmed.
+- After pickup or delivery the buyer has 24 hours to report a problem. Then the seller's payout is released.
 - Stock is held for the buyer during checkout, so two people can't buy the same last item.
 - Order steps: placed → paid → confirmed → preparing → ready for pickup / on the way → completed.
 - **Pickup:** the buyer gets a **pickup code in the app** and shows it at the farm.
@@ -154,7 +181,8 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 ### 5.8 Delivery and transporters (V2)
 - The buyer requests delivery quotes. Verified transporters send prices. The buyer picks one.
 - The buyer sees the driver's name and phone after assignment.
-- Proof of delivery: quantity, condition, photos and the receiver's confirmation code.
+- Proof of delivery: quantity, condition, photos and the receiver's PIN or one-time code. The driver can't finish the delivery without it, so a driver can't leave with the buyer's goods. If the buyer can't give the code, the driver asks OgaFarm support.
+- Transporters are paid after the delivery is verified.
 - Unverified transporters can never be assigned.
 
 ### 5.9 Reviews, inspection and disputes (V2)
@@ -165,8 +193,9 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 
 ### 5.10 Farm suppliers (V3)
 - Supplier storefront with catalogue: seeds, fertiliser, crop protection, feed, day-old chicks, equipment, packaging.
-- Products include pack size, minimum order and batch/expiry notes.
+- Products include pack size, minimum order and batch/expiry notes. Regulated inputs need their NAFDAC or other registration number, usage and safety instructions.
 - Buyers send an **enquiry**, and the supplier replies with a quote. An enquiry is not an order.
+- The buyer sees the quote with the full price breakdown and taps **Accept and pay**. Once paid, it becomes an order and the supplier prepares it.
 
 ### 5.11 Business buyers and request for quotes (V3)
 - A business posts what it needs: product, quantity, location, deadline, delivery speed and how often (one time, weekly, monthly…).
@@ -176,12 +205,13 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 ### 5.12 Group buying (V4)
 - An organiser creates a group purchase (minimum 4 people) with item, quantity, price, deadline and pickup or delivery.
 - The group can be shared by link. **Each member pays their own share**; nobody collects money for others.
-- If the group doesn't fill or someone drops out, refunds are handled automatically.
+- If the group doesn't fill by its deadline, every member gets a full refund automatically.
+- At collection, each member shows their own pickup code and the farmer checks it before handing over.
 
 ### 5.13 Rescue produce (V4)
 - Farmers can sell produce that must sell soon, or is bruised or irregular, at a lower price.
 - The condition must be clearly described, and the farmer confirms it is safe to eat.
-- Fixed price, quick checkout and an urgent pickup window.
+- Fixed price, and the buyer **pays immediately** because the produce is perishable. For delivery, the produce is paid first and the delivery quote is paid separately.
 
 ### 5.14 Farm jobs (V5)
 - Anyone can browse jobs. Applying needs a free Job Seeker account.

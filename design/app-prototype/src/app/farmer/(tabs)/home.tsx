@@ -78,7 +78,8 @@ export default function Home() {
       <Rise i={6} style={{ gap: 8 }}>
         <T v="h3">Grow your farm</T>
         <ListCard>
-          <ListRow first icon="briefcase" title="Hire farm workers" sub="1 open job · 9 applicants" onPress={() => nav.push('/farmer/jobs', 'default')} />
+          <ListRow first icon="wallet" title="Payouts" sub={`${naira(39000)} on the way · paid every weekday`} onPress={() => nav.push('/farmer/payouts', 'default')} />
+          <ListRow icon="briefcase" title="Hire farm workers" sub="1 open job · 9 applicants" onPress={() => nav.push('/farmer/jobs', 'default')} />
           <ListRow icon="seal" title="Find a consultant" sub="Verified agronomists, vets and more" onPress={() => nav.push('/farmer/consultants', 'default')} />
           <ListRow icon="map" title="Local markets" sub="Where to sell near Issele-Uku" onPress={() => nav.push('/farmer/markets', 'default')} />
         </ListCard>

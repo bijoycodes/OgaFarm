@@ -1,4 +1,5 @@
 /* Buyer · Product: swipeable photos, price, stock facts, quantity, pickup or delivery, the farm, Buy now bar.
+   Condition, storage, defects and shelf life (Product safety §4), What Verified means, and Report this product.
    States: default, sold out. */
 import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams } from 'expo-router';
@@ -8,15 +9,23 @@ import { FARMS, naira, PRODUCTS, qtyText, unitFor } from '@/data/sample';
 import { useNav, useProto, useScreenState } from '@/proto/Proto';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, radius, size, space } from '@/theme/tokens';
-import { Alert, Badge, Button, Card, IconButton, Kv, Rise, Row, Status, T, Verified } from '@/ui/kit';
+import { Alert, Badge, Button, Card, IconButton, Kv, Rise, Row, Status, T } from '@/ui/kit';
 import { Stepper, Who, shareLink } from '@/ui/market';
 import { Screen } from '@/ui/screen';
+import { ReportSheet, VerifiedInfo } from '@/components/policy';
+import { TextLink } from '@/ui/kit';
 
 const ABOUT: Record<string, string> = {
   crop: 'Picked to order and sorted by size. Packed in reusable crates (crate deposit refunded on return).',
   animal: 'Collected daily from healthy, vaccinated layers. Packed in 30-egg crates.',
   bulk: 'Dried, cleaned and bagged at the farm. Weight checked on a calibrated scale before pickup.',
   fish: 'Pond-raised and sold live. Weighed in front of you; cleaning on request.'
+};
+const FACTS: Record<string, [string, string][]> = {
+  crop: [['Condition', 'Fresh, mixed sizes'], ['Storage', 'Shade, ventilated'], ['Known defects', 'A few small skin marks'], ['Shelf life', '5–7 days after pickup']],
+  animal: [['Condition', 'Fresh, graded'], ['Storage', 'Cool, dry place'], ['Known defects', 'None'], ['Shelf life', '3 weeks from laying']],
+  bulk: [['Condition', 'Processed and packed'], ['Storage', 'Cool, dry place'], ['Known defects', 'None'], ['Expiry', 'Aug 2027'], ['NAFDAC no.', '01-8840']],
+  fish: [['Condition', 'Live'], ['Storage', 'Live, in water'], ['Known defects', 'None'], ['Shelf life', 'Cook or chill within 4 hours of slaughter']]
 };
 const CROPS = [{ left: '50%', top: '50%' }, { left: '15%', top: '30%' }, { left: '85%', top: '70%' }, { left: '50%', top: '95%' }] as const;
 
@@ -28,6 +37,7 @@ export default function ProductScreen() {
   const [state] = useScreenState('/buyer/product', 'Product', ['default', 'sold out']);
   const out = state === 'sold out';
   const [qty, setQty] = useState(p.min);
+  const [report, setReport] = useState(false);
   const [slide, setSlide] = useState(0);
   const nav = useNav();
   const { toast } = useProto();
@@ -81,25 +91,28 @@ export default function ProductScreen() {
           </Rise>
         )}
 
-        <Rise i={3}><Alert tone="info" icon="truck" title="Pickup or delivery">Collect at the farm gate, or get it delivered by a verified transporter. You see their price before you pay.</Alert></Rise>
+        <Rise i={3}><Alert tone="info" icon="truck" title="Pickup or delivery">Collect at the farm gate for free, or get it delivered by a verified transporter. Delivery is a separate line you pay, and you see the price before you pay.</Alert></Rise>
 
         <Rise i={4}>
           <Card onPress={() => nav.push(`/buyer/storefront?farm=${p.farm}`, 'default')}>
             <Who initials={f.initials} name={f.name} sub={`${f.place} · ★ ${f.rating} (${f.reviews})`} right={<T v="small" color={c.primaryInk} bold>Visit</T>} />
-            {f.verified && <Verified />}
           </Card>
+          {f.verified && <View style={{ paddingTop: 8 }}><VerifiedInfo /></View>}
         </Rise>
 
         <Rise i={5}>
           <Card>
             <T v="h3">About this product</T>
             <T v="small" muted>{ABOUT[p.kind]}</T>
+            <Kv rows={FACTS[p.kind]} />
             <Row gap={10}>
               <Button title="Share" icon="share" variant="secondary" small onPress={share} style={{ flex: 1 }} />
               <Button title="Message" icon="chat" variant="secondary" small onPress={() => nav.push('/message-thread', 'default')} style={{ flex: 1 }} />
             </Row>
           </Card>
         </Rise>
+        <Rise i={6}><Row gap={6} style={{ justifyContent: 'center' }}><TextLink title="Report this product" onPress={() => setReport(true)} /></Row></Rise>
+        <ReportSheet visible={report} onClose={() => setReport(false)} what="product" />
       </Screen>
     </>
   );

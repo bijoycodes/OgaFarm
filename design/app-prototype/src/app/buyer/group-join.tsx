@@ -15,6 +15,7 @@ import { Alert, Button, Card, CheckRow, Empty, Field, Kv, Rise, Row, T } from '@
 import { Photo, Stepper } from '@/ui/market';
 import { PhoneInput } from '@/ui/pickers';
 import { Screen } from '@/ui/screen';
+import { gatewayFee, paidTo, REFUND_TIMING } from '@/components/policy';
 
 export default function GroupJoin() {
   const { c } = useTheme();
@@ -26,7 +27,7 @@ export default function GroupJoin() {
   const [phone, setPhone] = useState('803 555 0199');
   const [ok, setOk] = useState(false);
   const [busy, setBusy] = useState(false);
-  const total = shares * G.perMember * G.price;
+  const total = shares * G.perMember * G.price, fee = gatewayFee(total);
 
   if (state === 'paid') return (
     <Screen footer={<>
@@ -34,7 +35,7 @@ export default function GroupJoin() {
       <Button title="Invite someone" icon="share" variant="ghost" onPress={() => nav.replace('/buyer/group', 'open')} />
     </>}>
       <Stack.Screen options={{ title: 'You joined', headerBackVisible: false }} />
-      <Rise><Empty icon="check" tone="ok" title={`You are in: ${naira(total)} paid`}>Your money is held safely until the group is full. If it does not fill by {G.deadline}, you get it all back.</Empty></Rise>
+      <Rise><Empty icon="check" tone="ok" title={`You are in: ${naira(total + fee)} paid`}>Your payment is held by our payment provider, not by OgaFarm or the organiser. If the group does not fill by {G.deadline}, you get a full refund.</Empty></Rise>
       <Rise i={1}><Card><FundBar paid={paid + shares} target={G.target} cap={G.cap} /><T v="xs" muted>{Math.max(0, G.target - paid - shares)} more shares needed. Share the link to fill it faster.</T></Card></Rise>
       <Rise i={2}><Alert tone="info" icon="bell">We tell you when the group is full, when the farm is packing, and the day before collection.</Alert></Rise>
     </Screen>
@@ -42,8 +43,8 @@ export default function GroupJoin() {
 
   return (
     <Screen keyboard footer={<>
-      <Row between><T v="label">Your share</T><Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(total)}</Text></Row>
-      <Button title={`Pay ${naira(total)}`} icon="lock" disabled={!ok} loading={busy} onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); setState('paid'); }, 1300); }} />
+      <Row between><View><T v="label">Your share</T><T v="xs" muted>Includes {naira(fee)} gateway fee</T></View><Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(total + fee)}</Text></Row>
+      <Button title={`Pay ${naira(total + fee)}`} icon="lock" disabled={!ok} loading={busy} onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); setState('paid'); }, 1300); }} />
     </>}>
       <Stack.Screen options={{ title: 'Join the group' }} />
       <Rise>
@@ -56,7 +57,7 @@ export default function GroupJoin() {
             <View style={{ flex: 1, gap: 2 }}><T v="label">Shares</T><T v="xs" muted>{G.perMember} kg each · {room} left</T></View>
             <Stepper value={shares} onChange={v => setShares(Math.min(v, Math.min(3, room)))} min={1} unit={shares === 1 ? 'share' : 'shares'} label="Number of shares" />
           </Row>
-          <Kv rows={[[`${shares * G.perMember} kg × ${naira(G.price)}`, naira(total)], ['You save', naira(shares * G.perMember * (G.usual - G.price))], ['Collection', 'Free']]} />
+          <Kv rows={[[`${shares * G.perMember} kg × ${naira(G.price)}`, naira(total)], ['You save', naira(shares * G.perMember * (G.usual - G.price))], ['Collection', 'Free'], ['Payment gateway fee', naira(fee)], ['Total you pay', naira(total + fee)]]} />
         </Card>
       </Rise>
 
@@ -74,7 +75,7 @@ export default function GroupJoin() {
       <Rise i={2}>
         <Card tone="sunken">
           <T v="h3">Before you pay</T>
-          {[['lock', 'You pay only your own share, directly to OgaFarm. Never send money to the organiser.'], ['coins', `Not full by ${G.deadline}? The group is cancelled and you get a full refund.`], ['users', 'You can leave and get your money back until the group is full.'], ['clock', 'Not collected on the day? The farm keeps it until 5 pm the next day.']].map(([icon, text]) => (
+          {[['lock', `You pay only your own share. ${paidTo(G.farm)} Never send money to the organiser.`], ['coins', `Not full by ${G.deadline}? The group is cancelled and you get a full refund. ${REFUND_TIMING}`], ['users', 'You can leave and get your money back until the group is full.'], ['clock', 'Not collected on the day? The farm keeps it until 5 pm the next day.']].map(([icon, text]) => (
             <Row key={text} gap={10} style={{ alignItems: 'flex-start' }}><Icon name={icon as 'lock'} size={16} color={c.ink2} /><T v="small" style={{ flex: 1 }}>{text}</T></Row>
           ))}
           <CheckRow label="I understand how the group and refunds work" on={ok} onChange={setOk} />

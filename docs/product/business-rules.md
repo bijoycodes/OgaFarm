@@ -18,20 +18,25 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-ACC-08 | Admin staff accounts are separate and cannot hold marketplace roles. |
 | BR-ACC-09 | Users sign in with email and password. Passwords: at least 8 characters with letters and numbers, stored only as a secure hash. After repeated wrong passwords, sign-in pauses briefly. *Keep me signed in* keeps a session on that device until the user signs out. Admin staff also need their authenticator code (2-step). |
 | BR-ACC-10 | Forgot password: a 6-digit code is emailed; the user enters it and sets a new password; all other sessions are signed out and the user is told by email. The reply never reveals whether an email is registered. |
+| BR-ACC-11 | Users must be **18 or older**. Sign-up needs an age confirmation and acceptance of the Terms and Privacy Policy (unticked by default); the accepted policy versions are recorded. Accounts found to belong to minors are restricted and investigated. |
+| BR-ACC-12 | Account deletion: available in app and web settings, on a public deletion page and through the privacy channel. Identity is verified first. Deletion cancels future renewals (no automatic refund). Open orders, disputes, payouts or fraud checks can delay it, and only the data needed for them is kept. The user gets a completion notice listing what was kept, why and for how long. |
+| BR-ACC-13 | Restrictions and suspensions: the user is told the reason and can appeal, unless telling them is illegal or would harm an investigation. Immediate restriction is allowed for fraud, user safety, food safety or security incidents. |
 
 ## BR-SUB — Subscriptions and entitlements
 
 | ID | Rule |
 |---|---|
-| BR-SUB-01 | Paid roles are Farmer, Farm Supplier and Farm Owner / Hiring Client. All other roles are free. |
-| BR-SUB-02 | Plans: Quarterly ₦30,000 for 3 calendar months, Half-yearly ₦54,000 for 6 calendar months, Annual ₦95,000 for 12 calendar months. Price changes need written client approval. |
+| BR-SUB-01 | Paid roles are Farmer, Farm Supplier and Farm Owner / Hiring Client. All other roles are free **for now**; free access is not a permanent right. New fees or price rises need at least 30 days' notice to affected users and are never applied retrospectively. |
+| BR-SUB-02 | Plans: Quarterly ₦30,000 for 3 calendar months, Half-yearly ₦45,000 for 6 calendar months, Annual ₦95,000 for 12 calendar months (Billing policy §3). Supplier and Farm Owner prices are set by admin. The price shown and accepted at checkout governs the term. Before paying, the user sees price, currency, taxes, gateway fee, length, renewal type, how to cancel and refund conditions. |
 | BR-SUB-03 | Expiry is calendar-based from the actual entitlement end timestamp (e.g. 3 months from 15 Jan is 15 Apr). Never assume 90/180/365 days. |
 | BR-SUB-04 | The entitlement ends at `paid_until`. Every change to it is written to an entitlement ledger (payment, renewal, refund, admin adjustment with reason). |
 | BR-SUB-05 | *(proposed, D4)* An early renewal or plan change starts the new term at the current `paid_until`. After expiry, the new term starts at payment time. No paid day is lost. |
-| BR-SUB-06 | States: `pending → active → expiring → expired → renewed`. *(proposed)* "Expiring" starts 14 days before `paid_until` and triggers reminders. |
-| BR-SUB-07 | When a subscription expires, listings, the storefront and jobs are hidden from public view, but **never deleted**. They come back on renewal. Any grace period is to be confirmed (Q6). |
+| BR-SUB-06 | States: `pending → active → expiring → expired → renewed`. *(proposed)* "Expiring" starts 14 days before `paid_until`. Renewal reminders go out at least **7 days and 1 day** before `paid_until` (Billing §8). |
+| BR-SUB-07 | When a subscription expires, listings, the storefront and jobs are hidden from public view, but **never deleted**. They come back on renewal. The grace period before hiding is set by admin, default 7 days (D18). |
 | BR-SUB-08 | Renewal and expired prompts show only for paid roles. |
 | BR-SUB-09 | Plan-tier extras: Half-yearly and Annual get weekly reports. Annual also gets monthly summaries and record export. |
+| BR-SUB-10 | Automatic renewal (if offered, Q13) only with prior disclosure of amount, frequency and how to cancel, and the user's authorisation. Users can cancel future renewals at any time; paid access continues to `paid_until`. Failed payments: notify the user and retry only within the authorisation. |
+| BR-SUB-11 | Subscription refunds only for duplicate, unauthorised or wrong-amount payments, payment without activation, a material service failure, or where the law requires. Cancelling alone gives no refund. Acknowledge within 2 business days, decide within 10, start an approved refund within 5 business days, back to the original method. |
 
 ## BR-PAY — Payments
 
@@ -44,6 +49,14 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-PAY-05 | Daily reconciliation between gateway records and the internal ledger, with mismatches flagged to `admin.finance`. |
 | BR-PAY-06 | No payment secrets in clients, the repository or documents. |
 | BR-PAY-07 | Group members each pay their own share. The platform never asks one member to collect money for others. |
+| BR-PAY-08 | *(D26)* Marketplace payments (products, transport, group shares) go only through the gateway's marketplace split and settlement. OgaFarm never holds marketplace money in its own bank account and never presents itself as an escrow or payment provider. Subscription revenue is recorded separately. Marketplace payments stay switched off until the legal and regulatory check is done (Q18). |
+| BR-PAY-09 | *(D27)* A seller sees an order as ready to prepare only after verified payment. A payout becomes eligible when pickup or delivery is verified with the buyer's code **and 24 hours pass with no dispute**. Not confirming never holds a payout forever: an admin can confirm from evidence (proof of delivery, photos, messages). Transporter payouts follow the same rule for the delivery. |
+| BR-PAY-10 | *(D29)* Before any payment, show: seller or service provider, price, delivery (separate line), gateway fee, taxes, total, payment recipient, and cancellation and refund terms. The buyer pays the gateway fee on products and transport; the subscriber pays it on subscriptions. No commission (D15). |
+| BR-PAY-11 | Sellers and transporters see, before their first sale: payout eligibility, required verification, settlement currency, payout frequency, deductions (fees), chargeback duties and dispute holds. Each order shows the expected net payout and its payout status. |
+| BR-PAY-12 | A payout may be held only during a documented dispute, fraud investigation or regulatory review, only for the amount concerned and only as long as needed. |
+| BR-PAY-13 | *(D28)* First release: 100% upfront payment for every buyer type. No deposits, pay later or pay on delivery. |
+| BR-PAY-14 | *(D32)* Refunds are approved by an admin (`admin.finance`), full or partial, back to the original payment method, started within 5 business days of approval. Every refund has a status the buyer can follow and an audit record. Payment screenshots are never proof of payment. |
+| BR-PAY-15 | Records identify subscription revenue, order amounts, fees, refunds and settlements, and are kept 6 years after the financial year. Payments made outside OgaFarm get no payment protection or dispute help, and the app says so. |
 
 > **Removed from scope:** the BR-REF rules (Invite & Share, referrals, Membership Rewards) are not included in the current scope. See PRD §14 (future scope).
 
@@ -58,6 +71,10 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-LST-05 | *(proposed)* Stock older than 7 days unconfirmed is flagged as stale to the seller and the admin queue, and ranks lower in matching. |
 | BR-LST-06 | Stock reservation is atomic (a row lock or a conditional update). Overselling is impossible even with concurrent checkouts. |
 | BR-LST-07 | Listings under a moderation hold or expired entitlement are not public. Share links show an unavailable state. |
+| BR-LST-08 | *(D36)* Every listing states name, category, quantity, unit, price, availability period, condition, storage needs, known defects, and expiry or shelf life where it applies. Regulated products (seeds, fertiliser, crop protection, feed, day-old chicks, animal products) need their NAFDAC or other registration number before listing; suppliers add usage instructions and safety information. |
+| BR-LST-09 | Prohibited: contaminated or unsafe food, counterfeit inputs, products banned by law or under recall, unregistered regulated products, illegally traded animals or wildlife, prohibited pesticides and chemicals, stolen goods, unlawfully expired products, and products with undisclosed hazards. The seller confirms this when listing. |
+| BR-LST-10 | Every product, listing and storefront can be reported (unsafe, counterfeit, misdescribed, prohibited, other). Admins can suspend a listing at once, notify buyers who bought it, keep the records and work with authorities. |
+| BR-LST-11 | Free delivery is a seller option per listing. Otherwise the buyer pays delivery. |
 
 ## BR-ORD — Orders, RFQs and quotes
 
@@ -66,11 +83,12 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-ORD-01 | Order states: `created → payment_pending → confirmed → preparing → dispatched → delivered | disputed`, plus `cancelled` and `refunded`. Pickup orders use `ready_for_pickup` in place of `dispatched`. Every transition is audited. |
 | BR-ORD-02 | A price change during checkout makes the buyer re-confirm. Insufficient quantity blocks checkout. |
 | BR-ORD-03 | Unpaid reservations expire after a configurable time and release the stock. |
-| BR-ORD-04 | An enquiry or RFQ is not an order. An order exists only after the buyer accepts a quote or checks out. |
+| BR-ORD-04 | An enquiry or RFQ is not an order. A supplier or farmer quote becomes an order only when the buyer accepts it **and pays in full**. An order exists only after the buyer accepts a quote or checks out. |
 | BR-ORD-05 | RFQ states: `draft → open → quoted → accepted → ordered → closed`. Quotes have an expiry. Expired or withdrawn quotes cannot be accepted. |
 | BR-ORD-06 | Only eligible sellers (active, verified, matching category) can respond to an RFQ. |
 | BR-ORD-07 | Transport is always a separate line item and is never set by the farmer. |
-| BR-ORD-08 | Orders in inspection or dispute never auto-close. |
+| BR-ORD-08 | Orders in inspection or dispute never auto-close. A problem must be reported within **24 hours** of verified pickup or delivery; after that, with no dispute, the order completes and becomes eligible for payout (BR-PAY-09). |
+| BR-ORD-09 | International transport is paid only after the logistics provider confirms the shipment is eligible and gives the freight quote. |
 
 ## BR-GRP — Group buying
 
@@ -79,7 +97,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-GRP-01 | Group size: minimum 4 members, conceptual maximum 1,000,000. |
 | BR-GRP-02 | The farmer sets the unit price and approves the pickup or collection point. |
 | BR-GRP-03 | States: `open → funded → sourcing → fulfilment → completed | cancelled`. A group advances only when its funding and minimum-size rules are met. |
-| BR-GRP-04 | Missed deadline or underfunding → cancel with proportional refunds. Oversubscription is capped at the farmer's available quantity. |
+| BR-GRP-04 | Missed deadline or target not reached → cancel and give every member a **full refund** (D32, gateway fee: Q15). Oversubscription is capped at the farmer's available quantity. |
 | BR-GRP-05 | Each member's allocation, payment and refund is recorded separately. There is one source of truth for the group status. |
 
 ## BR-RSC — Rescue produce
@@ -87,7 +105,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | ID | Rule |
 |---|---|
 | BR-RSC-01 | Condition disclosure and the seller's food-safety confirmation are mandatory. Unsafe produce is prohibited. |
-| BR-RSC-02 | Fixed price with no quoting. The buyer acknowledges the condition before paying. |
+| BR-RSC-02 | Fixed price with no quoting. The buyer acknowledges the condition and **pays immediately**: no reservation without payment beyond the short checkout timer. With delivery, the produce is paid first and the transport quote is paid separately. |
 | BR-RSC-03 | The listing expires automatically at its sell-by date. Atomic reservation applies. |
 
 ## BR-TRN — Transport
@@ -99,6 +117,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-TRN-03 | Assignment is blocked when the cargo exceeds the declared payload or bag capacity. |
 | BR-TRN-04 | Driver contact is shared with the ordering party only after assignment, using a number the driver agreed to share. |
 | BR-TRN-05 | States: `requested → quoted → assigned → pickup → in_transit → delivered`. Proof of delivery (receiver confirmation plus quantity and condition) is required for `delivered`. |
+| BR-TRN-06 | The transporter **cannot mark an order delivered without the buyer's unique PIN or OTP** (one per order, never reused). The buyer checks every item before giving it. If the code can't be given, the transporter asks for admin help instead. Pickup handover works the same way with the pickup code, including each member of a group order and supplier orders. |
 
 ## BR-JOB — Jobs and consultants
 
@@ -143,12 +162,31 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 
 | ID | Rule |
 |---|---|
-| BR-NOT-01 | In-app by default. SMS, WhatsApp and email marketing need explicit opt-in and easy opt-out. Transactional messages are kept separate from marketing. |
-| BR-NOT-02 | Record consent: who, what, when, channel and the policy version. |
-| BR-NOT-03 | Personal data is processed in line with the NDPA 2023. Collect only what is needed. A retention and deletion policy applies. |
+| BR-NOT-01 | In-app by default. SMS, WhatsApp and email marketing need explicit opt-in and easy opt-out. Transactional messages are kept separate from marketing and never used to get around consent. Marketing consent is never a condition of using the service. Every marketing message names the sender and has an unsubscribe; unsubscribes apply within 10 business days (CASL). Sellers may not use customer data from OgaFarm for their own marketing. |
+| BR-NOT-02 | Record consent: who, what, when, channel, source, the exact wording shown, the policy version and every withdrawal. |
+| BR-NOT-03 | Personal data is processed in line with the NDPA 2023, NDPC GAID 2025 and PIPEDA, with a documented lawful basis. Collect only what is needed. Never sell personal data. Retention follows BR-RET. |
 | BR-NOT-04 | AI answers are disclosed as AI, grounded in authorised records, and never perform actions without user confirmation. |
 | BR-NOT-05 | Private documents live in encrypted storage behind signed URLs. They are never public. |
 | BR-NOT-06 | Codes are sent by email only (6 digits, short expiry, limited attempts): once at sign-up to confirm the email address, and for password reset. They are not used at every sign-in. SMS is never used for verification. |
+| BR-NOT-07 | Non-essential cookies and tracking (functional, analytics, marketing) run only after consent. Web Cookie Settings and app Privacy Settings let users change it at any time. |
+| BR-NOT-08 | Privacy requests (access, correction, deletion, withdrawal, objection, restriction, portability, human review of automated decisions) are acknowledged within 5 business days and answered within 30 calendar days. |
+| BR-NOT-09 | AI and chat: warn users not to share card details or passwords; answers are informational, not professional advice; users can report a bad answer; customer data is not used to train outside models without a lawful basis. |
+
+## BR-RET — Data retention (client Data Retention and Account Deletion Policy)
+
+| Data | Kept for |
+|---|---|
+| Active account | While the account is active |
+| Closed account profile | Deleted or anonymised within 30 days of a verified deletion request |
+| Raw ID documents | Deleted within 90 days after verification is complete |
+| Verification results | As long as needed to show status and meet obligations |
+| Financial and accounting records | 6 years after the financial year |
+| Chatbot conversations | 12 months after the last message |
+| Security logs | 12 months |
+| Backups | Rolling 90 days; deleted data restored from a backup is deleted again |
+| Marketing suppression list | As long as needed to stop unwanted messages |
+
+Data under a legal hold is kept until the hold ends, with restricted access.
 
 ## BR-SHR — Sharing and deep links
 

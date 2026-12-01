@@ -69,7 +69,8 @@ export default function Profile() {
       <Rise i={3} style={{ gap: 8 }}>
         <T v="eyebrow">Your business</T>
         <ListCard>
-          <ListRow first icon="truck" title="Edit vehicle and capacity" sub="Change vehicle, plate or load" onPress={() => nav.push('/transporter/signup', 'default')} />
+          <ListRow first icon="wallet" title="Payouts" sub="₦6,500 on the way · paid every weekday" onPress={() => nav.push('/transporter/payouts', 'default')} />
+          <ListRow icon="truck" title="Edit vehicle and capacity" sub="Change vehicle, plate or load" onPress={() => nav.push('/transporter/signup', 'default')} />
           <ListRow icon="map" title="Areas you cover" sub="3 areas" onPress={() => toast('Areas open')} />
           <ListRow icon="doc" title="Documents" sub={verified ? 'ID and utility bill approved' : 'Under review'} right={<Badge tone={verified ? 'ok' : 'warn'} align="center">{verified ? 'Verified' : 'Pending'}</Badge>} />
         </ListCard>

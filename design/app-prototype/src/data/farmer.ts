@@ -30,7 +30,7 @@ export const REVIEWS: { who: string; stars: number; text: string; when: string }
 ];
 
 export const STORE_URL = 'farmoga.com/farm/okafor-family-farm';
-export const UNITS = ['kg', 'crate', '50 kg bag', '100 kg bag', 'Derica', 'Mudu', 'paint bucket', 'basket', 'bunch', 'piece'];
+export const UNITS = ['kg', 'crate', '50 kg bag', '100 kg bag', 'Derica', 'Mudu', 'paint bucket', 'basket', 'bunch', 'piece', 'dozen', 'tray', 'carton', 'gallon', 'litre', 'jerrycan', 'metric tonne', 'pack', 'whole', 'bottle'];
 export const SECTIONS = ['Crops & fresh produce', 'Livestock & animal products', 'Bulk produce & other goods'];
 export const STORE_TABS = ['Vegetables', 'Fruits', 'Grains & cereals', 'Livestock & poultry', 'Processed & dried'];
 export const AVAILABILITY = ['Available now', 'Expected soon', 'Recurring supply', 'Seasonal'];

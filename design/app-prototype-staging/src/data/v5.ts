@@ -85,7 +85,7 @@ export const MARKETS = [
 export const THREADS = [
   { id: 't1', who: 'Okafor Family Farm', initials: 'OF', about: 'Fresh tomatoes (Roma)', last: 'Yes, we can pack them in 20 kg crates for you.', when: '10:42 am', unread: 2, kind: 'Order OGF-10421' },
   { id: 't2', who: 'Ike Haulage', initials: 'IH', about: 'Delivery OGF-10452', last: 'I am at the farm gate now.', when: 'Yesterday', unread: 0, kind: 'Delivery' },
-  { id: 't3', who: 'GreenGrow Agro Inputs', initials: 'GG', about: 'NPK 15-15-15 fertiliser', last: 'Quote sent: ₦23,500 per bag.', when: 'Mon', unread: 0, kind: 'Enquiry' },
+  { id: 't3', who: 'GreenGrow Agro Inputs', initials: 'GG', about: 'NPK 15-15-15 fertiliser', last: 'Quote sent: ₦37,500 per bag for 20 bags.', when: 'Mon', unread: 0, kind: 'Enquiry' },
   { id: 't4', who: 'Dr. Adaeze Nwankwo', initials: 'AN', about: 'Consultant', last: 'Send me photos of the leaves, please.', when: '24 Nov', unread: 0, kind: 'Consultant' }
 ];
 export const CHAT: { me: boolean; text: string; when: string }[] = [

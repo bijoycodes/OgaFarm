@@ -1,6 +1,7 @@
 /* Buyer · Rescue checkout (F11 R3–R4): fixed price with no quoting; stock is held while you pay. The buyer
    confirms the condition, quantity and collection terms before paying (BR-RSC-02). Pickup in the urgent window,
-   or ask transporters for a separate quote (the farmer never sets transport prices). States: pickup, delivery. */
+   or ask transporters for a separate quote (the farmer never sets transport prices). Perishable: the produce is paid
+   now in both cases; with delivery, the transporter's quote follows and is paid separately (client reply 2). States: pickup, delivery. */
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
@@ -11,9 +12,10 @@ import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, radius, size } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
-import { Badge, Button, Card, CheckRow, Kv, Rise, Row, T } from '@/ui/kit';
+import { Alert, Badge, Button, Card, CheckRow, Kv, Rise, Row, T } from '@/ui/kit';
 import { Choice, Photo } from '@/ui/market';
 import { Screen } from '@/ui/screen';
+import { PayBreakdown, withFee } from '@/components/policy';
 
 export default function RescueCheckout() {
   const { c } = useTheme();
@@ -29,10 +31,9 @@ export default function RescueCheckout() {
 
   return (
     <Screen footer={<>
-      <Row between><T v="label">{delivery ? 'Produce total' : 'Total'}</T><Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(total)}</Text></Row>
-      {delivery
-        ? <Button title="Get delivery quotes" icon="truck" disabled={!ok} onPress={() => nav.push('/buyer/quotes', 'waiting')} />
-        : <Button title={`Pay ${naira(total)}`} icon="lock" disabled={!ok} loading={busy} onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); nav.replace('/buyer/order', 'pickup order'); }, 1300); }} />}
+      <Row between><View><T v="label">{delivery ? 'Pay now for the produce' : 'Total'}</T><T v="xs" muted>{delivery ? 'Includes gateway fee · delivery paid separately' : 'Includes gateway fee'}</T></View><Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(withFee(total))}</Text></Row>
+      <Button title={delivery ? `Pay ${naira(withFee(total))} now, then get delivery quotes` : `Pay ${naira(withFee(total))}`} icon="lock" disabled={!ok} loading={busy}
+        onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); if (delivery) nav.replace('/buyer/quotes?paid=rescue', 'waiting'); else nav.replace('/buyer/order', 'pickup order'); }, 1300); }} />
     </>}>
       <Stack.Screen options={{ title: 'Checkout' }} />
       <Rise>
@@ -42,6 +43,7 @@ export default function RescueCheckout() {
         </View>
       </Rise>
 
+      <Rise><Alert tone="warn" icon="clock" title="Perishable: pay now to secure it">Rescue produce goes fast. Paying now holds it for you{delivery ? '. Transporters then quote for delivery, and you pay that separately' : ''}.</Alert></Rise>
       <Rise i={1}>
         <Card>
           <Row gap={12}>
@@ -55,7 +57,7 @@ export default function RescueCheckout() {
       <Rise i={2} style={{ gap: 10 }}>
         <T v="h3">How you get it</T>
         <Choice icon="pin" on={!delivery} onPress={() => setState('pickup')} title="Pickup at the farm" sub={`${r.window} · free`} />
-        <Choice icon="truck" on={delivery} onPress={() => setState('delivery')} title="Delivery by a verified transporter" sub="Quoted separately by transporters. It must arrive before the sell-by date." />
+        <Choice icon="truck" on={delivery} onPress={() => setState('delivery')} title="Delivery by a verified transporter" sub="Pay for the produce now. Transporters then quote, paid separately. It must arrive before the sell-by date." />
       </Rise>
 
       <Rise i={3}>
@@ -67,7 +69,10 @@ export default function RescueCheckout() {
           <CheckRow label={delivery ? 'Delivery is a separate cost and must arrive before the sell-by date' : `I will collect ${r.window.toLowerCase()}`} on={d} onChange={setD} />
         </Card>
       </Rise>
-      <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="lock" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>Paid securely through our payment provider. If the farm cannot hand it over, you are refunded in full.</T></Row>
+      <Rise i={4}>
+        <PayBreakdown items={[[`${qty} ${r.units} × ${naira(r.price)}`, total]]} delivery={delivery ? 'Quoted after you pay, paid separately' : 'pickup'} recipient={r.farm}
+          terms="Fixed price, no returns for the condition described. If the farm cannot hand it over, you get a full refund." />
+      </Rise>
     </Screen>
   );
 }

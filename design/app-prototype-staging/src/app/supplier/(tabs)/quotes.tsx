@@ -28,7 +28,7 @@ export default function Quotes() {
         <Seg items={(Object.keys(IN) as Tab[]).map(t => [t, SUPPLIER_INBOX.filter(x => IN[t](x.status)).length])} value={tab} onChange={setTab} />
         {list.map((x, i) => (
           <Rise key={x.id} i={i}>
-            <Card onPress={() => nav.push(x.status === 'Accepted' ? '/supplier/orders' : '/supplier/respond', x.state)}>
+            <Card onPress={() => { if (x.status === 'Accepted' && !x.paid) return; nav.push(x.status === 'Accepted' ? '/supplier/orders' : '/supplier/respond', x.state); }}>
               <Row between>
                 <Row gap={8}>
                   <View style={{ width: 28, height: 28, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', backgroundColor: x.urgent ? c.warnBg : c.sunken }}>
@@ -36,7 +36,7 @@ export default function Quotes() {
                   </View>
                   <T v="xs" muted>{x.kind} · {x.id}</T>
                 </Row>
-                <Status s={x.status} />
+                <Status s={x.status === 'Accepted' ? (x.paid ? 'Paid · prepare order' : 'Waiting for payment') : x.status} />
               </Row>
               <View style={{ gap: 2 }}>
                 <T v="label">{x.qty} · {x.item}</T>
@@ -44,7 +44,7 @@ export default function Quotes() {
               </View>
               <Row between>
                 <Row gap={6}>{x.urgent && <Badge tone="warn" icon="clock">Urgent</Badge>}<T v="xs" muted>{x.when}</T></Row>
-                <Row gap={4}><T v="small" color={c.primaryInk} bold>{x.status === 'New' ? 'Reply with a quote' : x.status === 'Accepted' ? 'Open order' : 'View'}</T><Icon name="chev" size={14} color={c.primaryInk} /></Row>
+                <Row gap={4}><T v="small" color={c.primaryInk} bold>{x.status === 'New' ? 'Reply with a quote' : x.status === 'Accepted' ? (x.paid ? 'Open order' : 'Do not prepare until paid') : 'View'}</T><Icon name="chev" size={14} color={c.primaryInk} /></Row>
               </Row>
             </Card>
           </Rise>

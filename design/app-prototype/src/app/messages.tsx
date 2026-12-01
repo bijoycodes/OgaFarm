@@ -18,7 +18,7 @@ export default function Messages() {
         <Rise>
           <ListCard>
             {THREADS.map((t, i) => (
-              <Press key={t.id} onPress={() => nav.push('/message-thread', 'default')} label={`${t.who}, ${t.about}. ${t.last}${t.unread ? `, ${t.unread} unread` : ''}`} scaleTo={0.99}
+              <Press key={t.id} onPress={() => nav.push('/message-thread', t.id === 't3' ? 'supplier quote' : 'default')} label={`${t.who}, ${t.about}. ${t.last}${t.unread ? `, ${t.unread} unread` : ''}`} scaleTo={0.99}
                 style={{ flexDirection: 'row', gap: 12, padding: 14, borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
                 <Avatar initials={t.initials} size={44} />
                 <View style={{ flex: 1, gap: 2 }}>

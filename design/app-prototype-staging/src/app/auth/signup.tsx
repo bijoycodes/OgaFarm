@@ -1,8 +1,9 @@
-/* Sign up: one role to start (Buyer by default), email + phone (with country) + password. Code by email, once. */
+/* Sign up: one role to start (Buyer by default), email + phone (with country) + password. Code by email, once.
+   Terms and age boxes start unticked; marketing is a separate optional box (Terms §1, §4, Marketing policy §3). */
 import { router } from 'expo-router';
 import { useState } from 'react';
 import type { RoleKey } from '@/data/roles';
-import { useScreenState } from '@/proto/Proto';
+import { useNav, useScreenState } from '@/proto/Proto';
 import { Alert, Button, CheckRow, Field, Input, PasswordInput, Rise, Row, Stack, T, TextLink } from '@/ui/kit';
 import { PhoneInput, RolePicker } from '@/ui/pickers';
 import { Screen } from '@/ui/screen';
@@ -15,7 +16,9 @@ export default function Signup() {
   const [email, setEmail] = useState('ngozi.eze@example.com');
   const [phone, setPhone] = useState('806 555 0142');
   const [pw, setPw] = useState('farmfresh2026');
-  const [terms, setTerms] = useState(true);
+  const [terms, setTerms] = useState(false);
+  const [adult, setAdult] = useState(false);
+  const nav = useNav();
   const [offers, setOffers] = useState(false);
   return (
     <Screen keyboard>
@@ -29,11 +32,13 @@ export default function Signup() {
       <Rise i={4}><Field label="Phone number" hint="So sellers and drivers can call you about orders. We never send codes to your phone."><PhoneInput value={phone} onChangeText={setPhone} /></Field></Rise>
       <Rise i={5}><Field label="Create a password" required><PasswordInput value={pw} onChangeText={setPw} strength autoComplete="new-password" /></Field></Rise>
       <Rise i={6}><Stack gap={2}>
-        <CheckRow label="I agree to the Terms and Privacy Policy." on={terms} onChange={setTerms} />
-        <CheckRow label="Send me offers and farm updates (optional)." on={offers} onChange={setOffers} />
+        <CheckRow label="I am 18 or older." on={adult} onChange={setAdult} />
+        <CheckRow label="I agree to the Terms and Conditions and the Privacy Policy." on={terms} onChange={setTerms} />
+        <Row gap={14} style={{ paddingLeft: 36 }}><TextLink title="Read the Terms" onPress={() => nav.push('/legal', 'Terms')} /><TextLink title="Read the Privacy Policy" onPress={() => nav.push('/legal', 'Privacy')} /></Row>
+        <CheckRow label="Optional: send me offers and farm updates from OgaFarm by email and SMS. I can unsubscribe any time." on={offers} onChange={setOffers} />
       </Stack></Rise>
       <Rise i={7}><Stack gap={12}>
-        <Button title="Create account" disabled={!terms} onPress={() => router.push({ pathname: '/auth/confirm-email', params: { role } })} />
+        <Button title="Create account" disabled={!terms || !adult} onPress={() => router.push({ pathname: '/auth/confirm-email', params: { role } })} />
         <Row gap={6} style={{ justifyContent: 'center' }}><T v="small" muted>Already have an account?</T><TextLink title="Sign in" onPress={() => router.replace('/auth/signin')} /></Row>
       </Stack></Rise>
     </Screen>

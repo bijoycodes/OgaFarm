@@ -39,6 +39,11 @@ function Root() {
           <Stack.Screen name="message-thread" options={{ ...stackHeader(c), headerShown: true, title: '' }} />
           <Stack.Screen name="notifications" options={{ ...stackHeader(c), headerShown: true, title: 'Notification settings' }} />
           <Stack.Screen name="account" options={{ ...stackHeader(c), headerShown: true, title: 'Account and settings' }} />
+          <Stack.Screen name="legal" options={{ ...stackHeader(c), headerShown: true, title: 'Legal' }} />
+          <Stack.Screen name="privacy" options={{ ...stackHeader(c), headerShown: true, title: 'Privacy and data' }} />
+          <Stack.Screen name="refunds" options={{ ...stackHeader(c), headerShown: true, title: 'Refunds' }} />
+          <Stack.Screen name="delete-account" options={{ ...stackHeader(c), headerShown: true, title: 'Delete account' }} />
+          <Stack.Screen name="suspended" options={{ ...stackHeader(c), headerShown: true, title: 'Account restricted' }} />
           <Stack.Screen name="role-menu" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.62, 0.95], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />
           <Stack.Screen name="screens" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.8, 1], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />
         </Stack>

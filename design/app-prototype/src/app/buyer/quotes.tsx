@@ -1,6 +1,6 @@
 /* Buyer · Delivery quotes: compare verified transporters and accept one. States: waiting, ready.
    In "waiting" the other quotes arrive after a few seconds (with a haptic), like the real app would. */
-import { Stack } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { DELIVERY as D, QUOTES } from '@/data/delivery';
@@ -10,9 +10,10 @@ import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, size } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
-import { Alert, Badge, Button, Card, Kv, Rise, Row, T, TextLink } from '@/ui/kit';
+import { Alert, Badge, Button, Card, Rise, Row, T, TextLink } from '@/ui/kit';
 import { Choice, Rating, Skel } from '@/ui/market';
 import { Screen } from '@/ui/screen';
+import { gatewayFee, PayBreakdown } from '@/components/policy';
 
 const ID = '/buyer/quotes';
 
@@ -25,6 +26,10 @@ export default function Quotes() {
   const nav = useNav();
   const { toast } = useProto();
   const q = QUOTES[pick];
+  const { paid } = useLocalSearchParams<{ paid?: string }>();
+  const rescue = paid === 'rescue'; // rescue produce already paid: only delivery is paid here
+  const goods = rescue ? 0 : D.subtotal;
+  const fee = gatewayFee(goods + q.price), total = goods + q.price + fee;
 
   useEffect(() => {
     if (!waiting) return;
@@ -38,10 +43,10 @@ export default function Quotes() {
   return (
     <Screen footer={<>
       <Row between>
-        <View><T v="xs" muted>Produce {naira(D.subtotal)} + delivery {naira(q.price)}</T><T v="label">Total</T></View>
-        <Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(D.subtotal + q.price)}</Text>
+        <View><T v="xs" muted>{rescue ? 'Produce already paid · ' : `Produce ${naira(D.subtotal)} + `}delivery {naira(q.price)} + fee {naira(fee)}</T><T v="label">{rescue ? 'Delivery total' : 'Total'}</T></View>
+        <Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(total)}</Text>
       </Row>
-      <Button title={`Accept and pay ${naira(D.subtotal + q.price)}`} icon="lock" loading={paying} onPress={pay} />
+      <Button title={`Accept and pay ${naira(total)}`} icon="lock" loading={paying} onPress={pay} />
     </>}>
       <Stack.Screen options={{ title: 'Delivery quotes' }} />
       <Rise style={{ gap: 4 }}>
@@ -73,11 +78,10 @@ export default function Quotes() {
       </View>
 
       <Rise i={4}>
-        <Card tone="sunken">
-          <Kv rows={[[`${D.qty} × ${naira(D.unit)}`, naira(D.subtotal)], [`Delivery · ${q.t.name}`, naira(q.price)]]} />
-          <T v="xs" muted>Produce and delivery are shown separately on your receipt. Only verified transporters can quote.</T>
-          <TextLink title="How we check transporters" onPress={() => toast('ID, utility bill and a vehicle check before the first job')} />
-        </Card>
+        {rescue && <Alert tone="ok" icon="check" title="Rescue produce paid and held for you">Now choose a transporter. Delivery is paid separately, to the transporter.</Alert>}
+        <PayBreakdown items={rescue ? [] : [[`${D.qty} × ${naira(D.unit)}`, D.subtotal]]} delivery={q.price} recipient={rescue ? `${q.t.name} (delivery)` : `${D.farm} (produce) and ${q.t.name} (delivery)`}
+          terms="Cancel free until the farm starts preparing. Each is paid 24 hours after you confirm delivery with your code, if you report no problem." />
+        <TextLink title="How we check transporters" onPress={() => toast('ID, utility bill and a vehicle check before the first job')} />
       </Rise>
     </Screen>
   );

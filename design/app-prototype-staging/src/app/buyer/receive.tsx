@@ -43,6 +43,7 @@ export default function Receive() {
         <T v="h1">Check your order</T>
         <T v="small" muted>Before you give your delivery code, check the quantity and condition with the driver.</T>
       </Rise>
+      {!issue && !short && <Rise><Alert tone="warn" icon="shield" title="Check every item before you share the code">The code confirms you received everything in good condition. After that you have 24 hours to report a problem, then the payment is released.</Alert></Rise>}
       {(issue || short) && <Rise><Alert tone="warn" icon="alert" title={`${got || 0} kg received of ${D.qtyN} kg ordered`}>You can accept what arrived and report the shortfall. The order stays open until it is settled.</Alert></Rise>}
 
       <Rise i={1}>
@@ -85,7 +86,7 @@ export default function Receive() {
         </Card>
       </Rise>
 
-      {!issue && !short && <Rise i={4}><CodeCard label="All good? Give the driver your code" code={D.code} note="The driver enters it to confirm delivery." /></Rise>}
+      {!issue && !short && <Rise i={4}><CodeCard label="All good? Give the driver your code" code={D.code} note="The driver enters it to confirm delivery. The driver cannot confirm without it." /></Rise>}
     </Screen>
   );
 }

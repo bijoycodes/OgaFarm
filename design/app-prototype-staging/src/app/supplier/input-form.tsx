@@ -1,5 +1,6 @@
 /* Supplier · Add or edit a farm input (F06 R3): product, brand/spec, category, pack size, price, quantity, minimum order,
-   availability and next date, batch / expiry / vaccination notes for regulated inputs. States: add, edit. */
+   availability and next date, condition, storage, defects; for regulated inputs the NAFDAC or registration number,
+   expiry, usage and safety instructions, batch notes; and the prohibited-items declaration (Product safety §4, §8). States: add, edit. */
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
@@ -9,9 +10,10 @@ import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
-import { Alert, Button, Card, Field, Input, Press, Rise, Row, T } from '@/ui/kit';
+import { Button, Card, Field, Input, Press, Rise, Row, T } from '@/ui/kit';
 import { TextArea } from '@/ui/market';
 import { Screen } from '@/ui/screen';
+import { SafetyFields } from '@/components/policy';
 import { Select } from '@/ui/select';
 
 const DATES = ['Mon 1 Dec', 'Thu 4 Dec', 'Mon 8 Dec', 'Mon 15 Dec', 'January 2027'];
@@ -37,13 +39,14 @@ export default function InputForm() {
   const [next, setNext] = useState(DATES[1]);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [declared, setDeclared] = useState(false);
   useEffect(() => {
     setPhotos(src ? 2 : 0); setName(src?.name ?? ''); setBrand(src?.brand ?? ''); setCat(src?.cat ?? 'Fertiliser'); setPack(src?.pack ?? '');
     setUnit(src?.unit ?? 'bag'); setPrice(src ? String(src.price) : ''); setQty(src ? src.qty.replace(/\D/g, '') : ''); setMin(String(src?.min ?? 1));
-    setAvail(src?.status ?? 'Available now'); setNext(src?.next ?? DATES[1]); setNote(src?.note ?? '');
+    setAvail(src?.status ?? 'Available now'); setNext(src?.next ?? DATES[1]); setNote(src?.note ?? ''); setDeclared(!!src);
   }, [src]);
   const regulated = REGULATED.includes(cat);
-  const ready = !!name.trim() && !!Number(price) && !!pack.trim() && (!regulated || !!note.trim());
+  const ready = !!name.trim() && !!Number(price) && !!pack.trim() && declared;
   const save = () => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); toast(edit ? 'Changes saved' : 'Farm input added to your catalogue'); nav.replace('/supplier/catalogue'); }, 800); };
 
   return (
@@ -98,14 +101,14 @@ export default function InputForm() {
         </Card>
       </Rise>
 
-      <Rise i={4}>
-        <Card>
-          <T v="h3">{regulated ? 'Batch and safety details' : 'Notes (optional)'}</T>
-          {regulated && <Alert tone="info" icon="shield">{cat} is a regulated input. Add the batch number{cat === 'Day-old chicks' ? ', hatchery certificate and vaccination' : cat === 'Crop protection' ? ', NAFDAC registration and expiry date' : ' and germination test date'}.</Alert>}
-          <Field label={regulated ? 'Batch, expiry, vaccination or hatchery notes' : 'Notes'} required={regulated}>
-            <TextArea value={note} onChangeText={setNote} placeholder={cat === 'Day-old chicks' ? "e.g. Marek's vaccine at hatch · cert. AH-0931" : 'e.g. Batch PS-2611 · expires 08/2028'} />
+      <Rise i={4} style={{ gap: 12 }}>
+        <SafetyFields input regulated={regulated} declared={declared} onDeclared={setDeclared} edit={edit} />
+        {regulated && <Card>
+          <T v="h3">Batch notes</T>
+          <Field label={cat === 'Day-old chicks' ? 'Batch, hatchery and vaccination' : 'Batch number and test date'}>
+            <TextArea value={note} onChangeText={setNote} placeholder={cat === 'Day-old chicks' ? "e.g. Marek's vaccine at hatch · cert. AH-0931" : 'e.g. Batch PS-2611 · germination test Oct 2026'} />
           </Field>
-        </Card>
+        </Card>}
       </Rise>
     </Screen>
   );

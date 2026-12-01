@@ -80,7 +80,7 @@ export default function FarmerOrder() {
               <View style={{ flex: 1 }}><T v="label">{p.name}</T><T v="xs" muted>20 kg × {naira(350)}</T></View>
               <T v="label">{naira(7000)}</T>
             </Row>
-            <Kv rows={[['Payment', 'Paid · confirmed by provider']]} />
+            <Kv rows={[['Payment', 'Paid · confirmed by provider'], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(7000)], ['Payout', '24 h after pickup code, if no problem']]} />
           </Card>
         </Rise>
         <Rise i={2}>
@@ -136,7 +136,7 @@ export default function FarmerOrder() {
             <View style={{ flex: 1 }}><T v="label">{D.item}</T><T v="xs" muted>{D.qty} × {naira(D.unit)}</T></View>
             <T v="label">{naira(D.subtotal)}</T>
           </Row>
-          <Kv rows={[['Your sale', naira(D.subtotal)], ['Delivery (buyer pays the transporter)', naira(D.fee)]]} />
+          <Kv rows={[['Your sale', naira(D.subtotal)], ['Delivery (buyer pays the transporter)', naira(D.fee)], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(D.subtotal)], ['Payout', '24 h after the buyer’s code, if no problem']]} />
           <Row gap={6} style={{ alignItems: 'flex-start' }}><Icon name="info" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>The transporter sets the delivery price. You never set or pay it.</T></Row>
         </Card>
       </Rise>

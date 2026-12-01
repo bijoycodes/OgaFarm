@@ -8,6 +8,7 @@
 | Buyer need / RFQ | A buyer's published requirement (product, quantity, location, deadline) that sellers quote against |
 | Confirmed stock | Quantity a seller has confirmed, with a timestamp. Compare with *forecast stock* |
 | Derica / Mudu / Paint bucket | Common Nigerian market volume measures, used as sale units |
+| Selling units | **Weight and volume:** kg, metric tonne, 50 kg bag, 100 kg bag, sack, litre, gallon, jerrycan, bottle, Derica, Mudu, paint bucket. **Count and packs:** piece, whole, dozen, tray (eggs), crate, carton, pack, box, bundle, bunch, basket, unit. **Animals:** bird, goat, ram, animal |
 | Enquiry | A question or quote request. Not an order |
 | Entitlement | Server-maintained right to paid-role features, backed by the payment ledger |
 | Forecast stock | Expected future quantity (e.g. harvest). Always labelled as a forecast |

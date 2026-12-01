@@ -27,6 +27,11 @@ Part of the [PRD](prd-summary.md). The server enforces every permission below. H
 - **Admin accounts** are separate and never hold marketplace roles.
 - Binding rules: business-rules.md **BR-ACC-01…08**.
 
+**Client Terms (§5)** currently list only Farmer/Agrofarmer, Farm Supplier, Business Buyer and Transporter, plus "other categories". We asked the client to add the others (Q16).
+
+- **Age:** every role needs the user to be 18 or older (BR-ACC-11).
+- **Payouts:** farmers, suppliers and transporters add a payout account and see settlement terms before their first sale or job (BR-PAY-11).
+
 **Buyer sub-types.** Business, individual, group and diaspora buyers share one buyer capability set. The sub-type controls form fields (business type, recipient details) and dashboard emphasis.
 
 ## 2. Admin sub-roles
@@ -36,8 +41,8 @@ Part of the [PRD](prd-summary.md). The server enforces every permission below. H
 | `admin.super` | All modules, user and role management, configuration. Limited to named staff |
 | `admin.verification` | Verification queue and private documents (read through signed URLs), approve or reject |
 | `admin.moderation` | Listings, reviews, review appeals, markets, jobs, consultant directory |
-| `admin.finance` | Payments, reconciliation, subscriptions, refunds, partner memberships |
-| `admin.support` | Users (read), orders (read), disputes, feedback, notifications |
+| `admin.finance` | Payments, reconciliation, subscriptions, refund approval (full or partial), payout holds and releases, partner memberships |
+| `admin.support` | Users (read), orders (read), disputes, delivery-code help, listing and product reports, suspension appeals, privacy and deletion requests, feedback, notifications |
 
 All admin actions are audited. Private documents are never visible to support.
 

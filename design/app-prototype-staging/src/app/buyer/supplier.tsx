@@ -10,7 +10,8 @@ import { useNav, useProto, useScreenState } from '@/proto/Proto';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
-import { Avatar, Button, Card, Chip, Kv, Rise, Row, T, Verified } from '@/ui/kit';
+import { Avatar, Button, Card, Chip, Kv, Rise, Row, T, TextLink } from '@/ui/kit';
+import { ReportSheet, VerifiedInfo } from '@/components/policy';
 import { ListCard, Photo, shareLink } from '@/ui/market';
 import { Screen } from '@/ui/screen';
 
@@ -23,6 +24,7 @@ export default function SupplierStore() {
   const nav = useNav();
   const { toast } = useProto();
   const list = INPUTS.filter(p => cat === 'All' || p.cat === cat);
+  const [report, setReport] = useState(false);
   const ask = (id: string) => nav.push(`/buyer/enquiry?id=${id}`, 'default');
 
   return (
@@ -36,7 +38,8 @@ export default function SupplierStore() {
               <View style={{ borderRadius: 30, borderWidth: 3, borderColor: c.card }}><Avatar initials={SUPPLIER.initials} size={56} /></View>
               <View style={{ flex: 1, gap: 4 }}>
                 <T v="h2">{SUPPLIER.name}</T>
-                <Row gap={6} wrap><Verified /><T v="xs" muted>★ {SUPPLIER.rating} ({SUPPLIER.reviews} reviews)</T></Row>
+                <T v="xs" muted>★ {SUPPLIER.rating} ({SUPPLIER.reviews} reviews)</T>
+                <VerifiedInfo />
               </View>
             </Row>
             <T v="small" muted>{SUPPLIER.about}</T>
@@ -67,6 +70,8 @@ export default function SupplierStore() {
             <Kv rows={[['Location', SUPPLIER.place], ['Hours', SUPPLIER.hours], ['Delivers to', 'Agbor, Asaba, Issele-Uku'], ['On OgaFarm since', SUPPLIER.since]]} />
           </Card>
         </Rise>
+        <Row style={{ justifyContent: 'center' }}><TextLink title="Report this store or a product" onPress={() => setReport(true)} /></Row>
+        <ReportSheet visible={report} onClose={() => setReport(false)} what="store" />
         <View style={{ height: space[4] }} />
       </View>
     </Screen>

@@ -11,6 +11,7 @@ import { haptic } from '@/proto/haptics';
 import { Alert, Button, Card, Empty, Kv, Rise, Row, Status, T, Timeline } from '@/ui/kit';
 import { CodeCard, Route, Who } from '@/ui/market';
 import { Screen } from '@/ui/screen';
+import { DisputeWindow, gatewayFee, PROVIDER } from '@/components/policy';
 
 const ID = '/buyer/order';
 const T_ = TRANSPORTERS.ike;
@@ -41,11 +42,11 @@ export default function Order() {
     <Screen>
       <Stack.Screen options={{ title: 'Order OGF-10421' }} />
       <Rise><Alert tone="ok" icon="check" title="Order confirmed">Okafor Family Farm has your 20 kg of tomatoes. We will tell you when it is ready.</Alert></Rise>
-      <Rise i={1}><CodeCard label="Your pickup code" code="4821" note="Show this code to the farmer when you collect. Do not share it before you have your order." /></Rise>
+      <Rise i={1}><CodeCard label="Your pickup code" code="4821" note="Check every item before you share the code. The farmer enters it to confirm pickup, and then you have 24 hours to report a problem." /></Rise>
       <Rise i={2}>
         <Card>
           <T v="h3">Pickup details</T>
-          <Kv rows={[['Where', 'Farm gate, Issele-Uku'], ['When', 'Mon–Sat, 7am–5pm'], ['Farmer', 'Emeka Okafor'], ['Paid', naira(7000)]]} />
+          <Kv rows={[['Where', 'Farm gate, Issele-Uku'], ['When', 'Mon–Sat, 7am–5pm'], ['Farmer', 'Emeka Okafor'], ['Paid', `${naira(7000 + gatewayFee(7000))} (incl. ${naira(gatewayFee(7000))} gateway fee)`]]} />
           <Row gap={10}>
             <Button title="Directions" icon="map" variant="secondary" small onPress={() => toast('Opens directions in maps')} style={{ flex: 1 }} />
             <Button title="Call farmer" icon="phone" variant="soft" small onPress={() => Linking.openURL('tel:+2348031234567').catch(() => toast('Calls +234 803 123 4567'))} style={{ flex: 1 }} />
@@ -72,10 +73,11 @@ export default function Order() {
 
       <Rise i={2}>
         {step < 2
-          ? <CodeCard label="Your delivery code" code={D.code} note="Give this code to the driver only after you have checked your order.">
+          ? <CodeCard label="Your delivery code" code={D.code} note="Check every item before you share the code. The driver cannot confirm delivery without it.">
               {step === 1 && <Button title="My order has arrived" onPress={() => nav.push('/buyer/receive', 'default')} />}
             </CodeCard>
           : <Card>
+              <DisputeWindow />
               <T v="h3">What’s next</T>
               <Button title="Leave a review" icon="star" onPress={() => nav.push('/buyer/review', 'default')} />
               <Button title="Report a problem" icon="flag" variant="secondary" onPress={() => nav.push('/buyer/receive', 'issue')} />
@@ -94,7 +96,7 @@ export default function Order() {
 
       <Rise i={5}><Card><T v="h3">Route · {D.distance}</T><Route from={`${D.farm} · ${D.pickup}`} to={D.dropFull} /></Card></Rise>
 
-      <Rise i={6}><Card><T v="h3">Payment</T><Kv rows={[['Produce', naira(D.subtotal)], ['Delivery', naira(D.fee)], ['Total paid', naira(D.subtotal + D.fee)]]} /></Card></Rise>
+      <Rise i={6}><Card><T v="h3">Payment</T><Kv rows={[['Produce', naira(D.subtotal)], ['Delivery', naira(D.fee)], ['Gateway fee', naira(gatewayFee(D.subtotal + D.fee))], ['Total paid', naira(D.subtotal + D.fee + gatewayFee(D.subtotal + D.fee))]]} /><T v="xs" muted>Paid through {PROVIDER}. The farm and the transporter are paid 24 hours after delivery if you report no problem.</T></Card></Rise>
     </Screen>
   );
 }

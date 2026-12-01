@@ -4,7 +4,7 @@
 |---|---|
 | Product | OgaFarm — agricultural marketplace, logistics and growth platform |
 | Domain | farmoga.com |
-| Client | Chatpliance Inc. |
+| Client | Chatpliance Inc. (Canada), owner and operator of OgaFarm |
 | Delivery | Forazi Tech |
 | PRD version | 1.0 (draft) |
 | Date | 2026-11-23 |
@@ -22,7 +22,8 @@
 **Sources, in order of precedence**
 1. Signed contract and approved scope exhibits. These control commercial obligations.
 2. `docs/reference/OgaFarm_Application_Flow_Design_and_Visual_Architecture-Updated_v60 (1).pdf`: v57 flow design, v58 Invite & Share addendum (**not in current scope**, see §14), v59/v60 architecture.
-3. `docs/reference/html/` HTML prototype (v44–v57 era). It is **a visual guide only**: incomplete, browser-local and not secure. It shows what options could look like. It is not a specification. Where it conflicts with the PDF, the PDF wins unless §11 says otherwise.
+3. Client payment requirements (`docs/reference/client/replay1.md`, 1 Dec 2026) and the client's policies (`docs/reference/policy/`: Terms, Privacy, Billing, Marketplace payments, Data retention and deletion, Product safety, Marketing consent, Cookies, Acceptable use). The product must do what these policies promise users. Decisions D26–D37 record them.
+4. `docs/reference/html/` HTML prototype (v44–v57 era). It is **a visual guide only**: incomplete, browser-local and not secure. It shows what options could look like. It is not a specification. Where it conflicts with the PDF, the PDF wins unless §11 says otherwise.
 
 ---
 
@@ -137,6 +138,7 @@ Priorities are **proposed**. P0 is the contracted scope from the PDF (S01–S13 
 | F36 | Automation and AI insights | P2 | Prototype |
 | F37 | Delivery-partner integration (named partner) | P2 | Prototype |
 | F38 | Activity analytics (e.g. busy hours) | P2 | Prototype |
+| F39 | International shipping and import advisory | Proposed (change request) | Client reply, 1 Dec 2026 |
 
 ---
 
@@ -153,34 +155,42 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - R6 States: loading skeleton, network failure, no content, mobile menu.
 
 ### F02 Accounts, authentication and multi-role (P0)
-- R1 Register with email (required) and phone number (contact only). The phone field has a country picker: Nigeria (+234) is the default, and international numbers are allowed (for example diaspora buyers and recipients); numbers are stored in international format. The user creates a **password** (at least 8 characters, with letters and numbers; strength shown). The email address is confirmed **once** with a 6-digit code sent **by email**. No SMS or phone codes are used anywhere. Record consent (terms, privacy, optional marketing).
+- R1 Register with email (required) and phone number (contact only). The phone field has a country picker: Nigeria (+234) is the default, and international numbers are allowed (for example diaspora buyers and recipients); numbers are stored in international format. The user confirms they are **18 or older** and ticks **I accept the Terms and Privacy Policy** (unticked by default, links to both, policy versions recorded). Marketing consent is a separate, optional, unticked box. The user creates a **password** (at least 8 characters, with letters and numbers; strength shown). The email address is confirmed **once** with a 6-digit code sent **by email**. No SMS or phone codes are used anywhere. Record consent (terms, privacy, optional marketing).
 - R2 Sign-up creates the account with **one role** (the user picks it). Later the user can **add more roles** (for example a farmer who also buys, or a buyer who becomes a transporter) from the role menu. Each added role meets its own requirements: free roles like buyer start at once; transporter and consultant need verification; paid roles need their own plan and verification (BR-ACC-01, 02, 06).
 - R2a **Role menu:** in the signed-in app (account card in the sidebar on desktop, role button in the top bar on mobile) the user sees the active role, switches to any other role they hold, and opens **Add another role**. Switching changes dashboard and navigation without signing out; the app reopens in the last role used; each role shows its own unread count (BR-ACC-03…05).
 - R3 Paid roles go to plan selection before activation (F04). Free roles go straight to onboarding.
 - R4 A deep link's destination is preserved through signup and login.
 - R5 Profile and business details: name, business or farm name, locality, phone, optional logo, cover and bio.
 - R6 Sign in with **email and password**, with show/hide and *Keep me signed in* on the user's device. No code is asked at sign-in: the email code is used only once at sign-up (to confirm the address) and for **Forgot password** (code by email, then a new password; other sessions are signed out). Passwords are stored hashed; repeated wrong passwords trigger a short pause; rate limits on registration, sign-in and reset codes; bot protection on sign-up (BR-ACC-09, 10).
+- R7 **Privacy and account controls** (Privacy policy §11, Deletion policy §4–9, Cookie policy §3): legal pages (Terms, Privacy, Billing, Marketplace payments, Product safety, Acceptable use, Cookies); privacy settings for non-essential tracking; requests to download a copy of my data or correct it; **delete my account** from app and web settings and a public deletion page. Deletion verifies identity, warns about open orders, disputes and payouts, cancels future renewals (no automatic refund), and sends a completion notice listing anything kept by law and why (BR-ACC-11…13, BR-RET).
+- R8 Restricted or suspended accounts see the reason and can **appeal**, unless telling them would harm an investigation or break the law (Terms §17, Acceptable use §9).
 
 ### F03 Verification (P0)
 - R1 Each role has its own verification checklist (see roles doc). Verification status shows on profiles only when it is real.
 - R2 Transporter: one identity document (driver's licence or National ID) plus a utility bill. The registered name must match the ID. A plate number is required for motor vehicles. Vehicle type and capacity are also required.
 - R3 Supplier: business details, categories supplied, and optional proof (registration, batch, hatchery records). Regulated inputs need extra checks.
 - R4 Consultant: qualification, issuing institution, year, licence or membership number and regulator (e.g. VCN, COREN), plus a certificate upload. Credentials are never published.
-- R5 Documents go to private encrypted storage, readable only by authorised reviewers through signed URLs. A retention policy applies.
+- R5 Documents go to private encrypted storage, readable only by authorised reviewers through signed URLs. Raw ID documents are deleted within 90 days after verification; the result is kept (BR-RET). ID documents are never shown publicly.
+- R7 A **Verified** badge explains what was checked, and that it is not a guarantee of product quality, finances or future conduct (Terms §11).
 - R6 Admin queue: approve, reject with reason, or request more information. Every decision is audited.
 
 ### F04 Subscriptions, billing and entitlements (P0)
-- R1 Plans for paid roles: Quarterly ₦30,000 / 3 months, Half-yearly ₦54,000 / 6 months, Annual ₦95,000 / 12 months.
+- R1 Farmer plans (Billing policy §3): Quarterly ₦30,000 / 3 months, Half-yearly ₦45,000 / 6 months, Annual ₦95,000 / 12 months. Supplier and Farm Owner prices are shown on their pricing pages (set by admin, D7, D14).
+- R1a Before payment, show: price, billing currency, taxes, the gateway fee (paid by the subscriber, D29), plan length, renewal type, how to cancel, and refund conditions (Billing §5).
 - R2 Plan benefits as shown in the prototype. Quarterly: five custom storefront categories, unlimited listings, buyer discovery and enquiries, quotes, orders and delivery tracking, private worker-matching alerts. Half-yearly adds automatic weekly reports, history and renewal reminders. Annual adds weekly and monthly summaries and exportable records.
 - R3 Checkout through the payment gateway. Activation **only** after a verified, signed, idempotent webhook (BR-PAY).
 - R4 Entitlement ledger keyed on `paid_until`. Expiry is calendar-based.
 - R5 Expiring and expired prompts for paid roles only. Listings are never silently deleted when membership lapses; they are hidden from public view until renewal (BR-SUB).
-- R6 Renewal reminders. Payment history and receipts.
+- R6 Renewal reminders at least **7 days and 1 day** before the end date. Payment history and receipts.
+- R7 Automatic renewal (if offered, Q13) only with clear disclosure and authorisation. Users can **cancel future renewals** in settings; access continues to the end of the paid period. Cancelling alone gives no refund (Billing §8, §11, §12).
+- R8 Failed payment: notify, retry only within the authorisation, restrict paid features after the grace period (D18, Billing §10).
+- R9 Subscription refunds only for the cases in Billing §12 (duplicate, unauthorised, wrong amount, not activated, service failure, required by law). Acknowledge within 2 business days, decide within 10, start the refund within 5 business days of approval, back to the original payment method.
 
 ### F05 Farmer storefront and product listings (P0)
 - R1 Public storefront `/farm/{slug}`: cover, name, verified badge (only when verified), locality, bio, operating hours, up to **five configurable category tabs**, product cards, review summary, share controls.
 - R2 Business-type templates for the five categories (poultry, crops, livestock, fish, mixed). Renaming a tab remaps its products. Listings are unlimited.
-- R3 Product listing: photos, product category (taxonomy in glossary), storefront category, section, quantity and unit (kg, tonne, 50/100 kg bag, paint bucket, Derica, Mudu, crate, basket, sack, bird, goat, ram, animal, bunch, piece, litre), unit price, pickup location, availability status and dates, delivery options, and a condition label for rescue items.
+- R3 Product listing: photos, product category (taxonomy in glossary), storefront category, section, quantity and unit (kg, metric tonne, 50/100 kg bag, paint bucket, Derica, Mudu, crate, tray, dozen, basket, sack, carton, pack, bottle, litre, gallon, jerrycan, bird, goat, ram, animal, whole, bunch, piece; see glossary), unit price, pickup location, availability status and dates, delivery options (including **free delivery** offered by the farmer, D31), product condition, storage needs, known defects, expiry or shelf life where it applies, and registration details where the law requires them (Product safety §4). Rescue items also carry a condition label. The seller confirms nothing on the prohibited list is offered (BR-LST-09).
+- R3a Buyers can **report a product or listing** (unsafe, counterfeit, misdescribed, prohibited). Reports go to moderation; admins can suspend listings and notify affected buyers (Product safety §10–11).
 - R4 Availability states: Available now, Expected soon, Recurring supply, Seasonal, Reserved, Sold out, Temporarily unavailable. Each change stores who confirmed it and when ("last confirmed").
 - R5 Dashboard quick actions: Add product, View orders, **Share my storefront** (copy link, WhatsApp, more options), Respond to RFQs, Renewal.
 - R6 Summary cards: active listings, orders, RFQs, pending transport, subscription expiry. Alerts.
@@ -189,8 +199,8 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 ### F06 Supplier storefront and catalogue (P0)
 - R1 Public `/supplier/{slug}`: logo, banner, about, categories supplied, catalogue, verification status, share.
 - R2 Input categories: Seeds and seedlings, Fertiliser, Crop protection, Feed and livestock supplies, Day-old chicks, Equipment and tools, Packaging.
-- R3 Listing fields: product, brand/spec, pack size, price, quantity and unit, minimum order, location, availability (Available now, Low stock, Expected on date, Seasonal, Out of stock), next date, batch/expiry/vaccination/hatchery notes.
-- R4 Enquiry → quote: supplier confirms quantity, final price, stock (confirmed, partial, expected later, unavailable), delivery terms and quality notes. **An enquiry is not an order.**
+- R3 Listing fields: product, brand/spec, pack size, price, quantity and unit (bag, kg, metric tonne, litre, gallon, jerrycan, bottle, carton, box, pack, tray, dozen, bundle, unit, whole), minimum order, location, availability (Available now, Low stock, Expected on date, Seasonal, Out of stock), next date, batch/expiry/vaccination/hatchery notes. Regulated inputs (seeds, fertiliser, crop protection, feed, day-old chicks) need a **NAFDAC or other registration number** and expiry date before listing, plus usage instructions and safety information (Product safety §2, §8).
+- R4 Enquiry → quote: supplier confirms quantity, final price, stock (confirmed, partial, expected later, unavailable), delivery terms and quality notes. **An enquiry is not an order.** The buyer sees the quote (supplier, item, quantity, final price, stock, delivery terms, expiry and the full breakdown, F08 R1) and can **Accept and pay**, decline or message. Payment is full upfront (D28). An accepted and paid quote becomes an order; the supplier prepares it only after payment is verified. Unanswered or expired quotes can't be paid.
 - R5 Dashboard: Add farm input, Quotes, Share my storefront, Share product on each item.
 
 ### F07 Marketplace browse, search and filters (P0)
@@ -200,15 +210,19 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - R4 Saved items and a saved sourcing requirement (product, quantity, unit, location) that feeds matching (F09).
 
 ### F08 Buy Now checkout, orders and inventory (P0)
-- R1 Cart or Buy Now → delivery destination or pickup → fee breakdown (product subtotal, transport shown separately, fees) → payment terms → pay.
+- R1 Cart or Buy Now → delivery destination or pickup → breakdown → pay. The breakdown shows (Marketplace policy §7): the seller, product subtotal, delivery as its own line (or "Free delivery"), the gateway fee (paid by the buyer, D29), taxes, total, who receives the payment, and cancellation and refund terms.
 - R2 Atomic stock reservation at checkout prevents overselling (U13). Reservations expire if payment does not complete.
 - R3 Order state machine: `created → payment_pending → confirmed → preparing → dispatched → delivered | disputed` (BR-ORD).
-- R4 Payment terms supported per the agreed scope (e.g. full payment, or 50% deposit with the balance after delivery). See Q3.
+- R4 **Full payment upfront** for every buyer type in the first release (D28). No deposits or pay-on-delivery.
+- R4a The seller sees **verified payment confirmation** before preparing or dispatching (D27).
+- R4b Payout: once pickup or delivery is verified with the buyer's code, the buyer has **24 hours** to report a problem. With no dispute, the order becomes eligible for payout automatically. Buyers can't hold payouts by not confirming; admins can step in (D27, BR-PAY-09, BR-ORD-08).
+- R4c Sellers and transporters see their **expected net payout** per order (amount, fees, status: paid → delivered → 24 h window → eligible → paid out, or on hold for a dispute), their payout account, and the settlement terms (Marketplace §8).
+- R4d Refunds: approved by an admin, full or partial, back to the original payment method, started within 5 business days of approval, with refund tracking for the buyer and an audit trail (D32).
 - R5 Order detail: lines, status timeline, assigned driver contact (after assignment), delivery evidence, dispute action, review action after delivery.
 - R6 Diaspora buyer: recipient name, phone and address. Delivery confirmation can be done by the recipient.
 
 ### F09 RFQ, quotes, business demand and matching (P0)
-- R1 RFQ form: product and specification or grade, unit, quantity, destination, deadline, delivery speed (same day, 24 h, 72 h, 1 week, flexible), delivery method (road, refrigerated, air cargo), frequency (one-time, daily, weekly, monthly, seasonal), priority.
+- R1 RFQ form: product and specification or grade, unit, quantity, destination, deadline, delivery speed (same day, 24 h, 72 h, 1 week, flexible), delivery method (road, refrigerated, air cargo; international shipments are paid only after the logistics provider confirms eligibility and the freight quote, D31), frequency (one-time, daily, weekly, monthly, seasonal), priority.
 - R2 Business profile type: wholesaler, market trader, restaurant/caterer, hotel, processor, bakery, retailer, school/institution, hospital, other. A verified email address is required.
 - R3 Matching engine (rule-based): product match, location or distance, quantity, availability window and stock-confirmation freshness. Alerts are deduplicated. Urgent requests go to the top three matches first, and the search widens if there is no response.
 - R4 Farmer or supplier response: stock status, quantity, price, earliest date, conditions, and an attestation that availability was checked.
@@ -219,13 +233,13 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 ### F10 Group buying (P0)
 - R1 The organiser creates a group: item, farmer, quantity per member, target quantity, number of buyers (**min 4**, conceptual max 1,000,000), unit price set by the farmer, join deadline, collection arrangement (farm pickup, farmer-approved collection point, group delivery with a transporter quote), destination, date.
 - R2 Shareable `/group/{id}`. Invitees join after signing in. **Each member pays their own share.** No member collects money for others.
-- R3 The farmer must approve the pickup point. Transport is quoted separately.
-- R4 States: `open → funded → sourcing → fulfilment → completed | cancelled`. Handle underfunded, oversubscribed, member dropout, deadline missed and proportional refunds.
+- R3 The farmer must approve the pickup point. Transport is quoted separately. At collection the farmer checks each member's own pickup code before handing over their share (BR-TRN-06).
+- R4 States: `open → funded → sourcing → fulfilment → completed | cancelled`. Handle underfunded, oversubscribed and member dropout. If the group misses its target by the deadline, every member gets a **full refund** (D32).
 
 ### F11 Rescue and imperfect produce (P0)
 - R1 Listing types: perishable / sell soon, bruised or visually marked, irregular size or shape. Mandatory condition disclosure, rescue price and usual price, sell-by date, handling notes.
-- R2 The seller must confirm the food is safe. Unsafe produce is not allowed.
-- R3 Fixed-price checkout without quoting. The buyer acknowledges the condition, quantity and collection terms. Farm pickup, or a transporter quote requested separately (the farmer never sets transport prices).
+- R2 The seller must confirm the food is safe. Unsafe, contaminated or spoiled food may not be sold as "imperfect" (Product safety §6).
+- R3 Fixed-price checkout without quoting. **Pay immediately** because the produce is perishable: there is no hold without payment beyond a short checkout timer. The buyer acknowledges the condition, quantity and collection terms. Farm pickup, or delivery: the produce is paid first, and the transporter quote follows and is paid separately (the farmer never sets transport prices). If no transporter accepts in time, see Q24.
 - R4 Atomic stock reservation. Urgent pickup window. Expiry when the sell-by date passes.
 
 ### F12 Transport and order tracking (P0)
@@ -233,7 +247,8 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - R2 Public transporter profile after approval. **Unverified transporters cannot be assigned** (U12).
 - R3 Flow: request transport quote → transporters bid → buyer accepts → assignment (driver name and phone shared with the ordering party) → pickup verified → in transit → delivered.
 - R4 Capacity guard: block an assignment when payload or bag capacity is exceeded.
-- R5 Delivery evidence: pickup confirmation, quantity or weight, condition, receiver confirmation (delivery code shown in the buyer's app, or signature), photos.
+- R5 Delivery evidence: pickup confirmation, quantity or weight, condition, photos, and the receiver's **unique PIN or OTP** shown in the buyer's app. The transporter **cannot mark an order delivered without the PIN or OTP**. The buyer (individual, group or business) checks every item before giving the code. If the buyer can't give the code, the transporter asks OgaFarm support from the job screen; the delivery stays incomplete until support verifies it. This protects buyers from a driver leaving with their goods.
+- R5a Transport is paid by the buyer through the gateway, with the gateway fee on top (D29). The transporter's payout follows verified completion (D27).
 - R6 States: `requested → quoted → assigned → pickup → in_transit → delivered`, plus driver unavailable, missed pickup, failed delivery and missing proof.
 - R7 The order shows a status timeline with manual or event updates.
 
@@ -262,6 +277,7 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - R2 Channels: in-app (default), push (mobile), email, SMS and WhatsApp. External channels need provider integration and opt-in. Transactional messages are kept separate from marketing.
 - R3 Messaging between transaction parties (buyer ↔ farmer/supplier, buyer ↔ transporter), with history kept.
 - R4 Notifications never imply a sale or payment before it is validated.
+- R5 Marketing (Marketing policy, CASL): sent only with recorded consent (user, channel, date, source, wording shown, withdrawals). Every message names the sender and has an unsubscribe. Unsubscribes are applied within 10 business days. Operational messages (security, renewals, payments, orders, deliveries) never carry marketing.
 
 ### F18 Public share links and deep links (P0)
 - R1 Routes: `/farm/{slug}`, `/supplier/{slug}`, `/product/{id}`, `/group/{id}`, `/jobs/{id}`.
@@ -285,13 +301,14 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 ### F21 Delivery inspection and disputes (P0)
 - R1 Receive and inspect: agreed vs received quantity, condition (matches, minor difference, damaged, wrong product), receiver confirmation, notes and photos.
 - R2 Dispute types: quantity shortfall, quality mismatch, damage or spoilage, late, wrong product, payment discrepancy, failed delivery.
-- R3 A case holds the history, evidence and both parties' responses. An admin decides. Refunds are reconciled. Orders in inspection never auto-close.
+- R3 A case holds the history, evidence and both parties' responses. An admin decides: no refund, partial refund or full refund. Refunds are reconciled. A dispute must be raised within **24 hours** of verified delivery or pickup; while it is open, the payout for that order is held (only that amount, only as long as needed, Marketplace §9).
 
 ### F22 AI assistants (P1)
 - R1 **Ask OgaFarm**: platform help, marketplace discovery, order steps, records and support.
 - R2 **Ask this farmer**: answers grounded only in that farmer's public profile (products, listed price, location, stated availability). Before chatting, the buyer shares their name and phone with consent, and the farmer sees these as customer contacts.
 - R3 Grounded in live records. Role-scoped data access. Any action (quote, order, payment) needs user confirmation and backend validation. AI disclosure. Escalation to a human.
-- R4 Conversation history is stored per account on the server, with user controls to clear memory.
+- R4 Conversation history is stored per account on the server for 12 months after the last message, with user controls to clear memory.
+- R5 The chat warns users not to share card details, passwords or unneeded personal data. Answers are informational, not professional advice. Users can report an inaccurate or harmful answer. Customer data is not used to train outside models (Privacy §8, Terms §14).
 
 ### F23 Farm promotions (P1)
 - R1 The farmer creates a campaign: title, message, discount 0–90%, product, original price (the promo price is calculated), start and end dates, optional banner, publish toggle.
@@ -336,6 +353,18 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - **F37 Delivery partner:** integrate a named logistics partner as a selectable carrier (the prototype names one; Q9).
 - **F38 Activity analytics:** e.g. farmer busy hours from aggregated real events.
 
+### F39 International shipping and import advisory (proposed, change request — Q19)
+From the client's reply of 1 Dec 2026. Not in the current scope until the client confirms it (Q1).
+- R1 **Transport & Logistics hub:** Domestic delivery, International delivery, Import and export advisory, Request a freight quote, Logistics partners, Shipment documents, Shipping payments, Track my shipment (with estimated arrival days), Shipment history. Pickup, port and warehouse locations.
+- R2 **Check before you ship:** origin Nigeria; destination Canada, United Kingdom or United States. Purpose: personal use, or commercial sale and distribution. Product picker (multi-select): dried fish, frozen soup, dry snail, pomo, crayfish, tinko meat, herbs, vegetables, beef or goat meat, dry products, seasoning cubes, other (list the items).
+- R3 Country guidance shows only short neutral notes and **links to the official pages** (clean links, no tracking parameters):
+  - Canada (CFIA): https://inspection.canada.ca/en/importing-food-plants-animals and https://inspection.canada.ca/en/food-safety-consumers/bring-food-personal-use
+  - United Kingdom (GOV.UK): https://www.gov.uk/bringing-food-into-great-britain (Northern Ireland has separate rules)
+  - United States (FDA): https://www.fda.gov/food/food-imports-exports/importing-food-products-united-states
+- R4 The user ticks "I understand this preliminary information is not customs clearance or import authorisation", then continues to **Shipment review**. Every shipment gets a product-specific review by the logistics partner before acceptance. Footer: "OgaFarm provides preliminary guidance only. Final shipment acceptance is subject to applicable regulations and logistics partner review."
+- R5 Payment only after eligibility and the freight quote are confirmed (D31, BR-ORD-09). Documents and tracking come from the logistics partner (F37).
+- Note: the official pages are mostly about **personal** imports (Canada, UK) or **commercial** imports (US), and none of them name items like pomo, crayfish, seasoning cubes or frozen soup. OgaFarm must not tell users an item is allowed; it links to the authority and leaves the decision to the partner and the authorities.
+
 ---
 
 ## 7. Non-functional requirements
@@ -347,7 +376,9 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 | Security | HTTPS everywhere. Server-side RBAC and object-level authorisation on every endpoint. Admin MFA. Passwords hashed (modern adaptive hash), rate limits and short lockout on sign-in, and rate limits on email codes. No secrets in clients or the repo. OWASP ASVS L2 as the baseline |
 | Payments | Signed webhooks, replay protection, idempotency keys, unique provider event IDs, daily reconciliation |
 | Concurrency | Atomic stock reservation. Unique constraints on payment events. Locked group-funding updates |
-| Privacy | Compliance with the NDPA 2023 (Nigeria Data Protection Act). Consent records. Data minimisation. Private documents in encrypted storage with signed URLs. Retention and deletion policy |
+| Privacy | Compliance with the NDPA 2023, the NDPC General Application and Implementation Directive 2025, Canada's PIPEDA, and CASL for marketing (Privacy policy §2). Lawful basis documented per purpose. Consent records. Data minimisation. No sale of personal data. Private documents in encrypted storage with signed URLs. No full card numbers or CVV stored. International transfers (Canada, providers) only with safeguards, and disclosed. Privacy requests acknowledged within 5 business days and answered within 30 days. Retention schedule in BR-RET. Users must be 18+ |
+| Cookies and tracking | Essential cookies only until the user consents. Web **Cookie Settings** and app **Privacy Settings** to accept, reject or change non-essential tracking (functional, analytics, marketing). A cookie register lists each tool, provider, purpose and retention (Cookie policy) |
+| Money handling | OgaFarm never holds marketplace money in its own account and is not an escrow or payment provider. Marketplace payments go through the gateway's split or marketplace feature and are switched on only after a legal and regulatory check (Marketplace policy §4–5). Subscription revenue is recorded separately. Records identify subscription revenue, order amounts, fees, refunds and settlements; financial records are kept 6 years |
 | Accessibility | WCAG 2.1 AA: contrast, keyboard navigation, screen-reader labels, tap targets of at least 44 px |
 | Auditability | Immutable audit events (actor, action, target, time, before/after) for admin actions, money, verification and moderation |
 | Observability | Structured logs, error tracking, queue monitoring, alerting |
@@ -359,7 +390,7 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 
 | Integration | Purpose | Status |
 |---|---|---|
-| Payment gateway (NGN) | Subscriptions, orders, group shares, refunds | Provider to be confirmed (Q2). Recommended: Paystack, with Flutterwave as the alternative |
+| Payment gateway (NGN) | Subscriptions, orders, transport, group shares, refunds, split settlement to sellers and transporters, payout holds | Provider to be confirmed (Q2): it must support marketplace splits and delayed settlement. The client named Stripe and Flutterwave. Stripe does not onboard Nigerian businesses or pay out in naira to Nigerian banks; Paystack (owned by Stripe) or Flutterwave do. Recommended: Paystack, with Flutterwave as the alternative |
 | SMS | Optional urgent alerts only (never used for verification) | Later, opt-in. Provider to be confirmed (Q4) |
 | WhatsApp Business Platform | Opt-in notifications | Phase 3, consent required |
 | Email | One-time email confirmation at sign-up, password-reset codes, receipts, transactional email | **Required from I1.** Provider to be confirmed (Q4) |
@@ -391,7 +422,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | D12 | Job seeker privacy | Anonymous matching. Contact is released only with the applicant's approval | Prototype |
 | D13 | Account verification | Codes are sent by email only, never by SMS. Phone numbers are kept as contact details | Client decision, 23 Nov 2026 |
 | D25 | Sign-in | Users sign in with **email and password**. The email code is used once at sign-up to confirm the address, and for password reset, never at every sign-in. Admin staff keep 2-step sign-in | Team decision, 24 Nov 2026 |
-| D14 | Plan prices | All plan prices are **editable by admin**. Defaults for demo and development: Quarterly ₦30,000, Half-yearly ₦54,000, Annual ₦95,000 | Team decision, 23 Nov 2026 |
+| D14 | Plan prices | All plan prices are **editable by admin**. Current farmer prices (Billing policy §3): Quarterly ₦30,000, Half-yearly ₦45,000, Annual ₦95,000. Price changes and new fees need 30 days' notice and are never retrospective | Team decision, 23 Nov 2026; prices updated from the client's Billing policy, 1 Dec 2026 |
 | D15 | Commission | **No commission** on sales. OgaFarm earns from subscriptions only | Team decision, 23 Nov 2026 (part of Q3) |
 | D16 | Draft before pay | Farmers can build their storefront and add products **for free as a draft**. Paying publishes it (recommendation #9 approved) | Team decision, 23 Nov 2026 |
 | D17 | Verification before selling | Farmers can sell **only after verification is approved**, not while it is in progress (recommendation #10 not taken) | Team decision, 23 Nov 2026 |
@@ -402,14 +433,26 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | D22 | Currency | Naira (NGN) only, including diaspora buyers | Team decision, 23 Nov 2026 (answers Q12) |
 | D23 | Product name | **OgaFarm** is the product name; the website is farmoga.com | Team decision, 23 Nov 2026 |
 | D24 | Roles per account | Sign-up creates one role. More roles are added later from the role menu, and the user switches between them in the app (BR-ACC) | Team decision, 24 Nov 2026 |
+| D26 | Money flow | Buyers pay through OgaFarm's integrated gateway, using the gateway's marketplace split and settlement. OgaFarm does **not** run escrow or hold marketplace money in its own account. Subscription revenue is accounted for separately. Marketplace payments go live only after a legal and regulatory check (Marketplace policy §4) | Client, 1 Dec 2026 (answers Q3) |
+| D27 | Payout release | The seller prepares or dispatches only after verified payment confirmation. A payout becomes eligible after pickup or delivery is verified with the buyer's PIN/OTP and **24 hours** pass with no dispute. Buyers cannot hold payouts indefinitely. Admins can step in. Transporter payouts follow verified completion. Exact release depends on the gateway's settlement features | Client, 1 Dec 2026 |
+| D28 | Payment terms | **100% upfront** for individual, group and business buyers in the first release (recommendation #13 approved) | Client, 1 Dec 2026 |
+| D29 | Gateway fees | The buyer pays the processing fee on products and on transport. The subscriber pays it on subscriptions. All fees and the expected net payout are shown | Client, 1 Dec 2026 |
+| D30 | Commission | Still **no commission** (D15). OgaFarm may add fees later only with 30 days' notice (Terms §6, Billing §4) | Client, 1 Dec 2026 |
+| D31 | Delivery payment | The buyer pays delivery unless the seller offers free delivery. Product and delivery are separate lines at checkout. Transport is paid through the gateway. International transport is paid only after the logistics provider confirms eligibility and the freight quote | Client, 1 Dec 2026 |
+| D32 | Refunds | Admins approve refunds under the cancellation, refund and dispute policy. Full and partial refunds, back to the original payment method, started within 5 business days of approval (Q14). A group that misses its target by the deadline gives every member a **full** refund. Refund tracking and an admin audit trail | Client, 1 Dec 2026 |
+| D33 | Legal entity | **Chatpliance Inc., Canada** owns and operates OgaFarm. Terms are governed by Ontario and Canadian federal law, subject to mandatory Nigerian law | Client policies (answers the entity part of Q11) |
+| D34 | Minimum age | Accounts are for people **18 or older** | Terms §4, Privacy §13 |
+| D35 | Account deletion and retention | Users can delete their account from app or web settings. Retention follows the client's Data Retention and Account Deletion Policy (BR-RET) | Client policy |
+| D36 | Listing safety | Listings carry condition, storage, defects, expiry and required registrations. Prohibited products are banned. Every listing can be reported | Product safety policy |
+| D37 | Who pays a subscription | Farmers, agrofarmers, suppliers (and Farm Owners, D7) pay. Business buyers and transporters are free **for now**; free access is not a permanent right | Terms §6, Billing §2 |
 
 ## 12. Open questions for the client
 
 | ID | Question | Why it matters |
 |---|---|---|
 | Q1 | Which P1/P2 features are inside the US$4,500 three-phase quote? **Deferred (team, 23 Nov 2026).** | Scope and budget |
-| Q2 | Which payment gateway(s)? **Sent to client, 23 Nov 2026.** | F04, F08 |
-| Q3 | Marketplace money flow: does OgaFarm collect buyer payments and pay sellers out (split or subaccounts), or do buyers pay sellers directly? Commission or fees? Which payment terms are allowed (full, 50% deposit, on delivery)? **Partly answered: no commission (D15). Money flow sent to client.** | F08, F10, the legal model |
+| Q2 | Which payment gateway(s)? **Client (1 Dec 2026): pending a check of marketplace features; named Stripe and Flutterwave.** Our reply: Stripe can't serve Nigerian sellers; suggest Paystack (Stripe's Nigerian company) or Flutterwave. Settlement in CAD or USD (Billing §7) needs the gateway account in the right entity | F04, F08 |
+| Q3 | Marketplace money flow, fees and payment terms. **Answered: D26–D32.** | F08, F10, the legal model |
 | Q4 | SMS, WhatsApp and email providers, and who owns the accounts? **Email: own server (D20). Ownership deferred.** | F02, F16 |
 | Q5 | Farm Owner / Hiring Client pricing: same plans or different? **Answered: D7.** | F04, F13 |
 | Q6 | Grace period length after expiry before listings are hidden? **Answered: D18.** | F04, BR-SUB |
@@ -417,8 +460,20 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | Q8 | Native app-store release commitments for Phase 3 (who owns the developer accounts)? **Deferred (team).** | Phase 3 |
 | Q9 | Is the delivery partner named in the prototype under contract, and is integration expected? **Deferred: we will suggest delivery partners to the client later (team, 23 Nov 2026).** | F37 |
 | Q10 | Confirm D2, D4, D6 and D7 above **D2 and D7 answered; D4 and D6 stand.** | Binding behaviour |
-| Q11 | Legal entity name in contracts, and ownership of product accounts and repositories **Deferred (team).** | Handover |
+| Q11 | Legal entity name in contracts, and ownership of product accounts and repositories. **Entity answered: Chatpliance Inc., Canada (D33). Account and repository ownership deferred.** | Handover |
 | Q12 | Do diaspora buyers pay in NGN only, or in foreign currency too? **Answered: D22.** | F08, gateway |
+| Q13 | Offer automatic subscription renewal in v1, or manual renewal only? | F04 |
+| Q14 | Refund timing reads "one to two-five business days". Confirm: refunds start within 5 business days of approval (as in the Billing policy)? | F08, F21 |
+| Q15 | Failed group refund: is the gateway fee refunded too, or is the refund minus the fee? | F10 |
+| Q16 | The Terms list four account types. Add individual, group and diaspora buyers, Farm Owner, Job Seeker and Consultant? | Terms, F02 |
+| Q17 | Policy placeholders: privacy, security and legal emails, registered address, effective dates. Supplier and Farm Owner plan prices | Legal pages, F04 |
+| Q18 | Who carries out the legal and regulatory check of the marketplace payment structure, and when? Marketplace payments can't go live before it | Launch gate |
+| Q19 | Is international shipping (F39) in scope, and which logistics partner does the review, freight quote, documents and tracking? | F39, F37 |
+| Q20 | Languages: we agreed English only at launch (D21). The client now lists Hausa, Yorùbá, Igbo, Chinese and French. Which, and when? | F28 |
+| Q21 | Partner offers and member rewards were removed on 23 Nov 2026. Should they come back? | F31, §14 |
+| Q22 | Who approves an international shipment: the logistics partner, OgaFarm admin, or both? | F39 |
+| Q23 | Import guidance: show only official links and a disclaimer (recommended), or product-by-product advice? | F39, liability |
+| Q24 | Rescue with delivery: if no transporter accepts in time, refund the produce in full, or let the buyer switch to pickup? | F11 |
 
 ## 13. Milestones
 
@@ -440,4 +495,18 @@ These items appear in the reference PDF or prototype but are **excluded** from t
 | Related acceptance tests | U03–U09, R03–R09, AT02–AT04, AT06, AT07 (and the referral parts of AT05) | PDF §11, v58 QA, v59 §A10 |
 
 Not affected: public storefront, product, group and job pages, and their Share / Copy link / WhatsApp buttons with link previews. These stay in scope (F18).
+
+## 15. Change requests from the client (1 Dec 2026, waiting on Q1)
+
+Uche's comments of 24 Nov 2026 and the client's reply of 1 Dec 2026 ask to highlight these. None is designed or built until the client confirms scope and budget (Q1).
+
+| Request | Today in this PRD | What we need |
+|---|---|---|
+| AI chat that remembers the customer's conversation, name and phone (per-farmer assistant) | F22 R2, R4 (P1) | Scope decision. Privacy: consent before chat, 12-month retention, clear-memory control (BR-NOT-09, BR-RET) |
+| Ask OgaFarm assistant with memory | F22 R1 (P1) | Scope decision |
+| AI automation and AI insights | F36 (P2) | Scope decision |
+| Languages: Hausa, Yorùbá, Igbo, **Chinese, French** | F28 (P1) lists four; D21 says English only at launch | Which languages, and when (Q20). Chinese is new |
+| Export calculator and local cost calculator (live) | F32, F33 (P2) | Scope decision; live FX source |
+| Partner offers and member rewards | F31 (P2). Membership Rewards were **removed from scope** on 23 Nov 2026 (§14) | Should they come back (Q21) |
+| International shipping and import advisory | F39 (proposed) | Scope, logistics partner, who approves shipments (Q19, Q22, Q23) |
 

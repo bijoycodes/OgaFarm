@@ -57,15 +57,19 @@ export const ORDERS: Order[] = [
 
 export const PLANS = [
   { key: 'q', name: 'Quarterly', price: 30000, per: '3 months', monthly: '₦10,000 / month', features: ['Storefront with five category tabs', 'Unlimited product listings', 'Buyer orders and enquiries', 'Order tracking'] },
-  { key: 'h', name: 'Half-yearly', price: 54000, per: '6 months', monthly: '₦9,000 / month', popular: true, features: ['Everything in Quarterly', 'Weekly activity report', 'Sales history summary', 'Renewal reminders'] },
-  { key: 'a', name: 'Annual', price: 95000, per: '12 months', monthly: 'about ₦7,917 / month', features: ['Everything in Half-yearly', 'Monthly summary report', 'Exportable records', 'Best value'] }
+  { key: 'h', name: 'Half-yearly', price: 45000, per: '6 months', monthly: '₦7,500 / month', popular: true, features: ['Everything in Quarterly', 'Weekly activity report', 'Sales history summary', 'Renewal reminders'] },
+  { key: 'a', name: 'Annual', price: 95000, per: '12 months', monthly: 'about ₦7,917 / month', features: ['Everything in Half-yearly', 'Monthly summary report', 'Exportable records', 'One payment for the year'] }
 ];
 
 export const naira = (n: number) => '₦' + n.toLocaleString('en-NG');
 export const initials = (name: string) => name.split(' ').map(w => w[0]).join('').slice(0, 2);
 
 /* Quantity wording: "20 kg", "2 crates", "3 bunches", "1 × 50 kg bag". */
-const PLURAL: Record<string, string> = { crate: 'crates', bunch: 'bunches', piece: 'pieces', basket: 'baskets', 'paint bucket': 'paint buckets' };
+const PLURAL: Record<string, string> = {
+  crate: 'crates', bunch: 'bunches', piece: 'pieces', basket: 'baskets', 'paint bucket': 'paint buckets',
+  tray: 'trays', carton: 'cartons', gallon: 'gallons', litre: 'litres', jerrycan: 'jerrycans', 'metric tonne': 'metric tonnes',
+  pack: 'packs', bottle: 'bottles', bag: 'bags', box: 'boxes', unit: 'units', bundle: 'bundles'
+}; // "dozen", "whole", "kg", "Derica", "Mudu" stay the same
 /** Unit word for a count, short enough for the quantity stepper ("kg", "crates", "bags"). */
 export const unitFor = (unit: string, n: number) => /^\d/.test(unit) ? (n === 1 ? 'bag' : 'bags') : n === 1 ? unit : PLURAL[unit] ?? unit;
 /** Full quantity text for summaries and labels. */

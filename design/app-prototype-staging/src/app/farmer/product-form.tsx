@@ -1,5 +1,6 @@
 /* Farmer · Add or edit a product: photos, name, category, storefront tab, unit, price, quantity,
-   minimum order, availability, dates, pickup, description. States: add, edit. */
+   minimum order, availability, dates, pickup, free delivery, description, then condition, storage, defects,
+   shelf life, NAFDAC number for packaged foods, and the prohibited-items declaration (Product safety §4–6). States: add, edit. */
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
@@ -10,7 +11,8 @@ import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
-import { Button, Card, Chip, Field, Input, Press, Rise, Row, T } from '@/ui/kit';
+import { Button, Card, Field, Input, Press, Rise, Row, SwitchCard, T } from '@/ui/kit';
+import { SafetyFields } from '@/components/policy';
 import { Photo, TextArea } from '@/ui/market';
 import { Screen } from '@/ui/screen';
 import { Select } from '@/ui/select';
@@ -38,8 +40,11 @@ export default function ProductForm() {
   const [until, setUntil] = useState('15 Dec 2026');
   const [pickup, setPickup] = useState('Farm gate, Issele-Uku');
   const [desc, setDesc] = useState(edit ? 'Firm, deep-red Roma tomatoes for stews and sauces. Picked to order and sorted by size.' : '');
+  const [freeDelivery, setFreeDelivery] = useState(false);
+  const [declared, setDeclared] = useState(edit);
   const [tried, setTried] = useState(false);
-  const missing = { name: !name.trim(), price: !Number(price), qty: !Number(qty), photos: photos === 0 };
+  const regulated = cat === 'Processed foods';
+  const missing = { name: !name.trim(), price: !Number(price), qty: !Number(qty), photos: photos === 0, declared: !declared };
   const invalid = Object.values(missing).some(Boolean);
 
   const publish = () => {
@@ -110,8 +115,12 @@ export default function ProductForm() {
             <View style={{ flex: 1 }}><Field label="Until"><Input value={until} onChangeText={setUntil} /></Field></View>
           </Row>
           <Field label="Pickup location"><Input value={pickup} onChangeText={setPickup} /></Field>
+          <SwitchCard label="Offer free delivery" on={freeDelivery} onChange={setFreeDelivery} onText="You pay the transporter. Buyers see “Free delivery from the farm”." offText="Buyers pay delivery to the transporter they choose." />
           <Field label="Description" hint="Size, freshness, packing. Keep it honest."><TextArea value={desc} onChangeText={setDesc} /></Field>
         </Card>
+      </Rise>
+      <Rise i={5} style={{ gap: space[3] }}>
+        <SafetyFields regulated={regulated} declared={declared} onDeclared={setDeclared} tried={tried} edit={edit} />
       </Rise>
     </Screen>
   );
