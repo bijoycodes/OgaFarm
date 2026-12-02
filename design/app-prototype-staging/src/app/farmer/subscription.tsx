@@ -53,7 +53,7 @@ export default function Subscription() {
         <Card tone="sunken">
           {([['bell', 'We remind you 7 days and 1 day before the end date, by app notification, SMS and email.'],
             ['close', 'Turn auto-renew off any time. You keep access until the end date and are not charged again.'],
-            ['coins', 'Cancelling gives no refund for time already paid. Wrong, duplicate or unauthorised charges are refunded.'],
+            ['coins', 'Refund requests within 7 days of payment are assessed. After that, only duplicate, unauthorised or wrong charges, or a plan that never started, are refunded. Cancelling doesn’t refund the current period.'],
             ['alert', 'If a renewal fails, you get 7 days of grace before your storefront is hidden.']] as const).map(([icon, t]) => (
             <Row key={t} gap={10} style={{ alignItems: 'flex-start' }}><Icon name={icon} size={16} color={c.ink2} /><T v="small" style={{ flex: 1 }}>{t}</T></Row>
           ))}

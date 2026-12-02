@@ -70,7 +70,7 @@ export default function Group() {
       {waiting && <Rise i={2}><Alert tone="warn" icon="clock" title="Waiting for the farmer">Okafor Family Farm sets the group price and approves your collection point, usually within a day. You can invite people once it is approved.</Alert></Rise>}
       {invite && <Rise i={2}><Alert tone="info" icon="users" title="Ngozi Eze invited you">Join to get {G.perMember} kg at the group price. You pay only your own share. If the group does not fill by {G.deadline}, you are refunded in full.</Alert></Rise>}
       {state === 'funded' && <Rise i={2}><Alert tone="ok" icon="check" title="The group is full">14 shares paid. The farm is picking and packing. New members can no longer join: the farm has no more stock for this group.</Alert></Rise>}
-      {state === 'fulfilment' && <Rise i={2}><CodeCard label="Your pickup code" code="7316" note={`Show it at the collection point on ${G.date}, 9–11 am. The farm checks your name and code.`} /></Rise>}
+      {state === 'fulfilment' && <Rise i={2}><CodeCard label="Your pickup code" code="7316" note={`Your own code: every member has one. Show it at the collection point on ${G.date}, 9–11 am. Can’t come? Send someone with this code. Check your share before you give it.`} /></Rise>}
       {state === 'completed' && <Rise i={2}><Alert tone="ok" icon="check" title="Collected on Sat 6 Dec">All 14 shares were collected. Thanks for buying together.</Alert></Rise>}
       {cancelled && <Rise i={2}><Alert tone="danger" icon="coins" title="Cancelled: the group did not fill">Only 6 of 12 shares were paid by {G.deadline}. Everyone who paid gets their money back.</Alert></Rise>}
 

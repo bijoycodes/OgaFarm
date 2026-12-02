@@ -29,22 +29,32 @@ export function Privacy() {
   const { id, go, confirm, toast } = useAdmin();
   const [st, setSt] = useStatuses();
   const r = PRIVACY.find(x => x.id === id);
+  const del = r?.kind === 'Delete account';
   return <>
-    <PageHead title="Privacy and deletion" sub="Data requests: acknowledge within 5 business days, complete within 30 days. Deleted accounts are removed or anonymised within 30 days of a verified request." />
+    <PageHead title="Privacy and deletion" sub="Data requests: acknowledge within 5 business days, complete within 30 days. Nothing is ever deleted instantly: a deletion switches the account off, the user can cancel for 30 days, then personal details are anonymised automatically." />
+    <Alert tone="info" icon="lock" title="No delete button, by design">Staff can’t delete accounts or data. After 30 days the system removes or anonymises personal details, and keeps orders, payments and invoices for 6 years under an anonymous ID. A legal hold pauses this.</Alert>
     <Table head={['Request', 'Who', 'Type', 'Asked', 'Due', 'Status']} onRow={k => go('privacy', k)}
       rows={PRIVACY.map(x => ({ key: x.id, cells: [<b>{x.id}</b>, <Who name={x.who} />, x.kind, x.asked, x.due, <Status s={st(x.id, x.status)} />] }))} />
-    <Section title="Retention"><Kv rows={[['Closed account profile', 'Deleted within 30 days'], ['Raw ID documents', '90 days after verification'], ['Payment and tax records', '6 years (required by law)'], ['Chatbot conversations, security logs', '12 months'], ['Backups', 'Up to 90 days, rolling']]} /></Section>
+    <Section title="Retention"><Kv rows={[['Closed account, personal details', 'Removed or anonymised 30 days after a verified request'], ['Orders, payments, invoices', '6 years, under an anonymous ID (law)'], ['Raw ID documents', '90 days after verification'], ['Chatbot conversations, security logs', '12 months'], ['Backups', 'Up to 90 days, rolling, kept off the main server']]} /></Section>
     <Drawer open={!!r} onClose={() => go('privacy')} title={r ? `${r.kind} · ${r.who}` : ''} sub={r ? `${r.id} · asked ${r.asked}` : ''} badge={r && <Status s={st(r.id, r.status)} />}
-      foot={r && st(r.id, r.status) !== 'Done' ? <>
+      foot={r && !['Done', 'Anonymised', 'Cancelled by user'].includes(st(r.id, r.status)) ? <>
         {r.identity === 'Not checked' && <Btn variant="secondary" onClick={() => toast('Identity check sent: code to the phone on the account')}>Check identity</Btn>}
-        {r.kind === 'Delete account'
-          ? <Btn variant="danger" disabled={!!r.blockers && r.blockers !== 'None'} onClick={() => confirm({ title: `Delete ${r.who}’s account?`, danger: true, ok: 'Delete account', body: 'Profile, listings and messages are deleted or anonymised. Payment records are kept for 6 years. The user gets a completion email listing what was kept and why.', onOk: () => { setSt(r.id, 'Done'); toast('Account deleted. Completion email sent.'); } })}>Delete account</Btn>
+        {del
+          ? (st(r.id, r.status) === 'On legal hold'
+            ? <Btn variant="secondary" onClick={() => confirm({ title: 'Release the legal hold?', reason: true, ok: 'Release hold', body: 'Only when the dispute, order or investigation is closed. The 30-day timer then continues.', onOk: () => { setSt(r.id, 'Switched off'); toast('Hold released. Timer continues.'); } })}>Release legal hold</Btn>
+            : <Btn variant="secondary" icon="gavel" onClick={() => confirm({ title: 'Add a legal hold?', reason: true, ok: 'Add hold', body: 'Pauses anonymisation for an open dispute, order, investigation or legal request. Keep only what that needs.', onOk: () => { setSt(r.id, 'On legal hold'); toast('Legal hold added and logged'); } })}>Add legal hold</Btn>)
           : <Btn icon="check" onClick={() => { setSt(r.id, 'Done'); toast(r.kind === 'Download my data' ? 'Data copy ready. Secure link emailed (expires in 7 days).' : 'Details corrected. The user is told.'); }}>{r.kind === 'Download my data' ? 'Prepare data copy' : 'Mark corrected'}</Btn>}
       </> : undefined}>
       {r && <>
-        <Kv rows={[['Identity', r.identity], ['Due', r.due], ...(r.blockers ? [['Open items', r.blockers] as [string, string]] : [])]} />
-        {r.blockers && r.blockers !== 'None' && <Alert tone="warn" icon="box" title="Can’t delete yet">Open orders and disputes must finish first, so no buyer is left without their goods or refund. Only what those need is kept.</Alert>}
-        {r.kind === 'Delete account' && <Alert tone="info" icon="calendar">Future subscription renewals were cancelled when the request was made. Paid time is not refunded.</Alert>}
+        {del && r.daysLeft !== undefined && !['Anonymised', 'Cancelled by user'].includes(st(r.id, r.status)) && <div className="card card-tight stack" style={{ gap: 8 }}>
+          <div className="row-between"><b>{st(r.id, r.status) === 'On legal hold' ? 'Timer paused by a legal hold' : `${r.daysLeft} days until anonymisation`}</b><span className="xs muted">{r.anonymiseOn}</span></div>
+          <div className="bar"><span style={{ width: `${((30 - r.daysLeft) / 30) * 100}%`, background: st(r.id, r.status) === 'On legal hold' ? 'var(--danger)' : undefined }} /></div>
+          <span className="xs muted">The user can cancel until {r.cancelUntil} and everything comes back.</span>
+        </div>}
+        <Kv rows={[['Identity', r.identity], ['Due', r.due], ...(r.off ? [['Account switched off', r.off] as [string, string]] : []), ...(r.blockers ? [['Open items', r.blockers] as [string, string]] : [])]} />
+        {r.hold && st(r.id, r.status) === 'On legal hold' && <Alert tone="danger" icon="gavel" title="Legal hold">{r.hold}</Alert>}
+        {del && <Section title="What is kept, and why"><Kv rows={[['Orders, payments, invoices', '6 years · anonymous ID · tax law'], ['Open disputes', 'Until resolved'], ['Marketing opt-out', 'So we never message them again'], ['Backups', 'Up to 90 days']]} /></Section>}
+        {r.trail && <Section title="Audit log">{r.trail.map(([when, what]) => <div key={when + what} className="row" style={{ gap: 10, flexWrap: 'nowrap', alignItems: 'flex-start' }}><span className="xs muted" style={{ minWidth: 104 }}>{when}</span><span className="small">{what}</span></div>)}</Section>}
         <AuditNote>Privacy actions are logged. Support never sees identity documents.</AuditNote>
       </>}
     </Drawer>
@@ -112,7 +122,7 @@ export function Settings() {
       <div className="row"><Btn icon="plus" onClick={() => toast('Invite sent to their work email. The link lasts 24 hours.')}>Invite staff</Btn></div>
     </>}
     {tab === 'Rules' && <div className="g2">
-      <Section title="Orders and payouts"><Kv rows={[['Payment terms', '100% up front'], ['Dispute window', '24 h after delivery or pickup'], ['Payout run', 'Weekdays, 4 pm'], ['Hide a listing after', '3 safety reports']]} /></Section>
+      <Section title="Orders and payouts"><Kv rows={[['Payment terms', '100% up front'], ['Dispute window', '48 h after delivery or pickup'], ['Payout run', 'Weekdays, 4 pm'], ['Hide a listing after', '3 safety reports']]} /></Section>
       <Section title="Accounts"><Kv rows={[['Minimum age', '18'], ['Admin session timeout', '30 min idle'], ['Wrong tries before lock', '5 passwords (sign in) · 3 codes (handover)'], ['Grace period after a failed renewal', '7 days']]} /></Section>
     </div>}
     <p className="xs muted row" style={{ gap: 6 }}><Icon name="info" size={14} />Operated by Chatpliance Inc., Canada. Amounts in Nigerian naira, e.g. {naira(45000)}.</p>

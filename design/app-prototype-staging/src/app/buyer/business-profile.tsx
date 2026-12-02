@@ -1,4 +1,5 @@
-/* Buyer · Business buying profile (F09 R2, F07 R4): business type, name, verified business email,
+/* Buyer · Business buying profile (F09 R2, F07 R4): business type, name, optional business email (the account email is
+   used when it is empty; "verified" shows only once it is confirmed),
    and a saved sourcing need that feeds matching. Business is a buyer sub-type, not a separate role. States: default, saved. */
 import { Stack } from 'expo-router';
 import { useState } from 'react';
@@ -21,7 +22,9 @@ export default function BusinessProfile() {
   const { toast } = useProto();
   const [type, setType] = useState('Restaurant or caterer');
   const [name, setName] = useState('Mama Ngozi Kitchen');
-  const [email, setEmail] = useState('orders@mamangozikitchen.ng');
+  const [email, setEmail] = useState('');
+  const ACCOUNT_EMAIL = 'ngozi.eze@example.com';
+  const useAccount = !email.trim();
   const [sent, setSent] = useState(false);
   const [addr, setAddr] = useState('Nnebisi Road, Asaba');
   const [need, setNeed] = useState(true);
@@ -38,9 +41,9 @@ export default function BusinessProfile() {
         <Card>
           <Row gap={14}>
             <View style={{ width: 56, height: 56, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', backgroundColor: c.primarySoft }}><Icon name="briefcase" size={26} color={c.primaryInk} /></View>
-            <View style={{ flex: 1, gap: 4 }}><T v="h2">{name}</T><Badge tone="ok" icon="shield">Verified business</Badge></View>
+            <View style={{ flex: 1, gap: 4 }}><T v="h2">{name}</T>{sent || useAccount ? <Badge tone="ok" icon="shield">Verified business</Badge> : <Badge tone="warn" icon="clock">Business email not verified</Badge>}</View>
           </Row>
-          <Kv rows={[['Business type', type], ['Business email', `${email} · verified`], ['Deliver to', addr]]} />
+          <Kv rows={[['Business type', type], ['Business email', useAccount ? `${ACCOUNT_EMAIL} (account email)` : sent ? `${email} · verified` : `${email} · not verified yet`], ['Deliver to', addr]]} />
         </Card>
       </Rise>
       <Rise i={1}>
@@ -55,22 +58,22 @@ export default function BusinessProfile() {
   );
 
   return (
-    <Screen keyboard footer={<Button title="Save business profile" icon="check" disabled={!name.trim() || !sent} onPress={() => { haptic.success(); toast('Business profile saved'); setState('saved'); }} />}>
+    <Screen keyboard footer={<Button title="Save business profile" icon="check" disabled={!name.trim()} onPress={() => { haptic.success(); toast('Business profile saved'); setState('saved'); }} />}>
       <Stack.Screen options={{ title: '' }} />
       <Rise style={{ gap: 4 }}>
         <T v="h1">Buy for your business</T>
-        <T v="small" muted>Free. Sellers see a Verified business badge on your requests and orders. Your personal orders stay as they are.</T>
+        <T v="small" muted>Free. Sellers see a Business badge on your requests and orders, marked Verified once the email is confirmed. Your personal orders stay as they are.</T>
       </Rise>
 
       <Rise i={1}>
         <Card>
           <Field label="Business type" required><Select label="Business type" options={BUSINESS_TYPES} value={type} onChange={setType} /></Field>
           <Field label="Business name" required><Input value={name} onChangeText={setName} /></Field>
-          <Field label="Business email" required hint={sent ? undefined : 'We send a one-time code to confirm it.'}
+          <Field label="Business email (optional)" hint={useAccount ? `Leave empty to use your account email, ${ACCOUNT_EMAIL}.` : sent ? undefined : 'We send a one-time code to confirm it.'}
             right={sent ? <Badge tone="ok" icon="check" align="center">Verified</Badge> : undefined}>
-            <Input value={email} onChangeText={t => { setEmail(t); setSent(false); }} keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
+            <Input value={email} onChangeText={t => { setEmail(t); setSent(false); }} placeholder="e.g. orders@yourbusiness.ng" keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
           </Field>
-          {!sent && <Button title="Verify email" small variant="soft" onPress={() => { haptic.success(); setSent(true); toast('Email verified with code 482913'); }} />}
+          {!sent && !useAccount && <Button title="Verify email" small variant="soft" onPress={() => { haptic.success(); setSent(true); toast('Email verified with code 482913'); }} />}
           <Field label="Usual delivery address"><Input value={addr} onChangeText={setAddr} /></Field>
         </Card>
       </Rise>

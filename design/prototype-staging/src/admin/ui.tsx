@@ -19,11 +19,11 @@ const TONE: Record<string, string> = {
   // orders, delivery
   'Paid': 'ok', 'Preparing': 'info', 'Ready for pickup': 'ok', 'In transit': 'info', 'Delivered': 'ok', 'Collected': 'ok', 'Cancelled': 'neutral', 'Code pending': 'warn', 'Code help': 'danger', 'Completed': 'ok', 'Payment pending': 'warn',
   // money
-  'Open': 'warn', 'Waiting for reply': 'warn', 'Resolved': 'ok', 'Requested': 'warn', 'Refund started': 'info', 'Refunded': 'ok', 'Declined': 'neutral', 'Eligible': 'ok', '24 h hold': 'warn', 'On hold': 'danger', 'Paid out': 'neutral', 'Failed': 'danger', 'Mismatch': 'danger', 'Matched': 'ok', 'Expiring': 'warn', 'Expired': 'danger', 'Grace period': 'warn', 'Renewal off': 'neutral',
+  'Open': 'warn', 'Waiting for reply': 'warn', 'Resolved': 'ok', 'Requested': 'warn', 'Refund started': 'info', 'Refunded': 'ok', 'Declined': 'neutral', 'Eligible': 'ok', '48 h hold': 'warn', 'On hold': 'danger', 'Paid out': 'neutral', 'Failed': 'danger', 'Mismatch': 'danger', 'Matched': 'ok', 'Expiring': 'warn', 'Expired': 'danger', 'Grace period': 'warn', 'Renewal off': 'neutral',
   // groups, community
   'Funded': 'ok', 'Filling': 'info', 'Fulfilment': 'info', 'Waiting for farmer': 'warn', 'Sold out': 'neutral', 'Live': 'ok', 'Flagged': 'danger', 'Closed': 'neutral',
   // compliance
-  'New': 'wheat', 'In progress': 'info', 'Done': 'ok', 'Sent': 'ok', 'Scheduled': 'info', 'Draft': 'neutral', 'Appeal sent': 'warn', 'Upheld': 'neutral', 'Overturned': 'ok'
+  'New': 'wheat', 'In progress': 'info', 'Switched off': 'warn', 'On legal hold': 'danger', 'Cancelled by user': 'neutral', 'Anonymised': 'ok', 'Redacted': 'info', 'Done': 'ok', 'Sent': 'ok', 'Scheduled': 'info', 'Draft': 'neutral', 'Appeal sent': 'warn', 'Upheld': 'neutral', 'Overturned': 'ok'
 };
 export const Status = ({ s }: { s: string }) => <span className={`badge b-${TONE[s] ?? 'neutral'}`}>{s}</span>;
 export const Badge = ({ tone = 'neutral', icon, children }: { tone?: 'ok' | 'warn' | 'danger' | 'info' | 'neutral' | 'wheat'; icon?: string; children: ReactNode }) =>

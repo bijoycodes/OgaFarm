@@ -1,5 +1,6 @@
 /* Transporter · Job: confirm pickup at the farm, on the way, proof of delivery with the buyer's code, done.
-   States: assigned, in transit, proof of delivery, delivered. */
+   At the farm the driver shows their job code; the farmer enters it and checks name and plate before handing over.
+   A group order to one drop-off point uses the member list: each member's own code. States: assigned, in transit, proof of delivery, delivered, group drop-off. */
 import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { Linking, TextInput, View } from 'react-native';
@@ -11,10 +12,10 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, radius, size } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
 import { Alert, Button, Card, Field, Input, Kv, Press, Rise, Row, Status, T, Timeline } from '@/ui/kit';
-import { Choice, Route, Who } from '@/ui/market';
+import { Choice, CodeCard, Route, Who } from '@/ui/market';
 import { Screen } from '@/ui/screen';
 import { TextLink } from '@/ui/kit';
-import { CodeHelpSheet } from '@/components/policy';
+import { CodeHelpSheet, GroupPickupList } from '@/components/policy';
 import { Select } from '@/ui/select';
 
 const ID = '/transporter/job';
@@ -33,7 +34,7 @@ function PhotoTile({ done, onPress, label }: { done: boolean; onPress: () => voi
 
 export default function Job() {
   const { c } = useTheme();
-  const [state, setState] = useScreenState(ID, 'Job', ['assigned', 'in transit', 'proof of delivery', 'delivered']);
+  const [state, setState] = useScreenState(ID, 'Job', ['assigned', 'in transit', 'proof of delivery', 'delivered', 'group drop-off']);
   const step = ['assigned', 'in transit', 'proof of delivery', 'delivered'].indexOf(state);
   const nav = useNav();
   const { toast } = useProto();
@@ -50,6 +51,19 @@ export default function Job() {
   const steps: [string, string?][] = [['Assigned to you', 'Today, 11:58 am'], ['Picked up at the farm', step >= 1 ? '12:41 pm' : 'By 2:00 pm'], ['On the way', step >= 1 ? '12:45 pm' : ''], ['Delivered', step >= 3 ? '3:12 pm' : 'By 3:30 pm']];
   const call = (n: string) => Linking.openURL(`tel:${n.replace(/\s/g, '')}`).catch(() => toast(`Calls ${n}`));
 
+  if (state === 'group drop-off') return (
+    <Screen>
+      <Stack.Screen options={{ title: 'Job G-221' }} />
+      <Rise style={{ gap: 6 }}>
+        <T v="h2">Group order · one drop-off point</T>
+        <Row gap={8} wrap><Status s="In transit" /><T v="xs" muted>Ugu · 6 shares · Ogbeogonogo Market, gate 2, Asaba</T></Row>
+      </Rise>
+      <Rise i={1}><Alert tone="info" icon="users" title="Hand each share to its own member">The job is complete when every member’s code is entered. If someone doesn’t come, keep their share and call OgaFarm support.</Alert></Rise>
+      <Rise i={2}><GroupPickupList who="transporter" initialDone={[]} /></Rise>
+      <Rise i={3}><Card><T v="h3">Route</T><Route from="Okafor Family Farm · Farm gate, Issele-Uku" to="Ogbeogonogo Market, gate 2, Asaba" /></Card></Rise>
+    </Screen>
+  );
+
   const footer = step === 0 ? <Button title="Confirm pickup and start" icon="truck" loading={busy} onPress={() => go('in transit', 'Pickup confirmed. The buyer has been told.')} />
     : step === 1 ? <>
         <Button title="I have arrived" icon="pin" onPress={() => { haptic.tap(); setState('proof of delivery'); }} />
@@ -65,11 +79,12 @@ export default function Job() {
         <T v="h2">Issele-Uku → Asaba</T>
         <Row gap={8} wrap><Status s={['Assigned', 'In transit', 'In transit', 'Delivered'][step]} /><T v="xs" muted>{D.item} · {D.qty} · your price {naira(D.fee)}</T></Row>
       </Rise>
-      {step === 3 && <Rise><Alert tone="ok" icon="check" title="Delivered at 3:12 pm" action={<TextLink title="See payouts" onPress={() => nav.push('/transporter/payouts', 'default')} />}>The buyer confirmed with their delivery code. If no problem is reported in 24 hours, your {naira(D.fee)} becomes eligible for payout (3:12 pm tomorrow).</Alert></Rise>}
+      {step === 3 && <Rise><Alert tone="ok" icon="check" title="Delivered at 3:12 pm" action={<TextLink title="See payouts" onPress={() => nav.push('/transporter/payouts', 'default')} />}>The buyer confirmed with their delivery code. If no problem is reported in 48 hours, your {naira(D.fee)} becomes eligible for payout (Thu 3:12 pm).</Alert></Rise>}
 
       <Rise i={1}>
         <Card>
           {step === 0 && <>
+            <CodeCard label="Your job code" code={D.jobCode} note="Show this to the farmer at pickup. They enter it and check your name and plate before handing over." />
             <T v="h3">At the farm: confirm pickup</T>
             <T v="small" muted>Count the load with the farmer before you leave.</T>
             <Field label="Quantity loaded"><Input value={loaded} onChangeText={setLoaded} /></Field>
@@ -97,7 +112,7 @@ export default function Job() {
           </>}
           {step === 3 && <>
             <T v="h3">Done</T>
-            <Kv rows={[['Delivered', 'Today, 3:12 pm'], ['Received by', D.buyer], ['Condition', 'Matches the order'], ['Your price', naira(D.fee)], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(D.fee)], ['Payout', 'Eligible 3:12 pm tomorrow']]} />
+            <Kv rows={[['Delivered', 'Today, 3:12 pm'], ['Received by', D.buyer], ['Condition', 'Matches the order'], ['Your price', naira(D.fee)], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(D.fee)], ['Payout', 'Eligible Thu 3:12 pm']]} />
           </>}
         </Card>
       </Rise>

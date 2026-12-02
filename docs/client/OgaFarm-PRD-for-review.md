@@ -79,11 +79,18 @@ Please check these carefully. They shape how the whole system works.
 | 3.18 | **Fees:** the buyer pays the payment gateway fee on products and on delivery; the subscriber pays it on plans. Every fee is shown, and sellers and transporters see what they will receive |
 | 3.19 | **Delivery cost:** paid by the buyer unless the seller offers free delivery. Always a separate line at checkout |
 | 3.20 | **Delivery PIN:** the driver can't mark an order delivered without the buyer's PIN or one-time code. The buyer checks every item before giving it |
-| 3.21 | **When sellers get paid:** once pickup or delivery is verified and 24 hours pass with no problem reported, the payout is released automatically. Buyers can't hold it back by not confirming, and admin can step in |
+| 3.21 | **When sellers get paid:** once pickup or delivery is verified and 48 hours pass with no problem reported, the payout is released automatically. Buyers can't hold it back by not confirming, and admin can step in |
 | 3.22 | **Refunds:** approved by admin, full or partial, back to the original payment method. If a group doesn't fill by its deadline, every member gets a full refund |
 | 3.23 | **Users must be 18 or older.** They accept the Terms and Privacy Policy at sign-up; marketing messages are a separate, optional choice |
 | 3.24 | **Privacy controls:** cookie and privacy settings, download or correct my data, and delete my account from the app or website |
 | 3.25 | **Safe listings:** each product states its condition, storage, known defects and expiry, plus NAFDAC or other registration where required. Banned products can't be listed, and any listing can be reported |
+| 3.26 | **Policies:** all Version 1.0, effective April 2027 (launch), with your new wording for card details, refunds (7-day window) and reporting fraud |
+| 3.27 | **Deleting an account keeps records:** the account is switched off at once, with 30 days to change your mind. Then personal details are removed or anonymised, and the records the law requires are kept. Nobody can delete instantly |
+| 3.28 | **Search by state:** farmers, suppliers and buyers can be found in all 36 states and Abuja (FCT) |
+| 3.29 | **Group pickup codes:** each member has their own code. The farmer (or the driver at one drop-off point) has a list of names and shares and enters each code |
+| 3.30 | **Driver pickup code:** the farmer enters the driver's job code and checks the name and plate before handing over goods |
+| 3.31 | **Reviews:** admin can only hide or blank out part of a review, with a reason, never edit or delete it. Honest negative reviews stay |
+| 3.32 | **Security:** Cloudflare in front of the app, rate limits per IP and per account, encrypted backups off the main server, form input cleaned against XSS, ID documents in private storage only |
 
 **Still waiting for your answer**
 - **Payment gateway:** you named Stripe and Flutterwave. Stripe doesn't open accounts for Nigerian businesses or pay out in naira to Nigerian banks. We suggest **Paystack** (owned by Stripe) or **Flutterwave**, both of which support marketplace splits. Which one?
@@ -93,6 +100,9 @@ Please check these carefully. They shape how the whole system works.
 - **Account types in the Terms:** add individual, group and diaspora buyers, Farm Owner, Job Seeker and Consultant?
 - **Policy details:** privacy, security and legal emails, registered address, effective dates, and supplier and Farm Owner plan prices.
 - **Payment legal check:** who reviews the marketplace payment setup, and when?
+- **Company name:** your message says "Chatpliance Consultancy Inc", but the policies say "Chatpliance Inc.". Which exact name should every page use?
+- **Team members:** paid sellers giving staff their own login (their own password, limited access, no payouts or billing). Is this in scope, and should there be a staff limit per plan?
+- **Billing policy:** please add the 7-day refund window to the policy document too, so the app and the policy match.
 - **New requests from 24 Nov and 1 Dec:** AI chat with memory, Ask OgaFarm, AI insights, more languages, the export and cost calculators, partner rewards, and international shipping with an import check. These need a scope and budget decision before we design them. Which are in the current quote, and which are a change request?
 - **Languages:** we agreed English only at launch. You now list Hausa, Yorùbá, Igbo, Chinese and French. Which ones, and when?
 - **Partner rewards** were removed on 23 Nov. Should they come back?
@@ -172,7 +182,7 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 ### 5.7 Buying and orders
 - **Buy Now:** choose pickup or delivery, see a clear price breakdown (seller, product, delivery or free delivery, gateway fee, total, who receives the money, refund terms), then pay in full.
 - The seller starts preparing only after the payment is confirmed.
-- After pickup or delivery the buyer has 24 hours to report a problem. Then the seller's payout is released.
+- After pickup or delivery the buyer has 48 hours to report a problem. Then the seller's payout is released.
 - Stock is held for the buyer during checkout, so two people can't buy the same last item.
 - Order steps: placed → paid → confirmed → preparing → ready for pickup / on the way → completed.
 - **Pickup:** the buyer gets a **pickup code in the app** and shows it at the farm.

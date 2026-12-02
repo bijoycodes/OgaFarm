@@ -41,16 +41,16 @@ export function PayBreakdown({ items, delivery, recipient, terms, title = 'Summa
       <Divider />
       <Row between><T v="label">Total you pay</T><Text style={{ fontFamily: fonts.bodyHeavy, fontSize: size.md, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(sub + fee)}</Text></Row>
       <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="lock" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>{paidTo(recipient)}</T></Row>
-      <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="coins" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>{terms ?? 'Cancel free until the seller starts preparing. If something is wrong, report it within 24 hours of delivery or pickup.'} {REFUND_TIMING}</T></Row>
+      <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="coins" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>{terms ?? 'Cancel free until the seller starts preparing. If something is wrong, report it within 48 hours of delivery or pickup.'} {REFUND_TIMING}</T></Row>
     </Card>
   );
 }
 /** Total including the gateway fee, for footers. */
 export const withFee = (n: number) => n + gatewayFee(n);
 
-/** "You have 24 hours to report a problem" after delivery or pickup is verified. */
+/** "You have 48 hours to report a problem" after delivery or pickup is verified. */
 export function DisputeWindow({ onReport }: { onReport?: () => void }) {
-  return <Alert tone="info" icon="clock" title="You have 24 hours to report a problem" action={onReport && <TextLink title="Report a problem" onPress={onReport} />}>
+  return <Alert tone="info" icon="clock" title="You have 48 hours to report a problem" action={onReport && <TextLink title="Report a problem" onPress={onReport} />}>
     After that, the payment is released to the seller. Keep photos of anything wrong.
   </Alert>;
 }
@@ -110,17 +110,17 @@ export function VerifiedInfo() {
 
 /* ---------- Payouts (farmer, supplier, transporter) ---------- */
 type Who = 'farmer' | 'supplier' | 'transporter';
-const PAYOUT_STEPS = ['Paid', 'Delivered', '24 h hold', 'Eligible', 'Paid out'] as const;
+const PAYOUT_STEPS = ['Paid', 'Delivered', '48 h hold', 'Eligible', 'Paid out'] as const;
 type Payout = { id: string; item: string; gross: number; step: number; when: string; hold?: boolean };
 const PAYOUTS: Record<Who, Payout[]> = {
   farmer: [
     { id: 'OGF-10452', item: 'Tomatoes · 60 kg', gross: 21000, step: 1, when: 'Picked up today, 12:40 pm' },
-    { id: 'OGF-10409', item: 'Ugu · 30 bunches', gross: 18000, step: 2, when: 'Collected today, 8:30 am · eligible 8:30 am tomorrow' },
+    { id: 'OGF-10409', item: 'Ugu · 30 bunches', gross: 18000, step: 2, when: 'Collected today, 8:30 am · eligible Thu 8:30 am' },
     { id: 'OGF-10288', item: 'Plantain · 4 bunches', gross: 18000, step: 0, when: 'On hold since 22 Nov', hold: true },
     { id: 'OGF-10377', item: 'Plantain · 4 bunches', gross: 18000, step: 4, when: 'Paid out 22 Nov to GTBank ••4471' }
   ],
   supplier: [
-    { id: 'SUP-2231', item: 'NPK 15-15-15 · 10 bags', gross: 245000, step: 2, when: 'Delivered yesterday, 4 pm · eligible today 4 pm' },
+    { id: 'SUP-2231', item: 'NPK 15-15-15 · 10 bags', gross: 245000, step: 2, when: 'Delivered yesterday, 4 pm · eligible tomorrow 4 pm' },
     { id: 'SUP-2218', item: 'Layer mash · 20 bags', gross: 196000, step: 3, when: 'Eligible · in the next payout' },
     { id: 'SUP-2190', item: 'Knapsack sprayers · 4', gross: 74000, step: 4, when: 'Paid out 24 Nov to Access ••0932' }
   ],
@@ -168,7 +168,7 @@ export function Payouts({ who }: { who: Who }) {
         <Stat i={1} icon="clock" gold label="On the way" value={naira(pending)} sub="after fees" />
         <Stat i={2} icon="check" label="Paid out (Nov)" value={naira(paidOut)} />
       </StatGrid>
-      {state === 'on hold' && <Rise i={3}><Alert tone="danger" icon="scales" title="On hold: dispute on OGF-10288">The buyer reported a problem within 24 hours. Only this payout is held until support decides, usually within 3 business days. Your other payouts are not affected.</Alert></Rise>}
+      {state === 'on hold' && <Rise i={3}><Alert tone="danger" icon="scales" title="On hold: dispute on OGF-10288">The buyer reported a problem within 48 hours. Only this payout is held until support decides, usually within 3 business days. Your other payouts are not affected.</Alert></Rise>}
       <Rise i={3} style={{ gap: 8 }}>
         <T v="h3">By order</T>
         {list.map(p => (
@@ -185,7 +185,7 @@ export function Payouts({ who }: { who: Who }) {
         <Card tone="sunken">
           <T v="h3">Settlement terms</T>
           {([['shield', 'Paid by the buyer up front, held by ' + PROVIDER + ', not by OgaFarm.'],
-            ['clock', 'Eligible 24 hours after delivery or pickup is confirmed with the buyer’s code, if no problem is reported.'],
+            ['clock', 'Eligible 48 hours after delivery or pickup is confirmed with the buyer’s code, if no problem is reported.'],
             ['calendar', 'Paid out every weekday, in naira, to your account. Banks can take up to 1 business day.'],
             ['coins', 'Deductions: none in this release. The buyer pays the gateway fee and there is no OgaFarm commission.'],
             ['scales', 'A dispute or fraud check holds only that order, for only as long as needed. Chargebacks are taken from the order involved.']] as [IconName, string][]).map(([icon, t]) => (
@@ -321,5 +321,38 @@ export function CodeHelpSheet({ visible, onClose }: { visible: boolean; onClose:
         <Button title="Ask OgaFarm support" icon="chat" onPress={() => { haptic.success(); onClose(); toast('Support case opened. We call the buyer and you within 10 minutes.'); }} />
       </View>
     </Sheet>
+  );
+}
+
+/* ---------- Group pickup list: every member has their own code ---------- */
+export type GroupMember = { name: string; share: string; code: string };
+export const GROUP_PICKUPS: GroupMember[] = [
+  { name: 'Blessing Ikem', share: '2 shares · 20 bunches', code: '5126' }, { name: 'Ada Nnaji', share: '1 share · 10 bunches', code: '3390' },
+  { name: 'Kemi Ojo', share: '1 share · 10 bunches', code: '7741' }, { name: 'Rita Okolie', share: '2 shares · 20 bunches', code: '0458' }
+];
+/** Farmer at the collection point, or the transporter at one group drop-off point: enter each member's own code. */
+export function GroupPickupList({ who, members = GROUP_PICKUPS, initialDone = ['Rita Okolie'] }: { who: 'farmer' | 'transporter'; members?: GroupMember[]; initialDone?: string[] }) {
+  const { c } = useTheme();
+  const { toast } = useProto();
+  const [done, setDone] = useState<string[]>(initialDone);
+  const [open, setOpen] = useState<GroupMember | null>(null);
+  return (
+    <Card>
+      <Row between><T v="h3">{who === 'farmer' ? 'Collection: each member’s code' : 'Drop-off: each member’s code'}</T><Badge tone={done.length === members.length ? 'ok' : 'gold'}>{done.length} of {members.length} handed over</Badge></Row>
+      <T v="small" muted>Every member has their own pickup code. Ask for it, then hand over only that member’s share. You never see the codes in advance.</T>
+      <ListCard>
+        {members.map((m, i) => (
+          <ListRow key={m.name} first={i === 0} icon={done.includes(m.name) ? 'check' : 'user'} title={m.name} sub={m.share}
+            right={done.includes(m.name) ? <Status s="Collected" /> : <Button title="Enter code" small variant="soft" onPress={() => setOpen(m)} />} />
+        ))}
+      </ListCard>
+      <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="users" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>A member who can’t come can send someone with their code. The name may differ; the code must match.</T></Row>
+      <Sheet visible={!!open} onClose={() => setOpen(null)} title={open ? `Hand over to ${open.name}` : ''} subtitle={open?.share}>
+        {open && <View style={{ padding: 16 }}>
+          <CodeCheck key={open.name} label={`${open.name}’s pickup code`} code={open.code} confirmTitle={`Hand over ${open.share.split(' · ')[0]}`}
+            onConfirmed={() => { setDone(d => [...d, open.name]); setOpen(null); toast(`${open.name}’s share handed over. They have 48 hours to report a problem.`); }} />
+        </View>}
+      </Sheet>
+    </Card>
   );
 }

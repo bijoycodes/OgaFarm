@@ -38,6 +38,8 @@ export default function FarmerOrder() {
   const { toast } = useProto();
   const [code, setCode] = useState('');
   const [plate, setPlate] = useState(false);
+  const [job, setJob] = useState('');
+  const jobOk = job === D.jobCode, jobWrong = job.length === 4 && !jobOk;
   const [load, setLoad] = useState(false);
   const [photo, setPhoto] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -80,7 +82,7 @@ export default function FarmerOrder() {
               <View style={{ flex: 1 }}><T v="label">{p.name}</T><T v="xs" muted>20 kg × {naira(350)}</T></View>
               <T v="label">{naira(7000)}</T>
             </Row>
-            <Kv rows={[['Payment', 'Paid · confirmed by provider'], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(7000)], ['Payout', '24 h after pickup code, if no problem']]} />
+            <Kv rows={[['Payment', 'Paid · confirmed by provider'], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(7000)], ['Payout', '48 h after pickup code, if no problem']]} />
           </Card>
         </Rise>
         <Rise i={2}>
@@ -98,7 +100,7 @@ export default function FarmerOrder() {
   const handed = state === 'delivery · handed over';
   const steps: [string, string?][] = [['Paid', 'Today, 11:52 am'], ['Confirmed by you', '11:55 am'], ['Transporter assigned', '11:58 am'], ['Handed to the driver', handed ? '12:41 pm' : ''], ['Delivered to the buyer', '']];
   return (
-    <Screen footer={handed ? undefined : <Button title="Confirm handover" icon="check" disabled={!plate || !load} loading={busy} onPress={() => later(() => { setState('delivery · handed over'); toast('Handover confirmed'); })} />}>
+    <Screen footer={handed ? undefined : <Button title="Handed to driver" icon="check" disabled={!jobOk || !plate || !load} loading={busy} onPress={() => later(() => { setState('delivery · handed over'); toast('Handover confirmed with the driver’s job code'); })} />}>
       <Stack.Screen options={{ title: `Order ${D.id}` }} />
       <Rise style={{ gap: 6 }}>
         <T v="h2">{D.item}</T>
@@ -110,11 +112,16 @@ export default function FarmerOrder() {
         <Card>
           {handed ? <>
             <T v="h3">Handover done</T>
-            <Kv rows={[['Loaded', `${D.qty} · ${D.packing}`], ['Condition', 'Good'], ['Photo', photo ? 'Added by you' : 'Added by driver']]} />
+            <Kv rows={[['Loaded', `${D.qty} · ${D.packing}`], ['Condition', 'Good'], ['Driver', `${T_.person} · ${T_.plate} · job code checked`], ['Photo', photo ? 'Added by you' : 'Added by driver']]} />
           </> : <>
             <T v="h3">Hand over to the driver</T>
-            <T v="small" muted>Arrives around 12:30 pm. Tick both before you hand over.</T>
-            <Tick label={`The plate is ${T_.plate}`} on={plate} onPress={() => setPlate(v => !v)} />
+            <T v="small" muted>Arrives around 12:30 pm. Ask the driver for their job code, check who they are, then hand over.</T>
+            <Field label="Driver’s job code" required error={jobWrong ? 'That code doesn’t match this job. Don’t hand over.' : undefined} hint="The driver sees it on their job screen. Sample: 2468">
+              <TextInput value={job} onChangeText={t => setJob(t.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" maxLength={4} placeholder="• • • •" placeholderTextColor={c.muted} accessibilityLabel="Driver’s job code"
+                style={{ minHeight: 56, borderWidth: 1.5, borderRadius: radius.md, borderColor: jobWrong ? c.danger : jobOk ? c.primary : c.lineStrong, backgroundColor: c.card, textAlign: 'center', letterSpacing: 12, fontFamily: fonts.bodyHeavy, fontSize: size.x2, color: c.ink }} />
+            </Field>
+            {jobOk && <Alert tone="ok" icon="check" title={`Code matches: ${T_.person}, ${T_.name}`}>Check the face and the plate {T_.plate} ({T_.vehicle}) before you hand over.</Alert>}
+            <Tick label={`The driver is ${T_.person} and the plate is ${T_.plate}`} on={plate} onPress={() => setPlate(v => !v)} />
             <Tick label={`We counted the load together: ${D.qty}, ${D.packing}`} on={load} onPress={() => setLoad(v => !v)} />
             <Button title={photo ? 'Photo of the load added' : 'Add a photo of the load (optional)'} icon={photo ? 'check' : 'camera'} variant="secondary" small onPress={() => { setPhoto(true); toast('Photo added'); }} />
           </>}
@@ -136,7 +143,7 @@ export default function FarmerOrder() {
             <View style={{ flex: 1 }}><T v="label">{D.item}</T><T v="xs" muted>{D.qty} × {naira(D.unit)}</T></View>
             <T v="label">{naira(D.subtotal)}</T>
           </Row>
-          <Kv rows={[['Your sale', naira(D.subtotal)], ['Delivery (buyer pays the transporter)', naira(D.fee)], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(D.subtotal)], ['Payout', '24 h after the buyer’s code, if no problem']]} />
+          <Kv rows={[['Your sale', naira(D.subtotal)], ['Delivery (buyer pays the transporter)', naira(D.fee)], ['Gateway fee', 'Paid by the buyer'], ['You receive', naira(D.subtotal)], ['Payout', '48 h after the buyer’s code, if no problem']]} />
           <Row gap={6} style={{ alignItems: 'flex-start' }}><Icon name="info" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>The transporter sets the delivery price. You never set or pay it.</T></Row>
         </Card>
       </Rise>

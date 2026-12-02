@@ -19,7 +19,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-ACC-09 | Users sign in with email and password. Passwords: at least 8 characters with letters and numbers, stored only as a secure hash. After repeated wrong passwords, sign-in pauses briefly. *Keep me signed in* keeps a session on that device until the user signs out. Admin staff also need their authenticator code (2-step). |
 | BR-ACC-10 | Forgot password: a 6-digit code is emailed; the user enters it and sets a new password; all other sessions are signed out and the user is told by email. The reply never reveals whether an email is registered. |
 | BR-ACC-11 | Users must be **18 or older**. Sign-up needs an age confirmation and acceptance of the Terms and Privacy Policy (unticked by default); the accepted policy versions are recorded. Accounts found to belong to minors are restricted and investigated. |
-| BR-ACC-12 | Account deletion: available in app and web settings, on a public deletion page and through the privacy channel. Identity is verified first. Deletion cancels future renewals (no automatic refund). Open orders, disputes, payouts or fraud checks can delay it, and only the data needed for them is kept. The user gets a completion notice listing what was kept, why and for how long. |
+| BR-ACC-12 | Account deletion: available in app and web settings, on a public deletion page and by email to info@chatplianceconsultancy.com. Identity is verified first. The account is **switched off at once**; the user can cancel within **30 calendar days**. After 30 days, personal details are removed or irreversibly anonymised; records the law requires (orders, payments, invoices, 6 years) are kept under an anonymous ID. **No instant or hard delete** exists in the app, the API or the admin console: every deletion is a soft delete first, then the scheduled job, with legal holds and an audit record. Deletion cancels future renewals (no automatic refund). Open orders, disputes, payouts or fraud checks can delay it, and only the data needed for them is kept. The user gets a completion notice listing what was kept, why and for how long. |
 | BR-ACC-13 | Restrictions and suspensions: the user is told the reason and can appeal, unless telling them is illegal or would harm an investigation. Immediate restriction is allowed for fraud, user safety, food safety or security incidents. |
 
 ## BR-SUB — Subscriptions and entitlements
@@ -36,7 +36,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-SUB-08 | Renewal and expired prompts show only for paid roles. |
 | BR-SUB-09 | Plan-tier extras: Half-yearly and Annual get weekly reports. Annual also gets monthly summaries and record export. |
 | BR-SUB-10 | Automatic renewal (if offered, Q13) only with prior disclosure of amount, frequency and how to cancel, and the user's authorisation. Users can cancel future renewals at any time; paid access continues to `paid_until`. Failed payments: notify the user and retry only within the authorisation. |
-| BR-SUB-11 | Subscription refunds only for duplicate, unauthorised or wrong-amount payments, payment without activation, a material service failure, or where the law requires. Cancelling alone gives no refund. Acknowledge within 2 business days, decide within 10, start an approved refund within 5 business days, back to the original method. |
+| BR-SUB-11 | Refund requests within **7 calendar days** of a successful subscription payment are assessed for eligibility and approval; later requests don't qualify for discretionary refunds unless the law or the contract requires one. Exceptions at any time: duplicate payment, unauthorised or incorrect charge, payment collected without the subscription being activated. Cancelling stops future renewals but doesn't refund the current period. Otherwise, subscription refunds only for duplicate, unauthorised or wrong-amount payments, payment without activation, a material service failure, or where the law requires. Cancelling alone gives no refund. Acknowledge within 2 business days, decide within 10, start an approved refund within 5 business days, back to the original method. |
 
 ## BR-PAY — Payments
 
@@ -50,7 +50,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-PAY-06 | No payment secrets in clients, the repository or documents. |
 | BR-PAY-07 | Group members each pay their own share. The platform never asks one member to collect money for others. |
 | BR-PAY-08 | *(D26)* Marketplace payments (products, transport, group shares) go only through the gateway's marketplace split and settlement. OgaFarm never holds marketplace money in its own bank account and never presents itself as an escrow or payment provider. Subscription revenue is recorded separately. Marketplace payments stay switched off until the legal and regulatory check is done (Q18). |
-| BR-PAY-09 | *(D27)* A seller sees an order as ready to prepare only after verified payment. A payout becomes eligible when pickup or delivery is verified with the buyer's code **and 24 hours pass with no dispute**. Not confirming never holds a payout forever: an admin can confirm from evidence (proof of delivery, photos, messages). Transporter payouts follow the same rule for the delivery. |
+| BR-PAY-09 | *(D27)* A seller sees an order as ready to prepare only after verified payment. A payout becomes eligible when pickup or delivery is verified with the buyer's code **and 48 hours pass with no dispute**. Not confirming never holds a payout forever: an admin can confirm from evidence (proof of delivery, photos, messages). Transporter payouts follow the same rule for the delivery. |
 | BR-PAY-10 | *(D29)* Before any payment, show: seller or service provider, price, delivery (separate line), gateway fee, taxes, total, payment recipient, and cancellation and refund terms. The buyer pays the gateway fee on products and transport; the subscriber pays it on subscriptions. No commission (D15). |
 | BR-PAY-11 | Sellers and transporters see, before their first sale: payout eligibility, required verification, settlement currency, payout frequency, deductions (fees), chargeback duties and dispute holds. Each order shows the expected net payout and its payout status. |
 | BR-PAY-12 | A payout may be held only during a documented dispute, fraud investigation or regulatory review, only for the amount concerned and only as long as needed. |
@@ -87,7 +87,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-ORD-05 | RFQ states: `draft → open → quoted → accepted → ordered → closed`. Quotes have an expiry. Expired or withdrawn quotes cannot be accepted. |
 | BR-ORD-06 | Only eligible sellers (active, verified, matching category) can respond to an RFQ. |
 | BR-ORD-07 | Transport is always a separate line item and is never set by the farmer. |
-| BR-ORD-08 | Orders in inspection or dispute never auto-close. A problem must be reported within **24 hours** of verified pickup or delivery; after that, with no dispute, the order completes and becomes eligible for payout (BR-PAY-09). |
+| BR-ORD-08 | Orders in inspection or dispute never auto-close. A problem must be reported within **48 hours** of verified pickup or delivery; after that, with no dispute, the order completes and becomes eligible for payout (BR-PAY-09). |
 | BR-ORD-09 | International transport is paid only after the logistics provider confirms the shipment is eligible and gives the freight quote. |
 
 ## BR-GRP — Group buying
@@ -117,7 +117,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-TRN-03 | Assignment is blocked when the cargo exceeds the declared payload or bag capacity. |
 | BR-TRN-04 | Driver contact is shared with the ordering party only after assignment, using a number the driver agreed to share. |
 | BR-TRN-05 | States: `requested → quoted → assigned → pickup → in_transit → delivered`. Proof of delivery (receiver confirmation plus quantity and condition) is required for `delivered`. |
-| BR-TRN-06 | The transporter **cannot mark an order delivered without the buyer's unique PIN or OTP** (one per order, never reused). The buyer checks every item before giving it. If the code can't be given, the transporter asks for admin help instead. Pickup handover works the same way with the pickup code, including each member of a group order and supplier orders. |
+| BR-TRN-06 | The transporter **cannot mark an order delivered without the buyer's unique PIN or OTP** (one per order, never reused). The buyer checks every item before giving it. If the code can't be given, the transporter asks OgaFarm support instead. Pickup handover works the same way: the farmer or supplier enters the **driver's job code** and checks the driver's name and plate before handing goods to a transporter. In a group order **every member has their own code**; the farmer (pickup) or the transporter (one drop-off point) works through a list of member names and shares and enters each code. A member may send someone with their code. Farmers and drivers never see codes in advance. |
 
 ## BR-JOB — Jobs and consultants
 
@@ -136,7 +136,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 |---|---|
 | BR-REV-01 | Only participants in a `delivered` order may review, once per order per target. |
 | BR-REV-02 | Farmer/product and transporter/delivery ratings are separate. Farmers can review buyers. |
-| BR-REV-03 | Reviews are moderated before publishing. A review is never removed only for being negative. |
+| BR-REV-03 | Reviews are moderated before publishing. A review is never removed only for being negative. Admins can only **hide** a review or **redact** part of it, never edit its words or delete it, and only for a recorded reason: abusive, false, private information, discriminatory or no genuine transaction. The author is told and the action is audited. |
 | BR-REV-04 | An appeal never deletes a review automatically. Removal from public view happens only after an authorised decision. A restricted audit record is kept. |
 | BR-REV-05 | Show the average together with the review count, and flag small samples. |
 
@@ -166,7 +166,8 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-NOT-02 | Record consent: who, what, when, channel, source, the exact wording shown, the policy version and every withdrawal. |
 | BR-NOT-03 | Personal data is processed in line with the NDPA 2023, NDPC GAID 2025 and PIPEDA, with a documented lawful basis. Collect only what is needed. Never sell personal data. Retention follows BR-RET. |
 | BR-NOT-04 | AI answers are disclosed as AI, grounded in authorised records, and never perform actions without user confirmation. |
-| BR-NOT-05 | Private documents live in encrypted storage behind signed URLs. They are never public. |
+| BR-NOT-05 | Private documents (KYC) live in a private encrypted bucket, never on a public URL or web folder; noindex is not protection. Only authorised admins with MFA open them, through short-lived signed links, and every view is logged. |
+| BR-NOT-10 | Every endpoint is rate limited at the edge (Cloudflare) and on the server, per IP **and** per account: sign-in failures per account across all devices, password reset per email and per IP, registration and email codes per IP. Every form input is validated and sanitised on the server, output is escaped, and CSP and CSRF protection are on. |
 | BR-NOT-06 | Codes are sent by email only (6 digits, short expiry, limited attempts): once at sign-up to confirm the email address, and for password reset. They are not used at every sign-in. SMS is never used for verification. |
 | BR-NOT-07 | Non-essential cookies and tracking (functional, analytics, marketing) run only after consent. Web Cookie Settings and app Privacy Settings let users change it at any time. |
 | BR-NOT-08 | Privacy requests (access, correction, deletion, withdrawal, objection, restriction, portability, human review of automated decisions) are acknowledged within 5 business days and answered within 30 calendar days. |
@@ -183,7 +184,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | Financial and accounting records | 6 years after the financial year |
 | Chatbot conversations | 12 months after the last message |
 | Security logs | 12 months |
-| Backups | Rolling 90 days; deleted data restored from a backup is deleted again |
+| Backups | Rolling 90 days, encrypted, stored **off the production server** (different provider or region); deleted data restored from a backup is deleted again |
 | Marketing suppression list | As long as needed to stop unwanted messages |
 
 Data under a legal hold is kept until the hold ends, with restricted access.

@@ -69,7 +69,7 @@ export default function Plan() {
           {([['calendar', `Covers ${plan.per} from the day payment is confirmed. One payment, not monthly.`],
             ['clock', 'Renewal: manual by default. We remind you 7 days and 1 day before it ends. You can turn on auto-renew later in Subscription.'],
             ['close', 'Cancel future renewals any time in Subscription. You keep access until the end date.'],
-            ['coins', 'Cancelling alone gives no refund for time already paid. Duplicate, wrong or unauthorised charges are refunded.']] as const).map(([icon, t]) => (
+            ['coins', 'Refund requests within 7 days of payment are assessed. After that, only duplicate, unauthorised or wrong charges, or a plan that never started, are refunded. Cancelling doesn’t refund the current period.']] as const).map(([icon, t]) => (
             <Row key={t} gap={8} style={{ alignItems: 'flex-start' }}><Icon name={icon} size={15} color={c.ink2} /><T v="xs" style={{ flex: 1 }}>{t}</T></Row>
           ))}
           <TextLink title="Read the Billing and refund policy" onPress={() => nav.push('/legal', 'Billing')} />

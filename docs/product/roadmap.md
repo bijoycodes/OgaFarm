@@ -108,9 +108,9 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 |---|---|---|---|
 | I1-16 | Buy Now with atomic stock reservation and full fee disclosure | Concurrency test proves no overselling; reservations expire; re-confirm on price change; breakdown shows seller, product, delivery, gateway fee, total, recipient, refund terms; 100% upfront | BR-LST-06, BR-ORD-02, 03, BR-PAY-10, 13, U13, AT05 |
 | I1-17 | Order payment through the gateway split, order state machine | Webhook-only confirmation; marketplace split (no funds held by OgaFarm); subscription revenue separate; audited transitions | BR-ORD-01, BR-PAY-04, 08 |
-| I1-17a | Payout eligibility and seller payout view | Seller sees payment verified before preparing; payout eligible 24 h after code-verified pickup with no dispute; net payout and status per order; payout account and settlement terms | BR-PAY-09, 11, 12, BR-ORD-08 |
+| I1-17a | Payout eligibility and seller payout view | Seller sees payment verified before preparing; payout eligible 48 h after code-verified pickup with no dispute; net payout and status per order; payout account and settlement terms | BR-PAY-09, 11, 12, BR-ORD-08 |
 | I1-17b | Refund approval and tracking | Admin approves full or partial refund to the original method; buyer refund status; audit trail | BR-PAY-14 |
-| I1-18 | Farmer order management (pickup flow) | Confirm (only after verified payment) → preparing → ready for pickup → handed over with the buyer's pickup code; 24 h problem window | F08, BR-TRN-06 |
+| I1-18 | Farmer order management (pickup flow) | Confirm (only after verified payment) → preparing → ready for pickup → handed over with the buyer's pickup code; 48 h problem window | F08, BR-TRN-06 |
 | I1-18a | Account deletion, privacy settings, data requests, legal pages, suspension appeal | Deletion flow per BR-ACC-12 and BR-RET; cookie and privacy settings; download or correct data; appeal | F02 R7–R8, BR-ACC-12, 13, BR-NOT-07, 08 |
 | I1-19 | In-app notifications for orders and subscription | Inbox, unread count; events queued after commit | F16, BR-NOT-01 |
 | I1-20 | I1 end-to-end demo and mobile parity check | Scripted staging demo with seed data; acceptance results recorded in `docs/acceptance` | U01, U13, U14, R01, R10, R12, AT01, AT05, AT09 |
@@ -130,7 +130,7 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 | I2-E2 | Transport quotes, bids, acceptance and assignment with capacity guard | BR-TRN-01, 03, 04, BR-ORD-07, U12 |
 | I2-E3 | Delivery status timeline and proof of delivery; transporter can't mark delivered without the buyer's PIN/OTP | S10, BR-TRN-05, 06, AT08 |
 | I2-E6 | Transport payment through the gateway (buyer pays fee), transporter payout after verified completion; international freight paid only after eligibility and quote | D29, D31, BR-PAY-09, BR-ORD-09 |
-| I2-E4 | Delivery inspection and dispute cases (24 h window, payout hold, partial refunds) | F21, BR-ORD-08, BR-PAY-12, 14 |
+| I2-E4 | Delivery inspection and dispute cases (48 h window, payout hold, partial refunds) | F21, BR-ORD-08, BR-PAY-12, 14 |
 | I2-E5 | Verified reviews, moderation and appeals | F20, BR-REV-01…05 |
 
 ### I3 — Suppliers + B2B procurement
@@ -162,8 +162,8 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 |---|---|---|
 | I6-E1 | Live payment gateway (after the legal check), live email provider, push, opt-in WhatsApp and SMS alerts | F04, F16, BR-PAY-05, 08 |
 | I6-E5 | Retention jobs (ID documents 90 days, chat 12 months, logs 12 months, backups 90 days), deletion completion notices, cookie register | BR-RET, BR-NOT-07 |
-| I6-E2 | Security review, fraud tests, performance tests | PRD §7 |
-| I6-E3 | Production deploy, monitoring, backups and restore drill | AT10 |
+| I6-E2 | Security review, fraud tests, performance tests; Cloudflare edge (WAF, DDoS, Turnstile), rate-limit tests per IP and per account, XSS and CSRF checks, KYC storage review | PRD §7, D41, BR-NOT-05, 10 |
+| I6-E3 | Production deploy, monitoring, off-server encrypted backups and restore drill | AT10, BR-RET |
 | I6-E4 | Android/iOS build readiness, full UAT run, handover package | PRD §13 |
 
 ### I7+ — P1 backlog (one increment each, order agreed with the client)

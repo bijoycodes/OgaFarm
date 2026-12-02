@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Icon } from '@shared/ui/Icon';
 import { GROUPS, ORDERS, RESCUE, REPORTS, REVIEWS, STALE } from '../data';
 import { useAdmin } from '../state';
-import { Alert, AuditNote, Badge, Btn, Drawer, Kv, naira, PageHead, Search, Section, Seg, Status, Table, Who } from '../ui';
+import { Alert, AuditNote, Badge, Btn, Drawer, Field, Kv, naira, PageHead, Search, Section, Seg, Status, Table, Who } from '../ui';
 import { useStatuses } from './people';
 
 /* ---------- Listings and reports ---------- */
@@ -41,23 +41,38 @@ export function Listings() {
 }
 
 /* ---------- Reviews ---------- */
+const REVIEW_REASONS = ['Abusive or threatening', 'False or misleading claim', 'Private information', 'Discriminatory', 'No real order'];
 export function Reviews() {
-  const { id, go, confirm, toast } = useAdmin();
+  const { id, go, toast } = useAdmin();
   const [st, setSt] = useStatuses();
+  const [reason, setReason] = useState('');
+  const [shown, setShown] = useState<Record<string, string>>({});
   const r = REVIEWS.find(x => x.id === id);
+  const open = (k: string | null) => { setReason(''); go('reviews', k); };
+  const act = (kind: 'Hidden' | 'Redacted') => {
+    if (!r) return;
+    setSt(r.id, kind);
+    if (kind === 'Redacted' && r.redact) setShown(v => ({ ...v, [r.id]: r.text.replace(r.redact!, '[removed by OgaFarm: ' + reason.toLowerCase() + ']') }));
+    toast(`Review ${kind.toLowerCase()} · reason “${reason}” · the author is told and it is logged`);
+  };
   return <>
-    <PageHead title="Reviews" sub="Sellers can ask us to check a review. Only reviews tied to a real order are kept; abusive or fake reviews are removed." />
-    <Table head={['Review', 'From', 'About', 'Stars', 'When', 'Status']} onRow={k => go('reviews', k)}
+    <PageHead title="Reviews" sub="Sellers can ask us to check a review. Staff can only hide a review or redact part of it, never edit or delete it. A reason is always required." />
+    <Alert tone="info" icon="scales" title="Honest negative reviews stay">A low rating or a fair complaint about a real order is not a reason to hide anything. Only abusive, false, private, discriminatory content, or a review with no real order, is acted on.</Alert>
+    <Table head={['Review', 'From', 'About', 'Stars', 'When', 'Status']} onRow={k => open(k)}
       rows={REVIEWS.map(x => ({ key: x.id, cells: [x.id, x.who, x.about, '★'.repeat(x.stars), x.when, <Status s={st(x.id, x.status)} />] }))} />
-    <Drawer open={!!r} onClose={() => go('reviews')} title={`${r?.stars ?? ''}★ from ${r?.who ?? ''}`} sub={r ? `${r.id} · about ${r.about}` : ''} badge={r && <Status s={st(r.id, r.status)} />}
+    <Drawer open={!!r} onClose={() => open(null)} title={`${r?.stars ?? ''}★ from ${r?.who ?? ''}`} sub={r ? `${r.id} · about ${r.about}` : ''} badge={r && <Status s={st(r.id, r.status)} />}
       foot={r && st(r.id, r.status) === 'Under review' ? <>
-        <Btn variant="secondary" onClick={() => { setSt(r.id, 'Published'); toast('Review kept. Both sides told.'); }}>Keep</Btn>
-        <Btn variant="danger" onClick={() => confirm({ title: 'Remove this review?', danger: true, reason: true, ok: 'Remove review', onOk: () => { setSt(r.id, 'Removed'); toast('Review removed. The reviewer is told why.'); } })}>Remove</Btn>
+        <Btn variant="secondary" onClick={() => { setSt(r.id, 'Published'); toast('Review kept. Both sides told.'); }}>Keep as it is</Btn>
+        {r.redact && <Btn variant="secondary" icon="edit" disabled={!reason} onClick={() => act('Redacted')}>Redact part</Btn>}
+        <Btn variant="danger" icon="eyeOff" disabled={!reason} onClick={() => act('Hidden')}>Hide review</Btn>
       </> : undefined}>
       {r && <>
-        <Section title="Review"><p className="small">“{r.text}”</p><Kv rows={[['Linked order', r.order], ['Posted', r.when]]} /></Section>
+        <Section title="Review"><p className="small">“{shown[r.id] ?? r.text}”</p><Kv rows={[['Linked order', r.order], ['Posted', r.when]]} /></Section>
+        {r.redact && st(r.id, r.status) === 'Under review' && <Section title="Part to redact"><p className="small" style={{ background: 'var(--danger-bg)', color: 'var(--danger)', padding: '8px 10px', borderRadius: 6 }}>“{r.redact}”</p><p className="xs muted">The rest of the review stays visible, word for word.</p></Section>}
         {r.appeal && <Section title="Seller’s request"><p className="small">{r.appeal}</p></Section>}
         {r.order === 'None found' && <Alert tone="warn" icon="alert">No order between this buyer and seller. Reviews without an order break the review rules.</Alert>}
+        {st(r.id, r.status) === 'Under review' && <Field label="Reason (required, sent to the author and logged)"><select className="select" value={reason} onChange={e => setReason(e.target.value)}><option value="">Choose a reason</option>{REVIEW_REASONS.map(x => <option key={x}>{x}</option>)}</select></Field>}
+        <AuditNote>Staff can’t edit or delete reviews. Hide and redact are logged with your name, the reason and the time.</AuditNote>
       </>}
     </Drawer>
   </>;
@@ -87,7 +102,7 @@ export function Orders() {
         </Section>
         <Section title="People"><Kv rows={[['Buyer', o.buyer], ['Seller', o.seller], ['Transporter', o.transporter ?? '—'], ['How', o.how]]} /></Section>
         <Section title="Handover code">
-          <Kv rows={[['Code status', o.status === 'Collected' || o.status === 'Delivered' ? 'Entered, handover confirmed' : o.status === 'Code help' ? `${o.codeTries} wrong tries` : 'Not used yet'], ['Payout', o.status === 'Collected' || o.status === 'Delivered' ? 'Eligible 24 h after the code, if no problem' : 'Waits for the code']]} />
+          <Kv rows={[['Code status', o.status === 'Collected' || o.status === 'Delivered' ? 'Entered, handover confirmed' : o.status === 'Code help' ? `${o.codeTries} wrong tries` : 'Not used yet'], ['Payout', o.status === 'Collected' || o.status === 'Delivered' ? 'Eligible 48 h after the code, if no problem' : 'Waits for the code']]} />
           <p className="xs muted">Staff never see the buyer’s code. Support can only resend it to the buyer.</p>
         </Section>
       </>}

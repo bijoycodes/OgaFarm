@@ -1,5 +1,5 @@
 /* Money: disputes, refunds (admin-approved, full or partial, back to the original method), payouts
-   (eligible 24 h after the buyer's code), gateway payments and reconciliation, subscriptions. OgaFarm never holds
+   (eligible 48 h after the buyer's code), gateway payments and reconciliation, subscriptions. OgaFarm never holds
    marketplace money: the gateway's split feature pays sellers and transporters directly. */
 import { useState } from 'react';
 import { DISPUTES, PAYMENTS, PAYOUTS, PLANS, REFUNDS, SUBS } from '../data';
@@ -15,7 +15,7 @@ export function Disputes() {
   const d = DISPUTES.find(x => x.id === id);
   const open = (x: typeof DISPUTES[number]) => st(x.id, x.status) !== 'Resolved';
   return <>
-    <PageHead title="Disputes" sub="Buyers can report a problem within 24 hours of delivery or pickup. Only the amount in question is held from the payout, and only until a decision." />
+    <PageHead title="Disputes" sub="Buyers can report a problem within 48 hours of delivery or pickup. Only the amount in question is held from the payout, and only until a decision." />
     <Table head={['Case', 'Order', 'Issue', 'Buyer', 'Against', 'Held', 'Status']} onRow={k => go('disputes', k)} right={[5]}
       rows={DISPUTES.map(x => ({ key: x.id, cells: [<b>{x.id}</b>, x.order, x.issue, x.buyer, x.against, naira(open(x) ? x.hold : 0), <Status s={st(x.id, x.status)} />] }))} />
     <Drawer open={!!d} onClose={() => go('disputes')} title={d?.id ?? ''} sub={d ? `${d.issue} · order ${d.order}` : ''} badge={d && <Status s={st(d.id, d.status)} />}
@@ -72,9 +72,9 @@ export function Payouts() {
   const list = PAYOUTS.filter(p => tab === 'All' || s(p) === tab);
   const p = PAYOUTS.find(x => x.id === id);
   return <>
-    <PageHead title="Payouts" sub="Paid → delivered with the buyer’s code → 24 h hold → eligible → paid out. Sellers pay no gateway fee and no commission, so they receive the full order value." actions={<Btn variant="secondary" icon="download" onClick={() => toast('Settlement report downloaded')}>Settlement report</Btn>} />
+    <PageHead title="Payouts" sub="Paid → delivered with the buyer’s code → 48 h hold → eligible → paid out. Sellers pay no gateway fee and no commission, so they receive the full order value." actions={<Btn variant="secondary" icon="download" onClick={() => toast('Settlement report downloaded')}>Settlement report</Btn>} />
     <div className="g4">
-      <Stat icon="clock" tone="gold" label="In 24 h hold" value={naira(263000)} sub="2 payouts" />
+      <Stat icon="clock" tone="gold" label="In 48 h hold" value={naira(263000)} sub="2 payouts" />
       <Stat icon="check" label="Eligible today" value={naira(196000)} sub="4 pm run" />
       <Stat icon="prohibit" tone="red" label="On hold" value={naira(119400)} sub="2 disputes · 1 fraud check" />
       <Stat icon="wallet" label="Paid out (Nov)" value={naira(4810500)} sub="312 payouts" />
@@ -85,12 +85,12 @@ export function Payouts() {
     <Drawer open={!!p} onClose={() => go('payouts')} title={p ? `${naira(p.amount)} to ${p.payee}` : ''} sub={p ? `${p.id} · ${p.order}` : ''} badge={p && <Status s={s(p)} />}
       foot={p ? <>
         {s(p) === 'On hold' && <Btn onClick={() => confirm({ title: 'Release this payout?', reason: true, ok: 'Release', body: 'Only release when the dispute or check is closed.', onOk: () => { setSt(p.id, 'Eligible'); toast('Released into the next run'); } })}>Release</Btn>}
-        {(s(p) === 'Eligible' || s(p) === '24 h hold') && <Btn variant="danger" onClick={() => confirm({ title: 'Hold this payout?', danger: true, reason: true, ok: 'Hold payout', body: 'Hold only the amount and time needed for a dispute, fraud check or legal review.', onOk: () => { setSt(p.id, 'On hold'); toast('Payout held. The payee is told why.'); } })}>Hold</Btn>}
+        {(s(p) === 'Eligible' || s(p) === '48 h hold') && <Btn variant="danger" onClick={() => confirm({ title: 'Hold this payout?', danger: true, reason: true, ok: 'Hold payout', body: 'Hold only the amount and time needed for a dispute, fraud check or legal review.', onOk: () => { setSt(p.id, 'On hold'); toast('Payout held. The payee is told why.'); } })}>Hold</Btn>}
       </> : undefined}>
       {p && <>
         {p.note && <Alert tone="warn" icon="prohibit">{p.note}</Alert>}
         <Kv rows={[['Order value', naira(p.amount)], ['Gateway fee', 'Paid by the buyer'], ['OgaFarm commission', 'None'], ['Payee receives', naira(p.amount)], ['Account', p.account], ['Currency', 'NGN'], ['When', p.when]]} />
-        <Section title="Steps"><Kv rows={[['Paid by buyer', 'Confirmed by the gateway'], ['Handover', s(p) === 'Paid out' || p.status !== 'On hold' ? 'Buyer’s code entered' : 'Buyer’s code entered · then reported'], ['24 h window', s(p) === '24 h hold' ? 'Running' : 'Passed'], ['Settlement', s(p) === 'Paid out' ? 'Paid by the gateway' : 'Waiting']]} /></Section>
+        <Section title="Steps"><Kv rows={[['Paid by buyer', 'Confirmed by the gateway'], ['Handover', s(p) === 'Paid out' || p.status !== 'On hold' ? 'Buyer’s code entered' : 'Buyer’s code entered · then reported'], ['48 h window', s(p) === '48 h hold' ? 'Running' : 'Passed'], ['Settlement', s(p) === 'Paid out' ? 'Paid by the gateway' : 'Waiting']]} /></Section>
         <AuditNote>Holds and releases are logged and limited to the amount in question.</AuditNote>
       </>}
     </Drawer>

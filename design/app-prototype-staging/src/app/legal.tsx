@@ -23,7 +23,7 @@ export default function Legal() {
       <Rise style={{ gap: 4 }}><T v="h1">Policies</T><T v="small" muted>OgaFarm is owned and operated by Chatpliance Inc., Canada. Version 1.0.</T></Rise>
       <Rise i={1}>
         <ListCard>
-          {LEGAL.map((p, i) => <ListRow key={p.key} first={i === 0} icon={p.icon} title={p.title} sub={`Effective ${p.effective}`} onPress={() => setState(p.key)} />)}
+          {LEGAL.map((p, i) => <ListRow key={p.key} first={i === 0} icon={p.icon} title={p.title} sub={`Version 1.0 · Effective ${p.effective}`} onPress={() => setState(p.key)} />)}
         </ListCard>
       </Rise>
     </Screen>

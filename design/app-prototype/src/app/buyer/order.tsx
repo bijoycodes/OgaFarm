@@ -42,7 +42,7 @@ export default function Order() {
     <Screen>
       <Stack.Screen options={{ title: 'Order OGF-10421' }} />
       <Rise><Alert tone="ok" icon="check" title="Order confirmed">Okafor Family Farm has your 20 kg of tomatoes. We will tell you when it is ready.</Alert></Rise>
-      <Rise i={1}><CodeCard label="Your pickup code" code="4821" note="Check every item before you share the code. The farmer enters it to confirm pickup, and then you have 24 hours to report a problem." /></Rise>
+      <Rise i={1}><CodeCard label="Your pickup code" code="4821" note="Check every item before you share the code. The farmer enters it to confirm pickup, and then you have 48 hours to report a problem." /></Rise>
       <Rise i={2}>
         <Card>
           <T v="h3">Pickup details</T>
@@ -96,7 +96,7 @@ export default function Order() {
 
       <Rise i={5}><Card><T v="h3">Route · {D.distance}</T><Route from={`${D.farm} · ${D.pickup}`} to={D.dropFull} /></Card></Rise>
 
-      <Rise i={6}><Card><T v="h3">Payment</T><Kv rows={[['Produce', naira(D.subtotal)], ['Delivery', naira(D.fee)], ['Gateway fee', naira(gatewayFee(D.subtotal + D.fee))], ['Total paid', naira(D.subtotal + D.fee + gatewayFee(D.subtotal + D.fee))]]} /><T v="xs" muted>Paid through {PROVIDER}. The farm and the transporter are paid 24 hours after delivery if you report no problem.</T></Card></Rise>
+      <Rise i={6}><Card><T v="h3">Payment</T><Kv rows={[['Produce', naira(D.subtotal)], ['Delivery', naira(D.fee)], ['Gateway fee', naira(gatewayFee(D.subtotal + D.fee))], ['Total paid', naira(D.subtotal + D.fee + gatewayFee(D.subtotal + D.fee))]]} /><T v="xs" muted>Paid through {PROVIDER}. The farm and the transporter are paid 48 hours after delivery if you report no problem.</T></Card></Rise>
     </Screen>
   );
 }

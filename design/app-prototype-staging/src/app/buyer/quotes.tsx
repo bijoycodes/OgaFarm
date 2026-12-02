@@ -80,7 +80,7 @@ export default function Quotes() {
       <Rise i={4}>
         {rescue && <Alert tone="ok" icon="check" title="Rescue produce paid and held for you">Now choose a transporter. Delivery is paid separately, to the transporter.</Alert>}
         <PayBreakdown items={rescue ? [] : [[`${D.qty} × ${naira(D.unit)}`, D.subtotal]]} delivery={q.price} recipient={rescue ? `${q.t.name} (delivery)` : `${D.farm} (produce) and ${q.t.name} (delivery)`}
-          terms="Cancel free until the farm starts preparing. Each is paid 24 hours after you confirm delivery with your code, if you report no problem." />
+          terms="Cancel free until the farm starts preparing. Each is paid 48 hours after you confirm delivery with your code, if you report no problem." />
         <TextLink title="How we check transporters" onPress={() => toast('ID, utility bill and a vehicle check before the first job')} />
       </Rise>
     </Screen>

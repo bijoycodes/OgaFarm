@@ -146,7 +146,7 @@ const STATUS_TONE: Record<string, Tone> = {
   'Under review': 'warn', 'Resolved': 'ok', 'Waiting for reply': 'warn', 'Published': 'ok',
   'Low stock': 'warn', 'Out of stock': 'danger', 'Expected on date': 'info', 'Draft': 'neutral', 'Quoted': 'info', 'Accepted': 'ok',
   'Ordered': 'ok', 'Closed': 'neutral', 'Withdrawn': 'neutral', 'Not chosen': 'neutral', 'Funded': 'ok', 'Refunded': 'info', 'Submitted': 'info', 'Reviewed': 'info', 'Shortlisted': 'gold', 'Hired': 'ok', 'Not selected': 'neutral', 'Verified': 'ok', 'Needs updating': 'warn', 'Inactive': 'neutral', 'Paused': 'neutral', 'Completed': 'neutral', 'Sourcing': 'info', 'Fulfilment': 'info',
-  'Payment failed': 'danger', '24 h hold': 'warn', 'Eligible': 'ok', 'Paid out': 'neutral', 'Refund started': 'info', 'Requested': 'warn', 'Declined': 'neutral', 'Suspended': 'danger', 'Appeal sent': 'warn', 'Waiting': 'warn', 'Waiting for payment': 'warn', 'Paid · prepare order': 'ok'
+  'Payment failed': 'danger', '48 h hold': 'warn', 'Eligible': 'ok', 'Paid out': 'neutral', 'Refund started': 'info', 'Requested': 'warn', 'Declined': 'neutral', 'Suspended': 'danger', 'Appeal sent': 'warn', 'Waiting': 'warn', 'Waiting for payment': 'warn', 'Paid · prepare order': 'ok'
 };
 export const Status = ({ s }: { s: string }) => <Badge tone={STATUS_TONE[s] ?? 'neutral'}>{s}</Badge>;
 export const Verified = () => <Badge tone="ok" icon="shield">Verified</Badge>;

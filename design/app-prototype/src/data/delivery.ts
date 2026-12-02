@@ -25,7 +25,7 @@ export const DELIVERY = {
   id: 'OGF-10452', item: 'Fresh tomatoes (Roma)', qty: '60 kg', qtyN: 60, unit: 350, subtotal: 21000,
   farm: 'Okafor Family Farm', farmer: 'Emeka Okafor', pickup: 'Farm gate, Issele-Uku',
   buyer: 'Ngozi Eze', dropArea: 'Okpanam Road, Asaba', dropFull: '14 Okpanam Road, near Shoprite, Asaba',
-  distance: '38 km', fee: 6500, code: '7316', packing: '3 baskets'
+  distance: '38 km', fee: 6500, code: '7316', jobCode: '2468', packing: '3 baskets'
 };
 
 /** Buyer's orders. `state` = which demo state the order screen opens in. */

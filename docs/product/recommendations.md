@@ -178,7 +178,7 @@ Each recommendation has the same layout:
   - Every payment is recorded by the gateway and in OgaFarm, which makes disputes easier to settle.
 - **Trade-off:** refunds after the seller has been paid need the seller's cooperation or a dispute process (which is in I2).
 - **Your decision:** approve split payments, and tell us whether OgaFarm takes a commission on orders.
-- **Status (1 Dec 2026):** approved. Payments go through the gateway's marketplace split; OgaFarm holds no marketplace money; no commission (PRD D26, D30). Payouts release 24 h after verified delivery with no dispute (D27).
+- **Status (1 Dec 2026):** approved. Payments go through the gateway's marketplace split; OgaFarm holds no marketplace money; no commission (PRD D26, D30). Payouts release 48 h after verified delivery with no dispute (D27).
 
 ### 13. Full payment at checkout for the first release
 - **Today:** the prototype shows "50% deposit, balance after delivery".

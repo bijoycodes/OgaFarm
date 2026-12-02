@@ -16,7 +16,7 @@ import { Icon } from '@/ui/Icon';
 import { Alert, Badge, Button, Card, Field, Input, Kv, Rise, Row, Status, T, Timeline } from '@/ui/kit';
 import { Choice, Photo, Stepper, Who } from '@/ui/market';
 import { Screen } from '@/ui/screen';
-import { CodeCheck } from '@/components/policy';
+import { GroupPickupList } from '@/components/policy';
 import { Select } from '@/ui/select';
 
 export default function GroupRequest() {
@@ -35,10 +35,6 @@ export default function GroupRequest() {
   const ready = unit > 0 && unit <= R.usual && (where !== 'other' || !!other.trim());
   const point = where === 'farm' ? 'Farm gate, Issele-Uku' : where === 'other' ? other || 'Your suggested point' : R.proposed;
   const request = state === 'request', collection = state === 'collection';
-  const PICKUPS = [['Blessing Ikem', '2 shares', '5126'], ['Ada Nnaji', '1 share', '3390'], ['Kemi Ojo', '1 share', '7741'], ['Rita Okolie', '2 shares', '0458']] as const;
-  const [done, setDone] = useState<string[]>(['Rita Okolie']);
-  const [who, setWho] = useState<string>(PICKUPS[0][0]);
-  const pick = PICKUPS.find(p => p[0] === who) ?? PICKUPS[0];
 
   const footer = request ? <Row gap={10}>
       <Button title="Decline" variant="secondary" onPress={() => { toast('Request declined. The organiser is told.'); nav.replace('/farmer/home'); }} style={{ flex: 1 }} />
@@ -57,6 +53,7 @@ export default function GroupRequest() {
         <T v="small" muted>{R.members * R.perMember} {R.units} in total · collect {R.date}{request ? ` · join by ${R.deadline}` : ''}</T>
       </Rise>
 
+      {collection && <Rise i={1}><GroupPickupList who="farmer" /></Rise>}
       <Rise i={1}>
         <Card>
           <Who initials="AM" name={R.organiser} sub={R.organiserSub} verified />
@@ -97,7 +94,7 @@ export default function GroupRequest() {
           <Card>
             <Row between><T v="h3">Funding</T>{state === 'approved' && <Badge tone="warn" icon="clock">Closes {R.deadline}</Badge>}</Row>
             <FundBar paid={state === 'funded' || collection ? cap : 9} target={cap} />
-            <T v="xs" muted>{state === 'funded' || collection ? 'Every share is paid. Each share is paid out 24 hours after that member collects with their code.' : 'Members pay their own shares. If the group does not fill by the deadline, it is cancelled and everyone is refunded.'}</T>
+            <T v="xs" muted>{state === 'funded' || collection ? 'Every share is paid. Each share is paid out 48 hours after that member collects with their code.' : 'Members pay their own shares. If the group does not fill by the deadline, it is cancelled and everyone is refunded.'}</T>
           </Card>
         </Rise>
         <Rise i={3}>
@@ -110,16 +107,6 @@ export default function GroupRequest() {
           </Card>
         </Rise>
         {state === 'funded' && <Alert tone="ok" icon="check" title="Stock reserved">{cap * R.perMember} {R.units} are held for this group and no longer show as available.</Alert>}
-        {collection && <Rise i={4}>
-          <Card>
-            <T v="h3">Collection: check each member’s code</T>
-            <T v="small" muted>Hand over a share only when the member’s own pickup code matches. {done.length} of {PICKUPS.length} collected.</T>
-            <Field label="Member"><Select label="Member" options={PICKUPS.filter(p => !done.includes(p[0])).map(([n, sh]) => ({ value: n, sub: sh }))} value={who} onChange={setWho} /></Field>
-            {done.includes(pick[0]) ? <T v="small" muted>All members have collected.</T>
-              : <CodeCheck key={pick[0]} label={`${pick[0]}’s pickup code`} code={pick[2]} confirmTitle={`Hand over ${pick[1]}`} onConfirmed={() => { const left = PICKUPS.find(p => p[0] !== pick[0] && !done.includes(p[0])); setDone(d => [...d, pick[0]]); if (left) setWho(left[0]); toast(`${pick[0]} collected. They have 24 hours to report a problem.`); }} />}
-            {PICKUPS.map(([n, sh]) => <Row key={n} between><T v="small">{n} · {sh}</T><Status s={done.includes(n) ? 'Collected' : 'Waiting'} /></Row>)}
-          </Card>
-        </Rise>}
         <Rise i={4}>
           <Card>
             <T v="h3">Progress</T>

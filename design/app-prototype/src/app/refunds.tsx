@@ -33,7 +33,7 @@ export default function Refunds() {
         {[['Charged twice', 'The same payment went through more than once'], ['Wrong amount', 'More than the price shown'], ['I did not make this payment', 'Unauthorised charge'], ['Paid but not activated', 'Plan or order did not start']].map(([t, s]) => <Choice key={t} on={why === t} onPress={() => setWhy(t)} title={t} sub={s} />)}
       </Rise>
       <Rise i={2}><Field label="Details" hint="Payment reference, date, amount."><TextArea value={note} onChangeText={setNote} placeholder="e.g. OGF-SUB-88213 on 23 Nov" /></Field></Rise>
-      <Alert tone="info" icon="clock">We acknowledge in 2 business days and decide within 10. {REFUND_TIMING}</Alert>
+      <Alert tone="info" icon="clock">Subscription refund requests must be made within 7 calendar days of payment, except for duplicate, unauthorised or wrong charges, or a plan that never started. We acknowledge in 2 business days and decide within 10. {REFUND_TIMING}</Alert>
     </Screen>
   );
 

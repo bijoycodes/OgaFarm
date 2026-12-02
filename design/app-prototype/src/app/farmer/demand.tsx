@@ -1,6 +1,6 @@
 /* Farmer · Buyer demand: buying requests that match this farm's listings (F09 R3), with alert settings (R6: on/off, quiet hours).
    Only active, verified farmers can answer (BR-ORD-06). Buyer contact stays hidden until a quote is accepted.
-   States: default, empty, alerts off. */
+   Farmers can look for buyers in any of the 36 states or Abuja, then a town or area. States: default, empty, alerts off. */
 import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -12,6 +12,10 @@ import { Icon } from '@/ui/Icon';
 import { Alert, Badge, Card, Empty, Field, Rise, Row, Status, SwitchCard, T } from '@/ui/kit';
 import { Screen } from '@/ui/screen';
 import { Select } from '@/ui/select';
+import { ALL_STATES, ANY_AREA, stateOptions, townsFor } from '@/data/places';
+
+/** Sample: the state each request delivers to. */
+const STATE_OF: Record<string, string> = { Agbor: 'Delta', Asaba: 'Delta', Onitsha: 'Anambra' };
 
 const QUIET = ['Off', '9 pm – 6 am', '10 pm – 7 am', '8 pm – 8 am'];
 
@@ -21,6 +25,10 @@ export default function Demand() {
   const nav = useNav();
   const [alerts, setAlerts] = useState(state !== 'alerts off');
   const [quiet, setQuiet] = useState(QUIET[1]);
+  const [where, setWhere] = useState<string>(ALL_STATES);
+  const [town, setTown] = useState(ANY_AREA);
+  const town0 = (d: { dest: string }) => d.dest.split(' · ')[0];
+  const list = FARMER_DEMAND.filter(d => (where === ALL_STATES || STATE_OF[town0(d)] === where) && (town === ANY_AREA || town0(d) === town));
   const [key, setKey] = useState(state);
   if (key !== state) { setKey(state); setAlerts(state !== 'alerts off'); }
 
@@ -32,9 +40,18 @@ export default function Demand() {
         <T v="small" muted>Businesses looking for produce you sell. Send a quote; it becomes an order only if they accept.</T>
       </Rise>
 
+      <Rise i={1}>
+        <Card>
+          <Row gap={10} style={{ alignItems: 'flex-start' }}>
+            <View style={{ flex: 1 }}><Field label="Buyers in"><Select label="State" options={stateOptions} value={where} onChange={v => { setWhere(v); setTown(ANY_AREA); }} /></Field></View>
+            {where !== ALL_STATES && <View style={{ flex: 1 }}><Field label="Town or area"><Select label="Town or area" options={townsFor(where)} value={town} onChange={setTown} /></Field></View>}
+          </Row>
+        </Card>
+      </Rise>
+      {state !== 'empty' && !list.length && <Rise i={2}><Empty icon="search" title={`No requests in ${town === ANY_AREA ? where : town} right now`}>Try another state or all of Nigeria. You can also turn on alerts below.</Empty></Rise>}
       {state === 'empty' ? (
         <Rise i={1}><Empty icon="sparkle" title="No matching requests right now">When a buyer posts a request that fits your listings and area, it appears here. Confirming your stock weekly keeps you near the top.</Empty></Rise>
-      ) : FARMER_DEMAND.map((d, i) => (
+      ) : list.map((d, i) => (
         <Rise key={d.id} i={i + 1}>
           <Card onPress={() => nav.push('/farmer/demand-respond', d.state)}>
             <Row between>

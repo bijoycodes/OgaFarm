@@ -714,7 +714,7 @@
         "Refund webhook moves the order to refunded and releases stock where applicable",
         "Payment goes through the gateway's marketplace split; OgaFarm never holds marketplace money; subscription revenue is recorded separately",
         "Seller sees verified payment confirmation before preparing",
-        "Payout becomes eligible 24 hours after code-verified pickup or delivery with no dispute; admin can confirm from evidence; holds only during a documented dispute or fraud check",
+        "Payout becomes eligible 48 hours after code-verified pickup or delivery with no dispute; admin can confirm from evidence; holds only during a documented dispute or fraud check",
         "Seller sees net payout and payout status per order",
         "Refunds approved by admin, full or partial, to the original payment method, started within 5 business days, tracked for the buyer and audited"
       ],
@@ -747,7 +747,7 @@
         "Farmer sees incoming orders, confirms, marks preparing, ready for pickup, and handed over",
         "Buyer confirms collection; order becomes delivered",
         "Only the order's farmer and buyer can view it",
-        "Handover is confirmed with the buyer's pickup code; buyer has 24 hours to report a problem"
+        "Handover is confirmed with the buyer's pickup code; buyer has 48 hours to report a problem"
       ],
       "refs": [
         "F08",
@@ -909,7 +909,7 @@
         "admin"
       ],
       "acceptance": [
-        "Disputes must be raised within 24 hours of verified delivery; open disputes hold only that order's payout",
+        "Disputes must be raised within 48 hours of verified delivery; open disputes hold only that order's payout",
         "Admin decision: no refund, partial or full refund"
       ],
       "refs": [

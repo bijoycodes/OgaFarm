@@ -1,5 +1,7 @@
-/* Delete account (Deletion policy §4–9): what happens, open orders that must finish first, renewals cancelled with
-   no refund, what is kept and why, identity check, then the completion notice. States: warning, open orders, verify, done. */
+/* Delete account (Deletion policy §4–9, client reply 3): nothing is deleted instantly. A verified request switches the
+   account off at once; the user can cancel for 30 days; after that personal details are removed or anonymised and
+   orders, payments and invoices are kept for 6 years under an anonymous ID. Open orders must finish first.
+   States: warning, open orders, verify, scheduled, cancelled. */
 import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -12,7 +14,7 @@ import { Screen } from '@/ui/screen';
 
 export default function DeleteAccount() {
   const { c } = useTheme();
-  const [state, setState] = useScreenState('/delete-account', 'Delete account', ['warning', 'open orders', 'verify', 'done']);
+  const [state, setState] = useScreenState('/delete-account', 'Delete account', ['warning', 'open orders', 'verify', 'scheduled', 'cancelled']);
   const nav = useNav();
   const acct = useAccount();
   const [ok, setOk] = useState(false);
@@ -21,17 +23,29 @@ export default function DeleteAccount() {
   const [busy, setBusy] = useState(false);
   const blocked = state === 'open orders';
 
-  if (state === 'done') return (
-    <Screen footer={<Button title="Close" onPress={() => router.replace('/auth/welcome' as never)} />}>
-      <Stack.Screen options={{ title: 'Account deleted', headerBackVisible: false }} />
-      <Rise><Empty icon="check" tone="ok" title="Your account is being deleted">You are signed out. Your profile, listings and messages are removed within 30 days. We email you when it is complete.</Empty></Rise>
-      <Rise i={1}><Card tone="sunken"><T v="h3">What we keep, and why</T><Kv rows={[['Payment and tax records', '6 years · the law requires it'], ['Records of open disputes', 'Until resolved'], ['Marketing opt-out', 'So we never message you again'], ['Encrypted backups', 'Up to 90 days, then gone']]} /></Card></Rise>
+  if (state === 'cancelled') return (
+    <Screen footer={<Button title="Back to my account" onPress={() => nav.replace('/account')} />}>
+      <Stack.Screen options={{ title: 'Deletion cancelled', headerBackVisible: false }} />
+      <Rise><Empty icon="check" tone="ok" title="Your account is back on">Your storefront, listings and messages are as you left them. Renewals stay off until you turn them on again.</Empty></Rise>
+    </Screen>
+  );
+
+  if (state === 'scheduled') return (
+    <Screen footer={<>
+      <Button title="Cancel deletion and keep my account" onPress={() => { haptic.success(); setState('cancelled'); }} />
+      <Button title="Sign out" variant="ghost" onPress={() => router.replace('/auth/welcome' as never)} />
+    </>}>
+      <Stack.Screen options={{ title: 'Deletion requested', headerBackVisible: false }} />
+      <Rise><Empty icon="clock" tone="warn" title="Your account is switched off">Nobody can see your profile or listings now. You have 30 days to change your mind. On 1 Jan 2027 your personal details are removed or anonymised.</Empty></Rise>
+      <Rise i={1}><Card><Kv rows={[['Requested', 'Tue 2 Dec 2026'], ['You can cancel until', 'Wed 31 Dec 2026'], ['Personal details removed', 'Thu 1 Jan 2027'], ['Reference', 'DEL-0091']]} /></Card></Rise>
+      <Rise i={2}><Card tone="sunken"><T v="h3">What we keep, and why</T><Kv rows={[['Orders, payments and invoices', '6 years, under an anonymous ID · tax and accounting law'], ['Records of open disputes', 'Until resolved'], ['Marketing opt-out', 'So we never message you again'], ['Encrypted backups', 'Up to 90 days, then gone']]} /></Card></Rise>
+      <Rise i={3}><Alert tone="info" icon="mail">We email you now, and again when it is complete, listing what was kept and why. You can also ask about it at info@chatplianceconsultancy.com.</Alert></Rise>
     </Screen>
   );
 
   if (state === 'verify') return (
-    <Screen keyboard footer={<Button title="Delete my account" variant="danger" disabled={pw.length < 8 || code.length !== 6} loading={busy}
-      onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); setState('done'); }, 1100); }} />}>
+    <Screen keyboard footer={<Button title="Request deletion" variant="danger" disabled={pw.length < 8 || code.length !== 6} loading={busy}
+      onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); setState('scheduled'); }, 1100); }} />}>
       <Stack.Screen options={{ title: 'Confirm it is you' }} />
       <Rise style={{ gap: 4 }}><T v="h1">Confirm it is you</T><T v="small" muted>So no one else can delete your account.</T></Rise>
       <Rise i={1}>
@@ -43,15 +57,16 @@ export default function DeleteAccount() {
           <Row gap={8} wrap>{['1', '2', '3', '4', '5', '6'].map(d => <Button key={d} title={d} small variant="secondary" onPress={() => setCode(v => (v + d).slice(0, 6))} />)}<Button title="Clear" small variant="ghost" onPress={() => setCode('')} /></Row>
         </Card>
       </Rise>
-      <Alert tone="danger" icon="alert">This cannot be undone. You would need a new account and a new plan to sell again.</Alert>
+      <Alert tone="info" icon="clock">Your account is switched off as soon as you confirm. You can cancel within 30 days and everything comes back.</Alert>
     </Screen>
   );
 
   const ITEMS: [IconName, string, string][] = [
-    ['store', 'Your storefront and listings', 'Hidden now, deleted within 30 days.'],
+    ['store', 'Your storefront and listings', 'Hidden at once. You have 30 days to cancel and get them back.'],
+    ['user', 'Your personal details', 'Removed or anonymised after 30 days. Nothing is deleted instantly.'],
     ['calendar', 'Your subscription', 'Future renewals are cancelled. Time already paid is not refunded.'],
     ['wallet', 'Payouts on the way', 'Still paid to your account. Delete after they arrive if you can.'],
-    ['doc', 'What we must keep', 'Payment and tax records for 6 years. Anything linked to an open dispute until it is resolved.']
+    ['doc', 'What we must keep', 'Orders, payments and invoices for 6 years under an anonymous ID. Anything linked to an open dispute until it is resolved.']
   ];
   return (
     <Screen footer={blocked
@@ -71,7 +86,7 @@ export default function DeleteAccount() {
           ))}
         </Card>
       </Rise>
-      {!blocked && <Rise i={3}><CheckRow label="I understand my account and data will be deleted, and paid time is not refunded" on={ok} onChange={setOk} /></Rise>}
+      {!blocked && <Rise i={3}><CheckRow label="I understand my account is switched off now, my personal details are removed after 30 days, and paid time is not refunded" on={ok} onChange={setOk} /></Rise>}
       <Button title="Download my data first" variant="ghost" icon="upload" onPress={() => nav.push('/privacy', 'default')} />
     </Screen>
   );

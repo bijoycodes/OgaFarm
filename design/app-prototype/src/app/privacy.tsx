@@ -43,9 +43,9 @@ export default function Privacy() {
       <Rise i={3} style={{ gap: 8 }}>
         <T v="eyebrow">Close your account</T>
         <ListCard>
-          <ListRow first danger icon="close" title="Delete my account" sub="Permanently, after we check it is you" onPress={() => nav.push('/delete-account', 'warning')} />
+          <ListRow first danger icon="close" title="Delete my account" sub="Switched off at once · 30 days to cancel" onPress={() => nav.push('/delete-account', 'warning')} />
         </ListCard>
-        <T v="xs" muted>Privacy questions: the Chatpliance Inc. Privacy Office, through Help and support.</T>
+        <T v="xs" muted>Privacy questions and deletion requests can also go to info@chatplianceconsultancy.com.</T>
       </Rise>
     </Screen>
   );

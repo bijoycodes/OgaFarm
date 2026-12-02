@@ -52,8 +52,8 @@ export const STALE = [
 
 /* ---------- reviews ---------- */
 export const REVIEWS = [
-  { id: 'RV-410', who: 'Chuka Obi', about: 'Okafor Family Farm', stars: 1, text: 'Terrible farm, never buy from them. They are thieves.', when: '17 Nov', status: 'Under review', appeal: 'Farmer asked us to check: the buyer never ordered from this farm.', order: 'None found' },
-  { id: 'RV-407', who: 'Mama Put Kitchen', about: 'Ike Haulage', stars: 2, text: 'Driver came 2 hours late and was rude.', when: '25 Nov', status: 'Under review', appeal: 'Transporter says traffic on the Niger Bridge; asks to remove "rude".', order: 'OGF-10409' },
+  { id: 'RV-410', who: 'Chuka Obi', about: 'Okafor Family Farm', stars: 1, text: 'Terrible farm, never buy from them. They are thieves.', redact: 'They are thieves.', when: '17 Nov', status: 'Under review', appeal: 'Farmer asked us to check: the buyer never ordered from this farm.', order: 'None found' },
+  { id: 'RV-407', who: 'Mama Put Kitchen', about: 'Ike Haulage', stars: 2, text: 'Driver came 2 hours late and was rude. His number is 0803 111 0000, call him and complain.', redact: 'His number is 0803 111 0000, call him and complain.', when: '25 Nov', status: 'Under review', appeal: 'Transporter says traffic on the Niger Bridge; asks to remove "rude".', order: 'OGF-10409' },
   { id: 'RV-402', who: 'Ngozi Eze', about: 'Okafor Family Farm', stars: 5, text: 'Very fresh tomatoes, well packed.', when: '24 Nov', status: 'Published', order: 'OGF-10421' }
 ];
 
@@ -95,11 +95,11 @@ export const REFUNDS: Refund[] = [
 /* ---------- payouts ---------- */
 export interface Payout { id: string; payee: string; type: string; order: string; amount: number; status: string; when: string; account: string; note?: string }
 export const PAYOUTS: Payout[] = [
-  { id: 'PO-7741', payee: 'Okafor Family Farm', type: 'Farmer', order: 'OGF-10409', amount: 18000, status: '24 h hold', when: 'Eligible tomorrow 8:30 am', account: 'GTBank ••4471' },
+  { id: 'PO-7741', payee: 'Okafor Family Farm', type: 'Farmer', order: 'OGF-10409', amount: 18000, status: '48 h hold', when: 'Eligible Thu 8:30 am', account: 'GTBank ••4471' },
   { id: 'PO-7738', payee: 'GreenGrow Agro Inputs', type: 'Supplier', order: 'SUP-2218', amount: 196000, status: 'Eligible', when: 'In today’s 4 pm run', account: 'Access ••0932' },
   { id: 'PO-7735', payee: 'Ughelli Fish Farm', type: 'Farmer', order: 'OGF-10288', amount: 22400, status: 'On hold', when: 'Dispute DSP-2024', account: 'Zenith ••7720', note: 'Held while the dispute is open' },
   { id: 'PO-7734', payee: 'Agbor Cold Van', type: 'Transporter', order: 'OGF-10288', amount: 9000, status: 'On hold', when: 'Dispute DSP-2024', account: 'Opay ••5501', note: 'Held while the dispute is open' },
-  { id: 'PO-7729', payee: 'GreenGrow Agro Inputs', type: 'Supplier', order: 'SUP-2231', amount: 245000, status: '24 h hold', when: 'Eligible today 4 pm', account: 'Access ••0932' },
+  { id: 'PO-7729', payee: 'GreenGrow Agro Inputs', type: 'Supplier', order: 'SUP-2231', amount: 245000, status: '48 h hold', when: 'Eligible tomorrow 4 pm', account: 'Access ••0932' },
   { id: 'PO-7720', payee: 'Bayo Agrochem', type: 'Supplier', order: 'SUP-2170', amount: 88000, status: 'On hold', when: 'Fraud check FRD-12', account: 'UBA ••3310', note: 'Account suspended: safety case SAF-0217' },
   { id: 'PO-7712', payee: 'Okafor Family Farm', type: 'Farmer', order: 'OGF-10377', amount: 18000, status: 'Paid out', when: '22 Nov', account: 'GTBank ••4471' },
   { id: 'PO-7706', payee: 'Tega Express', type: 'Transporter', order: 'OGF-10301', amount: 7500, status: 'Paid out', when: '21 Nov', account: 'Opay ••2210' }
@@ -167,12 +167,20 @@ export const APPEALS = [
 ];
 
 /* ---------- privacy and deletion ---------- */
-export const PRIVACY = [
+export interface PrivacyCase { id: string; who: string; kind: string; asked: string; due: string; status: string; identity: string; blockers?: string; off?: string; cancelUntil?: string; anonymiseOn?: string; daysLeft?: number; hold?: string; trail?: [string, string][] }
+export const PRIVACY: PrivacyCase[] = [
   { id: 'PRV-0412', who: 'Ngozi Eze', kind: 'Download my data', asked: 'Today, 9:00 am', due: 'Reply by 8 Dec · complete by 31 Dec', status: 'New', identity: 'Not checked' },
-  { id: 'DEL-0088', who: 'Musa Danjuma', kind: 'Delete account', asked: 'Yesterday', due: 'Delete by 30 Dec', status: 'In progress', identity: 'Confirmed by SMS code', blockers: 'None' },
-  { id: 'DEL-0087', who: 'Emeka Okafor', kind: 'Delete account', asked: '29 Nov', due: 'On hold', status: 'In progress', identity: 'Confirmed', blockers: '2 open orders (OGF-10452, OGF-10288 dispute)' },
+  { id: 'DEL-0091', who: 'Musa Danjuma', kind: 'Delete account', asked: 'Today, 8:15 am', due: 'Anonymise on 1 Jan 2027', status: 'Switched off', identity: 'Confirmed by SMS code', blockers: 'None',
+    off: '2 Dec 2026, 8:15 am', cancelUntil: '31 Dec 2026', anonymiseOn: '1 Jan 2027', daysLeft: 30,
+    trail: [['2 Dec, 8:15 am', 'User asked to delete the account in the app'], ['2 Dec, 8:16 am', 'Identity confirmed by SMS code'], ['2 Dec, 8:16 am', 'Account switched off · listings hidden · renewals cancelled'], ['2 Dec, 8:16 am', 'Email sent: 30 days to cancel, what is kept and why']] },
+  { id: 'DEL-0087', who: 'Emeka Okafor', kind: 'Delete account', asked: '29 Nov', due: 'Paused by a legal hold', status: 'On legal hold', identity: 'Confirmed', blockers: '2 open orders (OGF-10452, OGF-10288 dispute)',
+    off: '29 Nov 2026', cancelUntil: '29 Dec 2026', anonymiseOn: 'After the hold ends', daysLeft: 27, hold: 'Open dispute DSP-2024 and order OGF-10452 · added by Zainab Musa, 29 Nov',
+    trail: [['29 Nov, 4:02 pm', 'User asked to delete the account'], ['29 Nov, 4:03 pm', 'Account switched off'], ['29 Nov, 4:20 pm', 'Legal hold added by Zainab Musa: open dispute and order']] },
   { id: 'PRV-0405', who: 'FreshMart Foods', kind: 'Fix my details', asked: '27 Nov', due: 'Reply by 4 Dec', status: 'New', identity: 'Confirmed' },
-  { id: 'DEL-0081', who: 'Oghara Greens', kind: 'Delete account', asked: '20 Nov', due: 'Completed 25 Nov', status: 'Done', identity: 'Confirmed', blockers: 'None' }
+  { id: 'DEL-0084', who: 'Kemi Ojo', kind: 'Delete account', asked: '22 Nov', due: 'Cancelled by the user on 25 Nov', status: 'Cancelled by user', identity: 'Confirmed', blockers: 'None',
+    trail: [['22 Nov', 'Account switched off'], ['25 Nov', 'User cancelled the deletion · account back on']] },
+  { id: 'DEL-0071', who: 'Oghara Greens', kind: 'Delete account', asked: '20 Oct', due: 'Anonymised 19 Nov', status: 'Anonymised', identity: 'Confirmed', blockers: 'None',
+    trail: [['20 Oct', 'Account switched off'], ['19 Nov', 'Personal details anonymised automatically after 30 days · ID A-7F3K21'], ['19 Nov', 'Completion email sent: orders, payments and invoices kept 6 years under the anonymous ID']] }
 ];
 
 /* ---------- notifications ---------- */
@@ -192,5 +200,5 @@ export const AUDIT: [string, string, string, string, string][] = [
   ['Today, 9:02 am', 'Tunde Adeyemi', 'Settings', 'Changed 6-month plan price ₦54,000 → ₦45,000', '102.89.14.1'],
   ['Yesterday, 5:10 pm', 'Kelechi Obi', 'Refunds', 'Approved RF-1090 partial refund ₦4,500', '102.89.14.9'],
   ['Yesterday, 4:12 pm', 'Ifeoma Nnaji', 'Users', 'Suspended Bayo Agrochem · reason sent to user', '102.89.14.5'],
-  ['Yesterday, 2:30 pm', 'Zainab Musa', 'Privacy', 'Confirmed identity for DEL-0088', '102.89.14.3']
+  ['Yesterday, 2:30 pm', 'Zainab Musa', 'Privacy', 'Confirmed identity for DEL-0091', '102.89.14.3']
 ];

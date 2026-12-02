@@ -67,7 +67,7 @@ export default function SupplierQuote() {
       {declined && <Rise i={1}><Alert tone="info" icon="close" title="You declined this quote">GreenGrow was told. You were not charged.</Alert></Rise>}
       {paid && <>
         <Rise i={1}><Alert tone="ok" icon="check" title={`Paid · order ${Q.order} created`}>GreenGrow can now prepare your order. It was told only after your payment was confirmed.</Alert></Rise>
-        <Rise i={2}><CodeCard label={pickup ? 'Your pickup code' : 'Your delivery code'} code={Q.code} note="Check every bag before you share the code. The order is complete only when the code is entered, then you have 24 hours to report a problem." /></Rise>
+        <Rise i={2}><CodeCard label={pickup ? 'Your pickup code' : 'Your delivery code'} code={Q.code} note="Check every bag before you share the code. The order is complete only when the code is entered, then you have 48 hours to report a problem." /></Rise>
       </>}
 
       {state !== 'waiting' && <Rise i={3}>
@@ -86,7 +86,7 @@ export default function SupplierQuote() {
 
       {(quoted || paid) && <Rise i={5}>
         <PayBreakdown title={paid ? 'What you paid' : 'Summary'} items={[[`${Q.qty} bags × ${naira(Q.unitPrice)}`, goods]]} delivery={pickup ? 'pickup' : Q.delivery} recipient={SUPPLIER.name}
-          terms="Full payment up front. Cancel free until GreenGrow starts preparing. Wrong or damaged bags: report within 24 hours of delivery." />
+          terms="Full payment up front. Cancel free until GreenGrow starts preparing. Wrong or damaged bags: report within 48 hours of delivery." />
       </Rise>}
 
       <Rise i={6}><Card><T v="h3">Progress</T><Timeline steps={steps} done={state === 'waiting' ? 1 : paid ? 3 : 2} /></Card></Rise>

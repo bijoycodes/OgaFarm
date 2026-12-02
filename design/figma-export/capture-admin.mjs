@@ -30,7 +30,7 @@ const STATES = {
   verification: [S('Waiting', '#/verification'), S('Needs info', '#/verification', { click: ['Needs info'] }), S('Review', '#/verification/VER-3311'), S('Reject dialog', '#/verification/VER-3311', { click: ['Reject'] })],
   appeals: [S('List', '#/appeals'), S('Appeal', '#/appeals/APL-0041')],
   listings: [S('Open reports', '#/listings'), S('Stale stock', '#/listings', { click: ['Stale stock'] }), S('Report', '#/listings/REP-882'), S('Remove dialog', '#/listings/REP-876', { click: ['Remove'] })],
-  reviews: [S('List', '#/reviews'), S('Review check', '#/reviews/RV-410')],
+  reviews: [S('List', '#/reviews'), S('Review check', '#/reviews/RV-410'), S('Redact part', '#/reviews/RV-407')],
   orders: [S('List', '#/orders'), S('Order', '#/orders/OGF-10452')],
   deliveries: [S('List', '#/deliveries'), S('Code help', '#/deliveries/OGF-10448')],
   groups: [S('Groups', '#/groups'), S('Rescue deals', '#/groups', { click: ['Rescue deals'] })],
@@ -40,7 +40,7 @@ const STATES = {
   payments: [S('All', '#/payments'), S('Mismatch', '#/payments/PAY-55098')],
   subscriptions: [S('All', '#/subscriptions')],
   directory: [S('Jobs', '#/directory'), S('Consultants', '#/directory', { click: ['Consultants'] }), S('Markets', '#/directory', { click: ['Markets'] })],
-  privacy: [S('List', '#/privacy'), S('Deletion blocked', '#/privacy/DEL-0087'), S('Download request', '#/privacy/PRV-0412')],
+  privacy: [S('List', '#/privacy'), S('Deletion, 30-day timer', '#/privacy/DEL-0091'), S('Legal hold', '#/privacy/DEL-0087'), S('Anonymised', '#/privacy/DEL-0071'), S('Download request', '#/privacy/PRV-0412')],
   messages: [S('Default', '#/messages')],
   audit: [S('Super admin', '#/audit'), S('Own actions only', '#/audit', { role: 'finance' })],
   settings: [S('Plans and fees', '#/settings'), S('Policies', '#/settings', { click: ['Policies'] }), S('Staff', '#/settings', { click: ['Staff'] }), S('Rules', '#/settings', { click: ['Rules'] })]

@@ -10,7 +10,9 @@ import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, radius, size, space } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
-import { Button, Chip, IconButton, Press, Row, SwitchCard, T } from '@/ui/kit';
+import { Button, Chip, Field, IconButton, Press, Row, SwitchCard, T } from '@/ui/kit';
+import { Select } from '@/ui/select';
+import { ALL_STATES, ANY_AREA, stateOptions, townsFor } from '@/data/places';
 
 function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
@@ -85,7 +87,12 @@ export default function FiltersSheet() {
           </View>
         </Section>
 
-        <Section title="Distance from Asaba"><Segmented items={RADIUS} value={f.radius} onChange={radius => setFilters({ radius })} label="Distance" /></Section>
+        <Section title="Location" note="36 states and Abuja">
+          <Field label="State"><Select label="State" options={stateOptions} value={f.state} onChange={st => setFilters({ state: st, area: st === 'Delta' ? 'Asaba' : ANY_AREA })} /></Field>
+          {f.state !== ALL_STATES && <Field label="Town or area"><Select label="Town or area" options={townsFor(f.state)} value={f.area} onChange={area => setFilters({ area })} /></Field>}
+        </Section>
+
+        {f.state !== ALL_STATES && f.area !== ANY_AREA && <Section title={`Distance from ${f.area}`}><Segmented items={RADIUS} value={f.radius} onChange={radius => setFilters({ radius })} label="Distance" /></Section>}
 
         <Section title="Price per unit">
           <Row gap={10} style={{ alignItems: 'flex-end' }}>

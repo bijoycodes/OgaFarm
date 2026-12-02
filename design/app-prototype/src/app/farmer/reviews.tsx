@@ -33,7 +33,7 @@ export default function Reviews() {
           </Card>
         </Rise>
       ))}
-      <T v="xs" muted center>A review is never removed just because it is negative. You can ask us to check a review that breaks the rules.</T>
+      <T v="xs" muted center>Honest negative reviews always stay. You can ask us to check a review that breaks the rules: we can only hide it or redact the part that breaks them, never edit it.</T>
     </Screen>
   );
 }
