@@ -51,7 +51,7 @@ export default function DeleteAccount() {
       <Rise i={1}>
         <Card>
           <Field label="Password" required><PasswordInput value={pw} onChangeText={setPw} /></Field>
-          <Field label={`Code sent to ${acct.key === 'emeka' ? '+234 803 ••• 4567' : '+234 806 ••• 0142'}`} required hint="Sample: any 6 digits.">
+          <Field label={`Code sent to ${acct.key === 'emeka' ? 'em•••@example.com' : 'ng•••@example.com'}`} required hint="Sample: any 6 digits.">
             <View><CodeBoxes value={code} /></View>
           </Field>
           <Row gap={8} wrap>{['1', '2', '3', '4', '5', '6'].map(d => <Button key={d} title={d} small variant="secondary" onPress={() => setCode(v => (v + d).slice(0, 6))} />)}<Button title="Clear" small variant="ghost" onPress={() => setCode('')} /></Row>

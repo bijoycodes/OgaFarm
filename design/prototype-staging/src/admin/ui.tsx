@@ -23,7 +23,7 @@ const TONE: Record<string, string> = {
   // groups, community
   'Funded': 'ok', 'Filling': 'info', 'Fulfilment': 'info', 'Waiting for farmer': 'warn', 'Sold out': 'neutral', 'Live': 'ok', 'Flagged': 'danger', 'Closed': 'neutral',
   // compliance
-  'New': 'wheat', 'In progress': 'info', 'Switched off': 'warn', 'On legal hold': 'danger', 'Cancelled by user': 'neutral', 'Anonymised': 'ok', 'Redacted': 'info', 'Done': 'ok', 'Sent': 'ok', 'Scheduled': 'info', 'Draft': 'neutral', 'Appeal sent': 'warn', 'Upheld': 'neutral', 'Overturned': 'ok'
+  'New': 'wheat', 'In progress': 'info', 'Switched off': 'warn', 'On legal hold': 'danger', 'Cancelled by user': 'neutral', 'Anonymised': 'ok', 'Redacted': 'info', '48 h pause': 'warn', 'Frozen by user': 'danger', 'Review first payout': 'wheat', 'Blocked: name mismatch': 'danger', 'Done': 'ok', 'Sent': 'ok', 'Scheduled': 'info', 'Draft': 'neutral', 'Appeal sent': 'warn', 'Upheld': 'neutral', 'Overturned': 'ok'
 };
 export const Status = ({ s }: { s: string }) => <span className={`badge b-${TONE[s] ?? 'neutral'}`}>{s}</span>;
 export const Badge = ({ tone = 'neutral', icon, children }: { tone?: 'ok' | 'warn' | 'danger' | 'info' | 'neutral' | 'wheat'; icon?: string; children: ReactNode }) =>

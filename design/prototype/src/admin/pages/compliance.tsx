@@ -38,7 +38,7 @@ export function Privacy() {
     <Section title="Retention"><Kv rows={[['Closed account, personal details', 'Removed or anonymised 30 days after a verified request'], ['Orders, payments, invoices', '6 years, under an anonymous ID (law)'], ['Raw ID documents', '90 days after verification'], ['Chatbot conversations, security logs', '12 months'], ['Backups', 'Up to 90 days, rolling, kept off the main server']]} /></Section>
     <Drawer open={!!r} onClose={() => go('privacy')} title={r ? `${r.kind} · ${r.who}` : ''} sub={r ? `${r.id} · asked ${r.asked}` : ''} badge={r && <Status s={st(r.id, r.status)} />}
       foot={r && !['Done', 'Anonymised', 'Cancelled by user'].includes(st(r.id, r.status)) ? <>
-        {r.identity === 'Not checked' && <Btn variant="secondary" onClick={() => toast('Identity check sent: code to the phone on the account')}>Check identity</Btn>}
+        {r.identity === 'Not checked' && <Btn variant="secondary" onClick={() => toast('Identity check sent: code to the email on the account')}>Check identity</Btn>}
         {del
           ? (st(r.id, r.status) === 'On legal hold'
             ? <Btn variant="secondary" onClick={() => confirm({ title: 'Release the legal hold?', reason: true, ok: 'Release hold', body: 'Only when the dispute, order or investigation is closed. The 30-day timer then continues.', onOk: () => { setSt(r.id, 'Switched off'); toast('Hold released. Timer continues.'); } })}>Release legal hold</Btn>

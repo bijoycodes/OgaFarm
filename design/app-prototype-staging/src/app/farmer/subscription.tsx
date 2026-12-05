@@ -51,7 +51,7 @@ export default function Subscription() {
           onText={`Renews on ${until} for ${naira(price + fee)} (plan + gateway fee), every 12 months, on card ending 4417.`}
           offText={`Manual renewal. Your plan ends on ${until} unless you pay again.`} />
         <Card tone="sunken">
-          {([['bell', 'We remind you 7 days and 1 day before the end date, by app notification, SMS and email.'],
+          {([['bell', 'We remind you 7 days and 1 day before the end date, by app notification and email.'],
             ['close', 'Turn auto-renew off any time. You keep access until the end date and are not charged again.'],
             ['coins', 'Refund requests within 7 days of payment are assessed. After that, only duplicate, unauthorised or wrong charges, or a plan that never started, are refunded. Cancelling doesn’t refund the current period.'],
             ['alert', 'If a renewal fails, you get 7 days of grace before your storefront is hidden.']] as const).map(([icon, t]) => (

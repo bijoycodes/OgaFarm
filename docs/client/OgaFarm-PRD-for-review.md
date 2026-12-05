@@ -91,6 +91,7 @@ Please check these carefully. They shape how the whole system works.
 | 3.30 | **Driver pickup code:** the farmer enters the driver's job code and checks the name and plate before handing over goods |
 | 3.31 | **Reviews:** admin can only hide or blank out part of a review, with a reason, never edit or delete it. Honest negative reviews stay |
 | 3.32 | **Security:** Cloudflare in front of the app, rate limits per IP and per account, encrypted backups off the main server, form input cleaned against XSS, ID documents in private storage only |
+| 3.33 | **Payout account protection:** changing the bank account needs the password and a code sent to the email (not SMS), the account name must match the seller's verified name, payouts pause for 48 hours, and the seller gets an alert with a "This wasn't me" button that freezes everything. One change per 30 days, and admin checks risky first payouts |
 
 **Still waiting for your answer**
 - **Payment gateway:** you named Stripe and Flutterwave. Stripe doesn't open accounts for Nigerian businesses or pay out in naira to Nigerian banks. We suggest **Paystack** (owned by Stripe) or **Flutterwave**, both of which support marketplace splits. Which one?
@@ -102,6 +103,7 @@ Please check these carefully. They shape how the whole system works.
 - **Payment legal check:** who reviews the marketplace payment setup, and when?
 - **Company name:** your message says "Chatpliance Consultancy Inc", but the policies say "Chatpliance Inc.". Which exact name should every page use?
 - **Team members:** paid sellers giving staff their own login (their own password, limited access, no payouts or billing). Is this in scope, and should there be a staff limit per plan?
+- **Payout engine and Flutterwave:** the release rules you found match ours (payment verified, delivery done, code checked, 48 hours, no dispute). But if OgaFarm keeps the money in its own Flutterwave balance and transfers it later, that is holding sellers' money, which your Marketplace policy says needs the legal check first. Can Flutterwave hold and release the seller's share itself?
 - **Billing policy:** please add the 7-day refund window to the policy document too, so the app and the policy match.
 - **New requests from 24 Nov and 1 Dec:** AI chat with memory, Ask OgaFarm, AI insights, more languages, the export and cost calculators, partner rewards, and international shipping with an import check. These need a scope and budget decision before we design them. Which are in the current quote, and which are a change request?
 - **Languages:** we agreed English only at launch. You now list Hausa, Yorùbá, Igbo, Chinese and French. Which ones, and when?

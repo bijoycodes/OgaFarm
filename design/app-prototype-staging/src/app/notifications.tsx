@@ -1,4 +1,4 @@
-/* Notification settings (F16 R1–R2): which topics, on which channels (in-app always; push, email, SMS and WhatsApp
+/* Notification settings (F16 R1–R2): which topics, on which channels (in-app always; push, email and WhatsApp; no SMS
    need opt-in), quiet hours, and marketing kept separate from transactional messages. States: default. */
 import { useState } from 'react';
 import { Text, View } from 'react-native';
@@ -11,7 +11,7 @@ import { Alert, Button, Card, Divider, Field, Press, Rise, Row, SwitchCard, T } 
 import { Screen } from '@/ui/screen';
 import { Select } from '@/ui/select';
 
-const CHANNELS = ['In-app', 'Push', 'Email', 'SMS', 'WhatsApp'] as const;
+const CHANNELS = ['In-app', 'Push', 'Email', 'WhatsApp'] as const;
 const TOPICS: [string, IconName, string][] = [
   ['Orders and payments', 'receipt', 'New orders, payment confirmed, pickup codes'],
   ['Quotes and requests', 'doc', 'Quotes received, matching buying requests'],
@@ -37,7 +37,7 @@ export default function Notifications() {
   const { toast } = useProto();
   const [on, setOn] = useState<Record<string, boolean>>(() => {
     const v: Record<string, boolean> = {};
-    TOPICS.forEach(([t]) => CHANNELS.forEach(ch => { v[`${t}|${ch}`] = ch === 'In-app' || ch === 'Push' || (ch === 'SMS' && t === 'Orders and payments'); }));
+    TOPICS.forEach(([t]) => CHANNELS.forEach(ch => { v[`${t}|${ch}`] = ch === 'In-app' || ch === 'Push' || (ch === 'Email' && t === 'Orders and payments'); }));
     return v;
   });
   const [quiet, setQuiet] = useState(true);
@@ -76,9 +76,9 @@ export default function Notifications() {
         </Card>
       </Rise>
       <Rise i={3} style={{ gap: 10 }}>
-        <SwitchCard label="Quiet hours" on={quiet} onChange={setQuiet} onText="No push or SMS at night, except urgent delivery issues" offText="Off" />
+        <SwitchCard label="Quiet hours" on={quiet} onChange={setQuiet} onText="No push or WhatsApp at night, except urgent delivery issues" offText="Off" />
         {quiet && <Field label="Quiet between"><Select label="Quiet between" options={['9 pm to 6 am', '10 pm to 6 am', '11 pm to 7 am']} value={from} onChange={setFrom} /></Field>}
-        <SwitchCard label="News and offers" on={promo} onChange={v => { setPromo(v); if (!v) toast('Unsubscribed. Changes apply within 10 business days.'); }} onText="Occasional tips and offers from OgaFarm by email and SMS. Every message has an unsubscribe link." offText="Off. Order, payment and safety messages are never affected." />
+        <SwitchCard label="News and offers" on={promo} onChange={v => { setPromo(v); if (!v) toast('Unsubscribed. Changes apply within 10 business days.'); }} onText="Occasional tips and offers from OgaFarm by email. Every message has an unsubscribe link." offText="Off. Order, payment and safety messages are never affected." />
         <T v="xs" muted>Changes to marketing apply within 10 business days. We keep a record of what you agreed to and when.</T>
       </Rise>
     </Screen>

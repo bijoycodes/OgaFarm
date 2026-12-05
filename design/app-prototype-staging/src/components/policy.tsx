@@ -11,7 +11,7 @@ import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, size } from '@/theme/tokens';
 import { Icon, type IconName } from '@/ui/Icon';
-import { Alert, Badge, Button, Card, CheckRow, Divider, Field, Input, Kv, Rise, Row, Stat, StatGrid, Status, T, TextLink } from '@/ui/kit';
+import { Alert, Badge, Button, Card, CheckRow, Divider, Field, Input, Kv, PasswordInput, Rise, Row, Stat, StatGrid, Status, T, TextLink } from '@/ui/kit';
 import { Choice, ListCard, ListRow, TextArea } from '@/ui/market';
 import { Sheet } from '@/ui/pickers';
 import { Screen } from '@/ui/screen';
@@ -147,13 +147,14 @@ function PayoutSteps({ step, hold }: { step: number; hold?: boolean }) {
   );
 }
 
-/** Payouts for one role. States: default, on hold, no account (payout account not set up). */
+/** Payouts for one role. States: default, on hold, no account, paused (48 h after a payout account change), frozen ("This wasn't me"). */
 export function Payouts({ who }: { who: Who }) {
   const { c } = useTheme();
   const id = `/${who}/payouts`;
-  const [state, setState] = useScreenState(id, 'Payouts', ['default', 'on hold', 'no account']);
+  const [state, setState] = useScreenState(id, 'Payouts', ['default', 'on hold', 'no account', 'paused', 'frozen']);
   const nav = useNav();
   const { toast } = useProto();
+  const paused = state === 'paused', frozen = state === 'frozen';
   const list = PAYOUTS[who].filter(p => state === 'on hold' ? true : !p.hold);
   const pending = list.filter(p => p.step < 4 && !p.hold).reduce((n, p) => n + p.gross, 0);
   const paidOut = list.filter(p => p.step === 4).reduce((n, p) => n + p.gross, 0);
@@ -164,6 +165,8 @@ export function Payouts({ who }: { who: Who }) {
       {noAccount
         ? <Rise><Alert tone="warn" icon="wallet" title="Add a payout account to get paid" action={<TextLink title="Add payout account" onPress={() => nav.push(`${id.replace('payouts', 'payout-account')}`)} />}>Buyers can still pay. Your money waits with {PROVIDER} until you add an account in your name.</Alert></Rise>
         : <Rise><Card tone="soft"><Row gap={12}><Icon name="wallet" size={22} color={c.primaryInk} /><View style={{ flex: 1 }}><T v="label">{who === 'transporter' ? 'Opay' : who === 'supplier' ? 'Access Bank' : 'GTBank'} ••{who === 'transporter' ? '2210' : who === 'supplier' ? '0932' : '4471'}</T><T v="xs" muted>Payouts every weekday · in naira (NGN)</T></View><TextLink title="Change" onPress={() => nav.push(id.replace('payouts', 'payout-account'))} /></Row></Card></Rise>}
+      {paused && <Rise><Alert tone="warn" icon="lock" title={`Paused until ${CHANGE.until} (new payout account)`} action={<TextLink title="This wasn’t me" onPress={() => { haptic.warn(); setState('frozen'); toast('Change frozen. Support will email you.'); }} />}>You changed your payout account to {CHANGE.newMasked(who)} on {CHANGE.at}. For your safety, payouts wait 48 hours. Nothing is lost: they go to the new account after that.</Alert></Rise>}
+      {frozen && <Rise><Alert tone="danger" icon="lock" title="Payouts frozen: payout account change stopped">You told us you didn’t make the change. Payouts and the new account are frozen, and support case SUP-3310 is open. We email you within 2 business hours. Change your password now.</Alert></Rise>}
       <StatGrid>
         <Stat i={1} icon="clock" gold label="On the way" value={naira(pending)} sub="after fees" />
         <Stat i={2} icon="check" label="Paid out (Nov)" value={naira(paidOut)} />
@@ -199,33 +202,91 @@ export function Payouts({ who }: { who: Who }) {
   );
 }
 
-/** Add or change the payout account. Must be in the user's own name (BR-PAY). States: default, saved. */
+/** A sample payout account change: 48 h pause, alert by email and app. */
+const CHANGE = { at: 'Fri 5 Dec, 2:40 pm', until: 'Sun 7 Dec, 2:40 pm', newMasked: (w: Who) => w === 'transporter' ? 'Opay ••2210' : w === 'supplier' ? 'Access Bank ••0932' : 'GTBank ••4471' };
+const NAMES: Record<Who, string> = { transporter: 'SUNDAY IKE', supplier: 'GREENGROW AGRO INPUTS LTD', farmer: 'EMEKA OKAFOR' };
+
+/** Add or change the payout account (client reply 4): password, then a code sent to the account email; the account name
+   the gateway looks up must match the verified ID or business name; payouts pause 48 h and the user is alerted by email
+   and in the app, with "This wasn't me"; at most one change every 30 days. No SMS anywhere.
+   States: default, email code, name mismatch, saved, changed too recently. */
 export function PayoutAccount({ who }: { who: Who }) {
-  const [state, setState] = useScreenState(`/${who}/payout-account`, 'Payout account', ['default', 'saved']);
+  const { c } = useTheme();
+  const [state, setState] = useScreenState(`/${who}/payout-account`, 'Payout account', ['default', 'email code', 'name mismatch', 'saved', 'changed too recently']);
   const nav = useNav();
+  const { toast } = useProto();
+  const mismatch = state === 'name mismatch';
   const [bank, setBank] = useState(who === 'transporter' ? 'Opay' : 'GTBank');
-  const [num, setNum] = useState('0123454471');
+  const [num, setNum] = useState(mismatch ? '0987650021' : '0123454471');
+  const [pw, setPw] = useState('');
+  const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
-  const name = who === 'transporter' ? 'SUNDAY IKE' : who === 'supplier' ? 'AGROMART ASABA LTD' : 'EMEKA OKAFOR';
-  const ok = num.length === 10;
-  if (state === 'saved') return (
-    <Screen footer={<Button title="Back to payouts" onPress={() => nav.replace(`/${who}/payouts`, 'default')} />}>
-      <Stack.Screen options={{ title: 'Payout account', headerBackVisible: false }} />
-      <Rise><Alert tone="ok" icon="check" title="Payout account saved">Future payouts go to {bank} ••{num.slice(-4)}. We sent you an email and SMS about this change.</Alert></Rise>
+  const [key, setKey] = useState(state);
+  if (key !== state) { setKey(state); setNum(state === 'name mismatch' ? '0987650021' : '0123454471'); setCode(''); }
+  const name = NAMES[who];
+  const looked = num.length === 10;
+  const other = num.startsWith('09');
+  const later = (f: () => void) => { setBusy(true); setTimeout(() => { setBusy(false); f(); }, 900); };
+  const RULES = <Rise i={3}><Alert tone="info" icon="shield">Changing your payout account needs your password and a code sent to your email. The account name must match your verified name. Payouts pause for 48 hours after a change, and we alert you by email and in the app. If you didn’t make the change, tap “This wasn’t me” and we’ll freeze it.</Alert></Rise>;
+
+  if (state === 'changed too recently') return (
+    <Screen footer={<Button title="Back to payouts" variant="secondary" onPress={() => nav.replace(`/${who}/payouts`, 'default')} />}>
+      <Stack.Screen options={{ title: 'Payout account' }} />
+      <Rise><Alert tone="warn" icon="calendar" title="You changed it recently">Your payout account was changed on 21 Nov. You can change it again from 21 Dec. The limit is once every 30 days, to protect your money.</Alert></Rise>
+      <Rise i={1}><Card><Kv rows={[['Current account', CHANGE.newMasked(who)], ['Name', `${name} · matches your verified name`], ['Next change allowed', 'Sun 21 Dec 2026']]} /></Card></Rise>
+      <Rise i={2}><T v="xs" muted>Lost access to that account? Contact support. We check your identity before any exception.</T></Rise>
     </Screen>
   );
+
+  if (state === 'saved') return (
+    <Screen footer={<>
+      <Button title="Back to payouts" onPress={() => nav.replace(`/${who}/payouts`, 'paused')} />
+      <Button title="This wasn’t me" variant="danger" icon="lock" onPress={() => { haptic.warn(); toast('Change frozen. Support will email you.'); nav.replace(`/${who}/payouts`, 'frozen'); }} />
+    </>}>
+      <Stack.Screen options={{ title: 'Payout account', headerBackVisible: false }} />
+      <Rise><Alert tone="ok" icon="check" title="Payout account changed">Future payouts go to {bank} ••{num.slice(-4)} from {CHANGE.until} (48 hours from now). We sent an alert to your email and app.</Alert></Rise>
+      <Rise i={1}><Card><Kv rows={[['New account', `${bank} ••${num.slice(-4)}`], ['Account name', `${name} · matches`], ['Payouts paused until', CHANGE.until], ['Next change allowed', 'Sun 4 Jan 2027']]} /></Card></Rise>
+    </Screen>
+  );
+
+  if (state === 'email code') return (
+    <Screen keyboard footer={<Button title="Confirm change" icon="lock" disabled={code.length !== 6} loading={busy} onPress={() => later(() => { haptic.success(); setState('saved'); })} />}>
+      <Stack.Screen options={{ title: 'Confirm it is you' }} />
+      <Rise style={{ gap: 4 }}><T v="h1">Check your email</T><T v="small" muted>We sent a 6-digit code to {who === 'farmer' ? 'em•••@example.com' : who === 'supplier' ? 'sa•••@greengrow.example.com' : 'su•••@example.com'}. It expires in 10 minutes.</T></Rise>
+      <Rise i={1}>
+        <Card>
+          <Field label="6-digit code" required hint="Sample: any 6 digits.">
+            <Input value={code} onChangeText={t => setCode(t.replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad" maxLength={6} placeholder="• • • • • •" accessibilityLabel="6-digit code"
+              style={{ minHeight: 56, textAlign: 'center', letterSpacing: 10, fontFamily: fonts.bodyHeavy, fontSize: size.x2 }} />
+          </Field>
+          <TextLink title="Send the code again" onPress={() => toast('New code sent to your email')} />
+        </Card>
+      </Rise>
+      <Rise i={2}><Card tone="sunken"><Kv rows={[['New account', `${bank} ••${num.slice(-4)}`], ['Account name', `${name} · matches`]]} /></Card></Rise>
+      {RULES}
+    </Screen>
+  );
+
   return (
-    <Screen keyboard footer={<Button title="Save payout account" icon="lock" disabled={!ok} loading={busy} onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); haptic.success(); setState('saved'); }, 900); }} />}>
+    <Screen keyboard footer={<Button title="Continue" icon="lock" disabled={!looked || other || pw.length < 8} loading={busy} onPress={() => later(() => { toast('Code sent to your email'); setState('email code'); })} />}>
       <Stack.Screen options={{ title: 'Payout account' }} />
-      <Rise style={{ gap: 4 }}><T v="h1">Where should we pay you?</T><T v="small" muted>{PROVIDER[0].toUpperCase() + PROVIDER.slice(1)} pays you directly. The account must be in your own or your business’s name.</T></Rise>
+      <Rise style={{ gap: 4 }}><T v="h1">Where should we pay you?</T><T v="small" muted>{PROVIDER[0].toUpperCase() + PROVIDER.slice(1)} pays you directly. The account must be in your verified name{who === 'supplier' ? ' or your verified business name' : ''}.</T></Rise>
       <Rise i={1}>
         <Card>
           <Field label="Bank or wallet" required><Select label="Bank or wallet" options={['GTBank', 'Access Bank', 'First Bank', 'UBA', 'Zenith Bank', 'Opay', 'Moniepoint']} value={bank} onChange={setBank} /></Field>
-          <Field label="Account number" required hint="10 digits (NUBAN)."><Input value={num} onChangeText={t => setNum(t.replace(/\D/g, '').slice(0, 10))} keyboardType="number-pad" /></Field>
-          {ok && <Kv rows={[['Account name', name]]} />}
+          <Field label="Account number" required hint="10 digits (NUBAN). We look up the name on the account."><Input value={num} onChangeText={t => setNum(t.replace(/\D/g, '').slice(0, 10))} keyboardType="number-pad" /></Field>
+          {looked && (other
+            ? <Alert tone="danger" icon="alert" title="Name doesn’t match">This account is in another name (CHIDI NWOSU). Payouts can only go to an account in your verified name, {name}.</Alert>
+            : <Alert tone="ok" icon="check" title={`Account name: ${name}`}>Matches your verified {who === 'supplier' ? 'business name' : 'ID'}.</Alert>)}
         </Card>
       </Rise>
-      <Rise i={2}><Alert tone="info" icon="shield">To protect you, a change of payout account is confirmed by a code sent to your phone, and payouts pause for 24 hours.</Alert></Rise>
+      <Rise i={2}>
+        <Card>
+          <Field label="Your password" required hint="To make sure it’s you."><PasswordInput value={pw} onChangeText={setPw} /></Field>
+          <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="calendar" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>You can change your payout account at most once every 30 days.</T></Row>
+        </Card>
+      </Rise>
+      {RULES}
     </Screen>
   );
 }
@@ -312,12 +373,12 @@ export function CodeHelpSheet({ visible, onClose }: { visible: boolean; onClose:
   return (
     <Sheet visible={visible} onClose={onClose} title="Buyer can’t give the code?" subtitle="The handover stays incomplete until the code is entered or support steps in.">
       <View style={{ gap: 12, padding: 16 }}>
-        {([['phone', 'Ask the buyer to open the order in the OgaFarm app. The code is at the top. We can also resend it by SMS.'],
+        {([['phone', 'Ask the buyer to open the order in the OgaFarm app. The code is at the top. We can also resend it to their email and app.'],
           ['users', 'Someone collecting for the buyer? They need the code from the buyer.'],
           ['lock', 'Do not leave the goods without the code. Without it the order is not complete and you are not paid.']] as [IconName, string][]).map(([icon, t]) => (
           <Row key={t} gap={10} style={{ alignItems: 'flex-start' }}><Icon name={icon} size={18} color={c.ink2} /><T v="small" style={{ flex: 1 }}>{t}</T></Row>
         ))}
-        <Button title="Resend code to the buyer" variant="secondary" icon="phone" onPress={() => { haptic.tap(); toast('Code sent again to the buyer by SMS'); }} />
+        <Button title="Resend code to the buyer" variant="secondary" icon="phone" onPress={() => { haptic.tap(); toast('Code sent again to the buyer’s email and app'); }} />
         <Button title="Ask OgaFarm support" icon="chat" onPress={() => { haptic.success(); onClose(); toast('Support case opened. We call the buyer and you within 10 minutes.'); }} />
       </View>
     </Sheet>

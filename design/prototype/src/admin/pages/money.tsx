@@ -2,7 +2,7 @@
    (eligible 48 h after the buyer's code), gateway payments and reconciliation, subscriptions. OgaFarm never holds
    marketplace money: the gateway's split feature pays sellers and transporters directly. */
 import { useState } from 'react';
-import { DISPUTES, PAYMENTS, PAYOUTS, PLANS, REFUNDS, SUBS } from '../data';
+import { DISPUTES, PAYMENTS, PAYOUT_CHANGES, PAYOUTS, PLANS, REFUNDS, SUBS } from '../data';
 import { useAdmin } from '../state';
 import { Alert, AuditNote, Btn, Drawer, Field, Kv, naira, PageHead, Section, Seg, Stat, Status, Table, Who } from '../ui';
 import { useStatuses } from './people';
@@ -66,11 +66,13 @@ export function Refunds() {
 /* ---------- Payouts ---------- */
 export function Payouts() {
   const { id, go, confirm, toast } = useAdmin();
-  const [tab, setTab] = useState<'All' | 'Eligible' | 'On hold' | 'Paid out'>('All');
+  const [tab, setTab] = useState<'All' | 'Eligible' | 'On hold' | 'Paid out' | 'Account changes'>('All');
   const [st, setSt] = useStatuses();
   const s = (p: typeof PAYOUTS[number]) => st(p.id, p.status);
   const list = PAYOUTS.filter(p => tab === 'All' || s(p) === tab);
   const p = PAYOUTS.find(x => x.id === id);
+  const ch = PAYOUT_CHANGES.find(x => x.id === id);
+  const changes = tab === 'Account changes' || !!ch;
   return <>
     <PageHead title="Payouts" sub="Paid → delivered with the buyer’s code → 48 h hold → eligible → paid out. Sellers pay no gateway fee and no commission, so they receive the full order value." actions={<Btn variant="secondary" icon="download" onClick={() => toast('Settlement report downloaded')}>Settlement report</Btn>} />
     <div className="g4">
@@ -79,9 +81,32 @@ export function Payouts() {
       <Stat icon="prohibit" tone="red" label="On hold" value={naira(119400)} sub="2 disputes · 1 fraud check" />
       <Stat icon="wallet" label="Paid out (Nov)" value={naira(4810500)} sub="312 payouts" />
     </div>
-    <Seg items={[['All'], ['Eligible'], ['On hold'], ['Paid out']]} value={tab} onChange={setTab} />
-    <Table head={['Payout', 'Payee', 'Type', 'Order', 'Amount', 'When', 'Status']} onRow={k => go('payouts', k)} right={[4]}
-      rows={list.map(x => ({ key: x.id, cells: [<b>{x.id}</b>, <Who name={x.payee} sub={x.account} />, x.type, x.order, naira(x.amount), x.when, <Status s={s(x)} />] }))} />
+    <Seg items={[['All'], ['Eligible'], ['On hold'], ['Paid out'], ['Account changes', PAYOUT_CHANGES.length]]} value={changes ? 'Account changes' : tab} onChange={v => { setTab(v); if (ch) go('payouts'); }} />
+    {changes ? <>
+      <Alert tone="info" icon="shield" title="How a payout account change is protected">Password and an email code, a gateway name lookup that must match the verified name, a 48-hour payout pause, an alert by email and app with “This wasn’t me”, and at most one change every 30 days. The first payout to a new account is reviewed when the change came soon after sign-up or while a payout or dispute was open.</Alert>
+      <Table head={['Change', 'Who', 'From', 'To', 'Name check', 'Pause', 'Status']} onRow={k => go('payouts', k)}
+        rows={PAYOUT_CHANGES.map(x => ({ key: x.id, cells: [<b>{x.id}</b>, <Who name={x.who} sub={x.type} />, x.from, x.to, <span className={`badge b-${x.match ? 'ok' : 'danger'}`}>{x.match ? 'Matches' : 'Mismatch'}</span>, x.hoursLeft ? `${x.hoursLeft} h left` : x.pauseEnds, <Status s={st(x.id, x.status)} />] }))} />
+    </> : <Table head={['Payout', 'Payee', 'Type', 'Order', 'Amount', 'When', 'Status']} onRow={k => go('payouts', k)} right={[4]}
+      rows={list.map(x => ({ key: x.id, cells: [<b>{x.id}</b>, <Who name={x.payee} sub={x.account} />, x.type, x.order, naira(x.amount), x.when, <Status s={s(x)} />] }))} />}
+    <Drawer open={!!ch} onClose={() => go('payouts')} title={ch ? `Payout account change · ${ch.who}` : ''} sub={ch ? `${ch.id} · ${ch.at}` : ''} badge={ch && <Status s={st(ch.id, ch.status)} />}
+      foot={ch && st(ch.id, ch.status) === 'Review first payout' ? <>
+        <Btn variant="danger" onClick={() => confirm({ title: 'Hold the first payout?', danger: true, reason: true, ok: 'Hold payout', body: 'The payee is told why and asked to confirm their identity. Hold only as long as needed.', onOk: () => { setSt(ch.id, 'On hold'); toast('First payout held. The payee is told why.'); } })}>Hold</Btn>
+        <Btn icon="check" onClick={() => confirm({ title: 'Approve the first payout to this account?', reason: true, ok: 'Approve', body: 'Only when the name matches and nothing looks wrong. Logged with your name.', onOk: () => { setSt(ch.id, 'Approved'); toast('Approved. It goes in the next payout run.'); } })}>Approve</Btn>
+      </> : ch && st(ch.id, ch.status) === 'Frozen by user' ? <Btn variant="secondary" icon="chat" onClick={() => toast('Opens support case SUP-3310')}>Open case SUP-3310</Btn> : undefined}>
+      {ch && <>
+        {ch.hoursLeft > 0 && <div className="card card-tight stack" style={{ gap: 8 }}>
+          <div className="row-between"><b>{ch.hoursLeft} hours of the 48-hour pause left</b><span className="xs muted">until {ch.pauseEnds}</span></div>
+          <div className="bar"><span style={{ width: `${((48 - ch.hoursLeft) / 48) * 100}%` }} /></div>
+          <span className="xs muted">The payee can still tap “This wasn’t me” to freeze it.</span>
+        </div>}
+        {ch.review && st(ch.id, ch.status) === 'Review first payout' && <Alert tone="warn" icon="flag" title="First payout needs review">{ch.review}.</Alert>}
+        {st(ch.id, ch.status) === 'Frozen by user' && <Alert tone="danger" icon="lock" title="Frozen by the user">The payee said they didn’t make this change. The new account and all payouts are frozen until support confirms their identity.</Alert>}
+        {!ch.match && <Alert tone="danger" icon="alert" title="Name doesn’t match">The gateway’s name for the new account doesn’t match the verified name. The change was refused automatically.</Alert>}
+        <Kv rows={[['Old account', ch.from], ['New account', ch.to], ['Name check', ch.nameMatch], ['Changed', ch.at], ['Pause ends', ch.pauseEnds]]} />
+        <Section title="Audit log">{ch.trail.map(([when, what]) => <div key={when + what} className="row" style={{ gap: 10, flexWrap: 'nowrap', alignItems: 'flex-start' }}><span className="xs muted" style={{ minWidth: 104 }}>{when}</span><span className="small">{what}</span></div>)}</Section>
+        <AuditNote>Staff can’t change a payout account for a user. Approvals and holds are logged.</AuditNote>
+      </>}
+    </Drawer>
     <Drawer open={!!p} onClose={() => go('payouts')} title={p ? `${naira(p.amount)} to ${p.payee}` : ''} sub={p ? `${p.id} · ${p.order}` : ''} badge={p && <Status s={s(p)} />}
       foot={p ? <>
         {s(p) === 'On hold' && <Btn onClick={() => confirm({ title: 'Release this payout?', reason: true, ok: 'Release', body: 'Only release when the dispute or check is closed.', onOk: () => { setSt(p.id, 'Eligible'); toast('Released into the next run'); } })}>Release</Btn>}

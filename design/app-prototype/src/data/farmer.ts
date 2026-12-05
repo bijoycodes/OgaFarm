@@ -12,6 +12,7 @@ export const FARMER_ORDERS: { id: string; buyer: string; buyerType: string; item
 ];
 
 export const FARMER_NOTES: { icon: IconName; title: string; body: string; when: string; unread: boolean; href?: string; state?: string }[] = [
+  { icon: 'lock', title: 'Payout account changed', body: 'Changed to GTBank ••4471 on Fri 5 Dec, 2:40 pm. Payouts pause until Sun 7 Dec, 2:40 pm. Not you? Open this and tap “This wasn’t me”.', when: 'Just now', unread: true, href: '/farmer/payouts', state: 'paused' },
   { icon: 'receipt', title: 'New order OGF-10421', body: 'Ngozi Eze paid ₦7,000 for 20 kg tomatoes. Confirm within 2 hours.', when: '12 min ago', unread: true, href: '/farmer/order', state: 'pickup · new' },
   { icon: 'sparkle', title: 'Urgent request matches your ugu', body: 'A hotel in Agbor needs 80 bunches twice a week. You are one of the first 3 farms asked.', when: '15 min ago', unread: false, href: '/farmer/demand-respond', state: 'default' },
   { icon: 'users', title: 'Group order request', body: 'Asaba Mums Co-op wants 20 × 10 bunches of ugu. Set a group price and approve the pickup point.', when: '30 min ago', unread: true, href: '/farmer/group-request', state: 'request' },

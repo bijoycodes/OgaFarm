@@ -105,6 +105,19 @@ export const PAYOUTS: Payout[] = [
   { id: 'PO-7706', payee: 'Tega Express', type: 'Transporter', order: 'OGF-10301', amount: 7500, status: 'Paid out', when: '21 Nov', account: 'Opay ••2210' }
 ];
 
+/* ---------- payout account changes (client reply 4) ---------- */
+export interface PayoutChange { id: string; who: string; type: string; from: string; to: string; nameMatch: string; match: boolean; at: string; pauseEnds: string; hoursLeft: number; status: string; review?: string; trail: [string, string][] }
+export const PAYOUT_CHANGES: PayoutChange[] = [
+  { id: 'PAC-0219', who: 'Okafor Family Farm', type: 'Farmer', from: 'Zenith ••1180', to: 'GTBank ••4471', nameMatch: 'EMEKA OKAFOR · matches verified ID', match: true, at: 'Fri 5 Dec, 2:40 pm', pauseEnds: 'Sun 7 Dec, 2:40 pm', hoursLeft: 46, status: '48 h pause',
+    trail: [['5 Dec, 2:38 pm', 'Password re-entered'], ['5 Dec, 2:39 pm', 'Email code confirmed'], ['5 Dec, 2:39 pm', 'Gateway name lookup: EMEKA OKAFOR, matches verified ID'], ['5 Dec, 2:40 pm', 'Change saved · payouts paused 48 h · alert sent by email and app']] },
+  { id: 'PAC-0217', who: 'Tega Express', type: 'Transporter', from: 'Opay ••2210', to: 'Kuda ••9034', nameMatch: 'TEGA OMORU · matches verified ID', match: true, at: 'Thu 4 Dec, 9:15 pm', pauseEnds: 'Frozen', hoursLeft: 0, status: 'Frozen by user',
+    trail: [['4 Dec, 9:15 pm', 'Change saved from a new device in Lagos'], ['4 Dec, 9:15 pm', 'Alert sent by email and app'], ['4 Dec, 9:42 pm', 'User tapped “This wasn’t me” · change and payouts frozen · case SUP-3310 opened']] },
+  { id: 'PAC-0214', who: 'Delta Fresh Growers', type: 'Farmer', from: 'None (new account)', to: 'Moniepoint ••6612', nameMatch: 'DELTA FRESH GROWERS · matches business name', match: true, at: 'Wed 3 Dec, 10:05 am', pauseEnds: 'Passed', hoursLeft: 0, status: 'Review first payout', review: 'Changed 2 days after sign-up, with a payout of ₦96,000 waiting',
+    trail: [['1 Dec', 'Account created and verified'], ['3 Dec, 10:05 am', 'Payout account added'], ['5 Dec, 10:05 am', '48 h pause passed · first payout held for review']] },
+  { id: 'PAC-0211', who: 'Bayo Agrochem', type: 'Supplier', from: 'UBA ••3310', to: 'Access ••7781', nameMatch: 'K. ADEBAYO · does not match BAYO AGROCHEM LTD', match: false, at: 'Tue 2 Dec, 6:50 pm', pauseEnds: '—', hoursLeft: 0, status: 'Blocked: name mismatch',
+    trail: [['2 Dec, 6:49 pm', 'Email code confirmed'], ['2 Dec, 6:50 pm', 'Gateway name lookup: K. ADEBAYO, does not match the verified business name · change refused']] }
+];
+
 /* ---------- payments ---------- */
 export const PAYMENTS = [
   { id: 'PAY-55102', ref: 'OGF-10461', who: 'Ngozi Eze', what: 'Order · NPK 20 bags', amount: 767000, fee: 2000, status: 'Matched', when: 'Today, 11:02 am', split: 'GreenGrow ₦765,000 · gateway ₦2,000' },
@@ -170,9 +183,9 @@ export const APPEALS = [
 export interface PrivacyCase { id: string; who: string; kind: string; asked: string; due: string; status: string; identity: string; blockers?: string; off?: string; cancelUntil?: string; anonymiseOn?: string; daysLeft?: number; hold?: string; trail?: [string, string][] }
 export const PRIVACY: PrivacyCase[] = [
   { id: 'PRV-0412', who: 'Ngozi Eze', kind: 'Download my data', asked: 'Today, 9:00 am', due: 'Reply by 8 Dec · complete by 31 Dec', status: 'New', identity: 'Not checked' },
-  { id: 'DEL-0091', who: 'Musa Danjuma', kind: 'Delete account', asked: 'Today, 8:15 am', due: 'Anonymise on 1 Jan 2027', status: 'Switched off', identity: 'Confirmed by SMS code', blockers: 'None',
+  { id: 'DEL-0091', who: 'Musa Danjuma', kind: 'Delete account', asked: 'Today, 8:15 am', due: 'Anonymise on 1 Jan 2027', status: 'Switched off', identity: 'Confirmed by email code', blockers: 'None',
     off: '2 Dec 2026, 8:15 am', cancelUntil: '31 Dec 2026', anonymiseOn: '1 Jan 2027', daysLeft: 30,
-    trail: [['2 Dec, 8:15 am', 'User asked to delete the account in the app'], ['2 Dec, 8:16 am', 'Identity confirmed by SMS code'], ['2 Dec, 8:16 am', 'Account switched off · listings hidden · renewals cancelled'], ['2 Dec, 8:16 am', 'Email sent: 30 days to cancel, what is kept and why']] },
+    trail: [['2 Dec, 8:15 am', 'User asked to delete the account in the app'], ['2 Dec, 8:16 am', 'Identity confirmed by email code'], ['2 Dec, 8:16 am', 'Account switched off · listings hidden · renewals cancelled'], ['2 Dec, 8:16 am', 'Email sent: 30 days to cancel, what is kept and why']] },
   { id: 'DEL-0087', who: 'Emeka Okafor', kind: 'Delete account', asked: '29 Nov', due: 'Paused by a legal hold', status: 'On legal hold', identity: 'Confirmed', blockers: '2 open orders (OGF-10452, OGF-10288 dispute)',
     off: '29 Nov 2026', cancelUntil: '29 Dec 2026', anonymiseOn: 'After the hold ends', daysLeft: 27, hold: 'Open dispute DSP-2024 and order OGF-10452 · added by Zainab Musa, 29 Nov',
     trail: [['29 Nov, 4:02 pm', 'User asked to delete the account'], ['29 Nov, 4:03 pm', 'Account switched off'], ['29 Nov, 4:20 pm', 'Legal hold added by Zainab Musa: open dispute and order']] },
@@ -185,9 +198,9 @@ export const PRIVACY: PrivacyCase[] = [
 
 /* ---------- notifications ---------- */
 export const BROADCASTS = [
-  { title: 'Renewal reminder · 7 days', audience: 'Plans ending 8 Dec', channel: 'App, SMS, email', when: 'Daily, 8 am', status: 'Scheduled', kind: 'Service' },
+  { title: 'Renewal reminder · 7 days', audience: 'Plans ending 8 Dec', channel: 'App, email', when: 'Daily, 8 am', status: 'Scheduled', kind: 'Service' },
   { title: 'Harmattan tips for poultry', audience: 'Poultry farmers who opted in (412)', channel: 'Email', when: 'Sent 28 Nov', status: 'Sent', kind: 'Marketing' },
-  { title: 'Safety recall: Weed killer A4-1027L batch 22', audience: 'Buyers of the batch (9)', channel: 'App, SMS', when: 'Sent 30 Nov', status: 'Sent', kind: 'Safety' },
+  { title: 'Safety recall: Weed killer A4-1027L batch 22', audience: 'Buyers of the batch (9)', channel: 'App, email', when: 'Sent 30 Nov', status: 'Sent', kind: 'Safety' },
   { title: 'Christmas group deals', audience: 'Buyers who opted in (2,140)', channel: 'App, email', when: 'Draft', status: 'Draft', kind: 'Marketing' }
 ];
 
@@ -195,7 +208,7 @@ export const BROADCASTS = [
 export const AUDIT: [string, string, string, string, string][] = [
   ['Today, 11:20 am', 'Aisha Bello', 'Verification', 'Approved VER-3281 Ughelli Fish Farm', '102.89.14.7'],
   ['Today, 10:58 am', 'Kelechi Obi', 'Payouts', 'Released PO-7738 to GreenGrow (₦196,000)', '102.89.14.9'],
-  ['Today, 10:31 am', 'Zainab Musa', 'Deliveries', 'Resent delivery code for OGF-10448 by SMS', '102.89.14.3'],
+  ['Today, 10:31 am', 'Zainab Musa', 'Deliveries', 'Resent delivery code for OGF-10448 to the buyer’s email and app', '102.89.14.3'],
   ['Today, 9:47 am', 'Ifeoma Nnaji', 'Listings', 'Hid REP-882 Weed killer, 1 litre (Bayo Agrochem)', '102.89.14.5'],
   ['Today, 9:02 am', 'Tunde Adeyemi', 'Settings', 'Changed 6-month plan price ₦54,000 → ₦45,000', '102.89.14.1'],
   ['Yesterday, 5:10 pm', 'Kelechi Obi', 'Refunds', 'Approved RF-1090 partial refund ₦4,500', '102.89.14.9'],

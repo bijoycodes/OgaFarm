@@ -57,6 +57,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-PAY-13 | *(D28)* First release: 100% upfront payment for every buyer type. No deposits, pay later or pay on delivery. |
 | BR-PAY-14 | *(D32)* Refunds are approved by an admin (`admin.finance`), full or partial, back to the original payment method, started within 5 business days of approval. Every refund has a status the buyer can follow and an audit record. Payment screenshots are never proof of payment. |
 | BR-PAY-15 | Records identify subscription revenue, order amounts, fees, refunds and settlements, and are kept 6 years after the financial year. Payments made outside OgaFarm get no payment protection or dispute help, and the app says so. |
+| BR-PAY-16 | Payout account changes: the account must be in the seller's verified name (gateway name lookup must match the verified ID or business name). A change needs the password and a 6-digit code sent to the account email (never SMS). Payouts pause for **48 hours** after a change. The user gets an email and in-app alert with **This wasn't me**, which freezes the change and all payouts until support checks. At most one change every 30 days. Admin reviews the first payout to a new account if the change came within 30 days of sign-up or while a payout or dispute is open. Every change is audited (old and new account masked). |
 
 > **Removed from scope:** the BR-REF rules (Invite & Share, referrals, Membership Rewards) are not included in the current scope. See PRD §14 (future scope).
 

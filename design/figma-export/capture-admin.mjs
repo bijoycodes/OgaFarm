@@ -36,7 +36,7 @@ const STATES = {
   groups: [S('Groups', '#/groups'), S('Rescue deals', '#/groups', { click: ['Rescue deals'] })],
   disputes: [S('List', '#/disputes'), S('Case', '#/disputes/DSP-2031')],
   refunds: [S('To approve', '#/refunds'), S('In progress', '#/refunds', { click: ['In progress'] }), S('Partial refund', '#/refunds/RF-1095'), S('Approve dialog', '#/refunds/RF-1095', { click: ['Approve refund'] })],
-  payouts: [S('All', '#/payouts'), S('On hold', '#/payouts/PO-7735')],
+  payouts: [S('All', '#/payouts'), S('On hold', '#/payouts/PO-7735'), S('Account changes', '#/payouts', { click: ['Account changes'] }), S('Change in 48 h pause', '#/payouts/PAC-0219'), S('Frozen by user', '#/payouts/PAC-0217'), S('First payout review', '#/payouts/PAC-0214')],
   payments: [S('All', '#/payments'), S('Mismatch', '#/payments/PAY-55098')],
   subscriptions: [S('All', '#/subscriptions')],
   directory: [S('Jobs', '#/directory'), S('Consultants', '#/directory', { click: ['Consultants'] }), S('Markets', '#/directory', { click: ['Markets'] })],

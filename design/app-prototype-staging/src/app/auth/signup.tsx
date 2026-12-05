@@ -35,7 +35,7 @@ export default function Signup() {
         <CheckRow label="I am 18 or older." on={adult} onChange={setAdult} />
         <CheckRow label="I agree to the Terms and Conditions and the Privacy Policy." on={terms} onChange={setTerms} />
         <Row gap={14} style={{ paddingLeft: 36 }}><TextLink title="Read the Terms" onPress={() => nav.push('/legal', 'Terms')} /><TextLink title="Read the Privacy Policy" onPress={() => nav.push('/legal', 'Privacy')} /></Row>
-        <CheckRow label="Optional: send me offers and farm updates from OgaFarm by email and SMS. I can unsubscribe any time." on={offers} onChange={setOffers} />
+        <CheckRow label="Optional: send me offers and farm updates from OgaFarm by email. I can unsubscribe any time." on={offers} onChange={setOffers} />
       </Stack></Rise>
       <Rise i={7}><Stack gap={12}>
         <Button title="Create account" disabled={!terms || !adult} onPress={() => router.push({ pathname: '/auth/confirm-email', params: { role } })} />

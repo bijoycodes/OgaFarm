@@ -93,6 +93,7 @@ export const SUPPLIER_ORDERS: { id: string; buyer: string; item: string; qty: st
 ];
 
 export const SUPPLIER_NOTES: { icon: IconName; title: string; body: string; when: string; unread: boolean; href?: string; state?: string }[] = [
+  { icon: 'lock', title: 'Payout account changed', body: 'Changed to Access Bank ••0932 on Fri 5 Dec, 2:40 pm. Payouts pause until Sun 7 Dec, 2:40 pm. Not you? Open this and tap “This wasn’t me”.', when: 'Just now', unread: true, href: '/supplier/payouts', state: 'paused' },
   { icon: 'doc', title: 'New enquiry from Emeka Okafor', body: '20 bags of NPK 15-15-15. Reply with a quote.', when: '25 min ago', unread: true, href: '/supplier/respond', state: 'enquiry' },
   { icon: 'sparkle', title: 'Urgent buying request matches your feed', body: 'A poultry farm in Agbor needs 80 bags of broiler starter weekly. You are one of the first 3 sellers asked.', when: '1 h ago', unread: true, href: '/supplier/respond', state: 'request' },
   { icon: 'check', title: 'Quote accepted', body: 'Asaba Grain Hub accepted and paid for 15 bags of maize seed. Prepare the order.', when: '20 Nov', unread: false, href: '/supplier/orders' },

@@ -21,6 +21,7 @@ export const JOBS: { id: string; route: string; cargo: string; when: string; pri
 ];
 
 export const TRANSPORTER_NOTES: { icon: IconName; title: string; body: string; when: string; unread: boolean; href?: string; state?: string }[] = [
+  { icon: 'lock', title: 'Payout account changed', body: 'Changed to Opay ••2210 on Fri 5 Dec, 2:40 pm. Payouts pause until Sun 7 Dec, 2:40 pm. Not you? Open this and tap “This wasn’t me”.', when: 'Just now', unread: true, href: '/transporter/payouts', state: 'paused' },
   { icon: 'check', title: 'You got the job', body: 'Ngozi Eze accepted your ₦6,500 quote for 60 kg of tomatoes. Pickup today by 2:00 pm.', when: '15 min ago', unread: true, href: '/transporter/job', state: 'assigned' },
   { icon: 'route', title: 'New request near you', body: 'Agbor → Issele-Uku · Layer eggs · 10 crates · tomorrow.', when: '1 h ago', unread: true, href: '/transporter/bid?id=DR-3298', state: 'default' },
   { icon: 'star', title: 'New 5-star review', body: '“Arrived before time and the tomatoes were well covered.”', when: '20 Nov', unread: false, href: '/transporter/profile' },

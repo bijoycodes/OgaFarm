@@ -218,6 +218,7 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - R4a The seller sees **verified payment confirmation** before preparing or dispatching (D27).
 - R4b Payout: once pickup or delivery is verified with the buyer's code, the buyer has **48 hours** to report a problem. With no dispute, the order becomes eligible for payout automatically. Buyers can't hold payouts by not confirming; admins can step in (D27, BR-PAY-09, BR-ORD-08).
 - R4c Sellers and transporters see their **expected net payout** per order (amount, fees, status: paid → delivered → 48 h window → eligible → paid out, or on hold for a dispute), their payout account, and the settlement terms (Marketplace §8).
+- R4e **Payout account changes** (BR-PAY-16): the account must be in the seller's verified name (the gateway's name lookup must match); a change needs the password and a code sent to the account email (never SMS, D13); payouts pause for 48 hours after a change; an email and in-app alert offers "This wasn't me", which freezes the change and payouts; at most one change every 30 days; admin reviews the first payout to a new account when the change comes soon after sign-up or while a payout or dispute is open. Every screen statement about this must be something the system really does.
 - R4d Refunds: approved by an admin, full or partial, back to the original payment method, started within 5 business days of approval, with refund tracking for the buyer and an audit trail (D32).
 - R5 Order detail: lines, status timeline, assigned driver contact (after assignment), delivery evidence, dispute action, review action after delivery.
 - R6 Diaspora buyer: recipient name, phone and address. Delivery confirmation can be done by the recipient.
@@ -459,6 +460,8 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | D40 | Review moderation | Admins can only hide or redact a review, with a reason, never edit or delete it | Client, 2 Dec 2026 |
 | D41 | Security baseline | Cloudflare at the edge, per-IP and per-account rate limits, off-server encrypted backups, input sanitising and XSS protection, private KYC storage (§7) | Client, 2 Dec 2026 |
 | D42 | Payout window | **48 hours** (was 24) after verified pickup or delivery with no dispute, to allow for traffic and delays (updates D27) | Client, 2 Dec 2026 |
+| D43 | Payout account protection | Password + email code, verified-name match, 48-hour payout pause, "This wasn't me" freeze, one change per 30 days, admin review of risky first payouts (BR-PAY-16). Replaces the earlier "code to your phone, 24-hour pause" wording | Client, 5 Dec 2026 |
+| D44 | Payout release engine | The backend releases a payout only when: payment verified, pickup or delivery completed, the buyer's code validated, 48 hours passed, and no open dispute (BR-PAY-09). Admin can release or hold from evidence. **Who holds the money during the 48 hours** must be the gateway (split or delayed settlement), not OgaFarm's own balance, unless the legal check (Q18) approves otherwise | Client, 5 Dec 2026 |
 
 ## 12. Open questions for the client
 
@@ -481,7 +484,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | Q15 | Failed group refund: is the gateway fee refunded too, or is the refund minus the fee? | F10 |
 | Q16 | The Terms list four account types. Add individual, group and diaspora buyers, Farm Owner, Job Seeker and Consultant? | Terms, F02 |
 | Q17 | Policy placeholders: privacy, security and legal emails, registered address, effective dates. Supplier and Farm Owner plan prices | Legal pages, F04 |
-| Q18 | Who carries out the legal and regulatory check of the marketplace payment structure, and when? Marketplace payments can't go live before it | Launch gate |
+| Q18 | Who carries out the legal and regulatory check of the marketplace payment structure, and when? Marketplace payments can't go live before it | Launch gate | Note: a design where OgaFarm keeps the buyer's money in its own Flutterwave balance and later transfers it to the seller counts as holding marketplace funds; confirm with the gateway that it can hold and release the seller's share itself.
 | Q19 | Is international shipping (F39) in scope, and which logistics partner does the review, freight quote, documents and tracking? | F39, F37 |
 | Q20 | Languages: we agreed English only at launch (D21). The client now lists Hausa, Yorùbá, Igbo, Chinese and French. Which, and when? | F28 |
 | Q21 | Partner offers and member rewards were removed on 23 Nov 2026. Should they come back? | F31, §14 |

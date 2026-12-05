@@ -134,13 +134,13 @@ export function Deliveries() {
     </Section>
     <Drawer open={!!o} onClose={() => go('deliveries')} title={o ? `Code help · ${o.id}` : ''} sub={o?.who} badge={o && <Status s={st(o.id, 'Code help')} />}
       foot={o ? <>
-        <Btn variant="secondary" icon="phone" onClick={() => toast('Code resent to the buyer by SMS and app')}>Resend code to buyer</Btn>
+        <Btn variant="secondary" icon="phone" onClick={() => toast('Code resent to the buyer’s email and app')}>Resend code to buyer</Btn>
         <Btn variant="secondary" icon="phone" onClick={() => toast('Calling the buyer on +234 812 400 7781')}>Call buyer</Btn>
         <Btn variant="danger" onClick={() => confirm({ title: 'Send the goods back?', danger: true, reason: true, ok: 'Return to seller', body: 'The delivery is not completed. The buyer is told and a case is opened for refund or redelivery.', onOk: () => { setSt(o.id, 'Cancelled'); toast('Return started. Case opened.'); } })}>Return to seller</Btn>
       </> : undefined}>
       {o && <>
         <Alert tone="warn" icon="lock" title="Don’t confirm the delivery for the buyer">Only the buyer’s code completes it. This protects buyers from drivers leaving without handing over the goods.</Alert>
-        <Section title="Steps"><ol className="small" style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}><li>Resend the code to the buyer’s phone.</li><li>Call the buyer. Ask them to open the order in the app.</li><li>If someone collects for them, the buyer must pass on the code.</li><li>If the buyer can’t be reached in 30 minutes, return the goods to the seller.</li></ol></Section>
+        <Section title="Steps"><ol className="small" style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}><li>Resend the code to the buyer’s email and app.</li><li>Call the buyer. Ask them to open the order in the app.</li><li>If someone collects for them, the buyer must pass on the code.</li><li>If the buyer can’t be reached in 30 minutes, return the goods to the seller.</li></ol></Section>
         <Kv rows={[['Wrong tries', o.id === 'OGF-10448' ? '3 (locked for 10 min)' : '0'], ['Driver location', o.id === 'OGF-10448' ? 'At drop-off, 14 Okpanam Road' : 'Supplier counter'], ['Payout', 'Not eligible until the code is entered']]} />
         <AuditNote>Each resend and call is logged.</AuditNote>
       </>}
