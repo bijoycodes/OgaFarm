@@ -1,4 +1,4 @@
-// Captures every OgaFarm app screen, in every demo state, in day and night, as 2x PNGs.
+// Captures every OgaFarm app screen, in every demo state, in day and night, as full-page 2x PNGs.
 // Reads the screen list (read-only) from the app; drives the app's own "Screens" helper to switch states.
 // Usage: start the app web preview (staging on :8090), then `npm run capture` (APP_URL to override).
 import fs from 'node:fs';
@@ -65,11 +65,33 @@ const settle = async (ms = 900) => {
   await page.waitForFunction(() => [...document.images].every(i => i.complete), { timeout: 8000 }).catch(() => {});
   await pause(200);
 };
+// Full page: grow the viewport until the screen's main scroll area no longer scrolls, so every field is in the image.
+// Short screens stay phone height; long ones get taller. Returns the captured height.
+const MAX_H = 16000;
+const hiddenHeight = () => page.evaluate(() => {
+  let best = 0;
+  for (const el of document.querySelectorAll('*')) {
+    if (!/(auto|scroll)/.test(getComputedStyle(el).overflowY) || el.clientWidth < 300) continue;
+    best = Math.max(best, el.scrollHeight - el.clientHeight);
+  }
+  return best;
+});
 const shoot = async file => {
+  let h = H;
+  for (let i = 0; i < 6; i++) {
+    const extra = await hiddenHeight();
+    if (extra <= 1 || h >= MAX_H) break;
+    h = Math.min(h + extra, MAX_H);
+    await page.setViewport({ width: W, height: h, deviceScaleFactor: SCALE });
+    await pause(400);
+  }
+  if (h > H) await page.waitForFunction(() => [...document.images].every(i => i.complete), { timeout: 8000 }).catch(() => {});
   const style = await page.addStyleTag({ content: HIDE_HELPERS });
   await pause(80);
   await page.screenshot({ path: path.join(OUT, file), type: 'png' });
   await style.evaluate(n => n.remove());
+  if (h > H) { await page.setViewport({ width: W, height: H, deviceScaleFactor: SCALE }); await pause(150); }
+  return h;
 };
 const openScreens = async () => {
   const btn = await page.$(SCREENS_BTN);
@@ -120,8 +142,8 @@ for (const g of todo) {
           await settle(500); // short: some states move on by themselves after a few seconds
         }
         const file = `new--${slug(g.title)}--${slug(s.title)}--${slug(state)}--${look === 'light' ? 'day' : 'night'}.png`; // numbered below
-        await shoot(file);
-        manifest.push({ group: g.title, groupIndex: gi, screenIndex: si, title: s.title, version: s.version, href: s.href, state, stateIndex: ti, look: look === 'light' ? 'Day' : 'Night', file, width: W, height: H, scale: SCALE });
+        const height = await shoot(file);
+        manifest.push({ group: g.title, groupIndex: gi, screenIndex: si, title: s.title, version: s.version, href: s.href, state, stateIndex: ti, look: look === 'light' ? 'Day' : 'Night', file, width: W, height, scale: SCALE });
         n++;
         process.stdout.write(`\r${n} captured · ${g.title} · ${s.title} · ${state} · ${look}          `);
       }

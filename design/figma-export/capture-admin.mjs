@@ -1,5 +1,5 @@
 // Captures every OgaFarm admin web console page (design/prototype-staging, staging on :5174) in day and night,
-// as 2x desktop PNGs, into output/admin, then builds the admin Figma boards.
+// as full-page 2x desktop PNGs, into output/admin, then builds the admin Figma boards.
 // Each page's "states" are its list, tabs, detail panels and example dialogs (listed below).
 // Usage: `npm run admin` (everything) or `npm run admin -- /refunds /payouts` (only those pages, numbering kept).
 // ADMIN_URL to override (e.g. http://localhost:5173 for the live copy).
@@ -89,6 +89,30 @@ const clickText = t => page.evaluate(label => {
   b?.click(); return !!b;
 }, t);
 
+// Full page: grow the window until neither the page nor its main scroll area scrolls, so every row and field is in the image.
+const MAX_H = 16000;
+const hiddenHeight = () => page.evaluate(() => {
+  let best = document.documentElement.scrollHeight - innerHeight;
+  for (const el of document.querySelectorAll('*')) {
+    if (!/(auto|scroll)/.test(getComputedStyle(el).overflowY) || el.clientWidth < 300) continue;
+    best = Math.max(best, el.scrollHeight - el.clientHeight);
+  }
+  return best;
+});
+const shoot = async file => {
+  let h = H;
+  for (let i = 0; i < 6; i++) {
+    const extra = await hiddenHeight();
+    if (extra <= 1 || h >= MAX_H) break;
+    h = Math.min(h + extra, MAX_H);
+    await page.setViewport({ width: W, height: h, deviceScaleFactor: SCALE });
+    await pause(300);
+  }
+  await page.screenshot({ path: path.join(OUT, file), type: 'png' });
+  if (h > H) await page.setViewport({ width: W, height: H, deviceScaleFactor: SCALE });
+  return h;
+};
+
 const manifest = [];
 let n = 0;
 for (const g of groups) for (const s of g.screens) {
@@ -107,8 +131,8 @@ for (const g of groups) for (const s of g.screens) {
       await pause(500);
       for (const c of st.click ?? []) { if (!(await clickText(c))) console.warn(`\n  could not click "${c}" on ${s.href}`); await pause(350); }
       const file = `new--${slug(g.title)}--${slug(s.title)}--${slug(st.name)}--${look === 'light' ? 'day' : 'night'}.png`;
-      await page.screenshot({ path: path.join(OUT, file), type: 'png' });
-      manifest.push({ group: g.title, groupIndex: gi, screenIndex: si, title: s.title, version: '', href: s.href, state: st.name, stateIndex: ti, look: look === 'light' ? 'Day' : 'Night', file, width: W, height: H, scale: SCALE });
+      const height = await shoot(file);
+      manifest.push({ group: g.title, groupIndex: gi, screenIndex: si, title: s.title, version: '', href: s.href, state: st.name, stateIndex: ti, look: look === 'light' ? 'Day' : 'Night', file, width: W, height, scale: SCALE });
       n++;
       process.stdout.write(`\r${n} captured · ${g.title} · ${s.title} · ${st.name} · ${look}          `);
     }

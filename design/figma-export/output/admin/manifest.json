@@ -1,6 +1,6 @@
 {
   "app": "http://localhost:5174",
-  "captured": "2026-12-05T09:55:47.163Z",
+  "captured": "2026-12-06T05:03:36.052Z",
   "screens": [
     {
       "group": "Sign-in & access",
@@ -142,7 +142,7 @@
       "look": "Day",
       "file": "009-overview--overview--super-admin--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 2151,
       "scale": 2,
       "serial": 9
     },
@@ -158,7 +158,7 @@
       "look": "Night",
       "file": "010-overview--overview--super-admin--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 2151,
       "scale": 2,
       "serial": 10
     },
@@ -238,7 +238,7 @@
       "look": "Day",
       "file": "015-overview--overview--finance-officer--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1502,
       "scale": 2,
       "serial": 15
     },
@@ -254,7 +254,7 @@
       "look": "Night",
       "file": "016-overview--overview--finance-officer--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1502,
       "scale": 2,
       "serial": 16
     },
@@ -270,7 +270,7 @@
       "look": "Day",
       "file": "017-overview--overview--support-agent--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1433,
       "scale": 2,
       "serial": 17
     },
@@ -286,7 +286,7 @@
       "look": "Night",
       "file": "018-overview--overview--support-agent--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1433,
       "scale": 2,
       "serial": 18
     },
@@ -302,7 +302,7 @@
       "look": "Day",
       "file": "019-people--users--list--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1151,
       "scale": 2,
       "serial": 19
     },
@@ -318,7 +318,7 @@
       "look": "Night",
       "file": "020-people--users--list--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1151,
       "scale": 2,
       "serial": 20
     },
@@ -334,7 +334,7 @@
       "look": "Day",
       "file": "021-people--users--account-detail--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1151,
       "scale": 2,
       "serial": 21
     },
@@ -350,7 +350,7 @@
       "look": "Night",
       "file": "022-people--users--account-detail--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1151,
       "scale": 2,
       "serial": 22
     },
@@ -366,7 +366,7 @@
       "look": "Day",
       "file": "023-people--users--suspend-dialog--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1162,
       "scale": 2,
       "serial": 23
     },
@@ -382,7 +382,7 @@
       "look": "Night",
       "file": "024-people--users--suspend-dialog--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1162,
       "scale": 2,
       "serial": 24
     },
@@ -462,7 +462,7 @@
       "look": "Day",
       "file": "029-people--verification--review--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1160,
       "scale": 2,
       "serial": 29
     },
@@ -478,7 +478,7 @@
       "look": "Night",
       "file": "030-people--verification--review--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1160,
       "scale": 2,
       "serial": 30
     },
@@ -494,7 +494,7 @@
       "look": "Day",
       "file": "031-people--verification--reject-dialog--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1160,
       "scale": 2,
       "serial": 31
     },
@@ -510,7 +510,7 @@
       "look": "Night",
       "file": "032-people--verification--reject-dialog--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1160,
       "scale": 2,
       "serial": 32
     },
@@ -654,7 +654,7 @@
       "look": "Day",
       "file": "041-marketplace--listings-and-reports--report--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1079,
       "scale": 2,
       "serial": 41
     },
@@ -670,7 +670,7 @@
       "look": "Night",
       "file": "042-marketplace--listings-and-reports--report--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1079,
       "scale": 2,
       "serial": 42
     },
@@ -686,7 +686,7 @@
       "look": "Day",
       "file": "043-marketplace--listings-and-reports--remove-dialog--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 965,
       "scale": 2,
       "serial": 43
     },
@@ -702,7 +702,7 @@
       "look": "Night",
       "file": "044-marketplace--listings-and-reports--remove-dialog--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 965,
       "scale": 2,
       "serial": 44
     },
@@ -750,7 +750,7 @@
       "look": "Day",
       "file": "047-marketplace--reviews--review-check--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 902,
       "scale": 2,
       "serial": 47
     },
@@ -766,7 +766,7 @@
       "look": "Night",
       "file": "048-marketplace--reviews--review-check--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 902,
       "scale": 2,
       "serial": 48
     },
@@ -1038,7 +1038,7 @@
       "look": "Day",
       "file": "065-money--disputes--case--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1097,
       "scale": 2,
       "serial": 65
     },
@@ -1054,7 +1054,7 @@
       "look": "Night",
       "file": "066-money--disputes--case--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1097,
       "scale": 2,
       "serial": 66
     },
@@ -1198,7 +1198,7 @@
       "look": "Day",
       "file": "075-money--payouts--all--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1128,
       "scale": 2,
       "serial": 75
     },
@@ -1214,7 +1214,7 @@
       "look": "Night",
       "file": "076-money--payouts--all--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1128,
       "scale": 2,
       "serial": 76
     },
@@ -1230,7 +1230,7 @@
       "look": "Day",
       "file": "077-money--payouts--on-hold--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1128,
       "scale": 2,
       "serial": 77
     },
@@ -1246,7 +1246,7 @@
       "look": "Night",
       "file": "078-money--payouts--on-hold--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1128,
       "scale": 2,
       "serial": 78
     },
@@ -1262,7 +1262,7 @@
       "look": "Day",
       "file": "079-money--payouts--account-changes--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 976,
       "scale": 2,
       "serial": 79
     },
@@ -1278,7 +1278,7 @@
       "look": "Night",
       "file": "080-money--payouts--account-changes--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 976,
       "scale": 2,
       "serial": 80
     },
@@ -1294,7 +1294,7 @@
       "look": "Day",
       "file": "081-money--payouts--change-in-48-h-pause--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 976,
       "scale": 2,
       "serial": 81
     },
@@ -1310,7 +1310,7 @@
       "look": "Night",
       "file": "082-money--payouts--change-in-48-h-pause--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 976,
       "scale": 2,
       "serial": 82
     },
@@ -1326,7 +1326,7 @@
       "look": "Day",
       "file": "083-money--payouts--frozen-by-user--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 976,
       "scale": 2,
       "serial": 83
     },
@@ -1342,7 +1342,7 @@
       "look": "Night",
       "file": "084-money--payouts--frozen-by-user--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 976,
       "scale": 2,
       "serial": 84
     },
@@ -1358,7 +1358,7 @@
       "look": "Day",
       "file": "085-money--payouts--first-payout-review--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 976,
       "scale": 2,
       "serial": 85
     },
@@ -1374,7 +1374,7 @@
       "look": "Night",
       "file": "086-money--payouts--first-payout-review--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 976,
       "scale": 2,
       "serial": 86
     },
@@ -1454,7 +1454,7 @@
       "look": "Day",
       "file": "091-money--subscriptions--all--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1103,
       "scale": 2,
       "serial": 91
     },
@@ -1470,7 +1470,7 @@
       "look": "Night",
       "file": "092-money--subscriptions--all--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1103,
       "scale": 2,
       "serial": 92
     },
@@ -1582,7 +1582,7 @@
       "look": "Day",
       "file": "099-compliance--privacy-and-deletion--list--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 99
     },
@@ -1598,7 +1598,7 @@
       "look": "Night",
       "file": "100-compliance--privacy-and-deletion--list--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 100
     },
@@ -1614,7 +1614,7 @@
       "look": "Day",
       "file": "101-compliance--privacy-and-deletion--deletion-30-day-timer--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 101
     },
@@ -1630,7 +1630,7 @@
       "look": "Night",
       "file": "102-compliance--privacy-and-deletion--deletion-30-day-timer--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 102
     },
@@ -1646,7 +1646,7 @@
       "look": "Day",
       "file": "103-compliance--privacy-and-deletion--legal-hold--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 103
     },
@@ -1662,7 +1662,7 @@
       "look": "Night",
       "file": "104-compliance--privacy-and-deletion--legal-hold--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 104
     },
@@ -1678,7 +1678,7 @@
       "look": "Day",
       "file": "105-compliance--privacy-and-deletion--anonymised--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 105
     },
@@ -1694,7 +1694,7 @@
       "look": "Night",
       "file": "106-compliance--privacy-and-deletion--anonymised--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 106
     },
@@ -1710,7 +1710,7 @@
       "look": "Day",
       "file": "107-compliance--privacy-and-deletion--download-request--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 107
     },
@@ -1726,7 +1726,7 @@
       "look": "Night",
       "file": "108-compliance--privacy-and-deletion--download-request--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 1067,
       "scale": 2,
       "serial": 108
     },
@@ -1774,7 +1774,7 @@
       "look": "Day",
       "file": "111-compliance--audit-log--super-admin--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 911,
       "scale": 2,
       "serial": 111
     },
@@ -1790,7 +1790,7 @@
       "look": "Night",
       "file": "112-compliance--audit-log--super-admin--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 911,
       "scale": 2,
       "serial": 112
     },
@@ -1870,7 +1870,7 @@
       "look": "Day",
       "file": "117-compliance--settings--policies--day.png",
       "width": 1440,
-      "height": 900,
+      "height": 960,
       "scale": 2,
       "serial": 117
     },
@@ -1886,7 +1886,7 @@
       "look": "Night",
       "file": "118-compliance--settings--policies--night.png",
       "width": 1440,
-      "height": 900,
+      "height": 960,
       "scale": 2,
       "serial": 118
     },

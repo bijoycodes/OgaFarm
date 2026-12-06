@@ -49,8 +49,10 @@ for (const gi of groups) {
 
   const pairW = W * 2 + PAIR_GAP;
   const width = PAD * 2 + Math.max(...rows.map(r => r.states.length * pairW + (r.states.length - 1) * STATE_GAP));
-  const rowH = CAP_H + LOOK_H + H;
-  const height = PAD + HEAD_H + rows.length * rowH + (rows.length - 1) * ROW_GAP + PAD;
+  // full-page images: each frame is as tall as its image; a row is as tall as its tallest frame
+  const hOf = shot => shot?.height ?? H;
+  const rowHs = rows.map(r => CAP_H + LOOK_H + Math.max(...r.states.flatMap(st => [hOf(st.day), hOf(st.night)])));
+  const height = PAD + HEAD_H + rowHs.reduce((a, b) => a + b, 0) + (rows.length - 1) * ROW_GAP + PAD;
   const totalImages = rows.reduce((n, r) => n + r.states.length * 2, 0);
 
   let defs = '', body = '';
@@ -69,7 +71,7 @@ for (const gi of groups) {
       card += `<text x="${x + (bw ? bw + 12 : 0)}" y="${y + 62}" font-family="${FONT}" font-size="18" font-weight="700" fill="${C.muted}">${esc(st.name)}${r.states.length > 1 ? ` · state ${ti + 1} of ${r.states.length}` : ''}</text>`;
       for (const [k, shot] of [['Day', st.day], ['Night', st.night]]) {
         if (!shot) continue;
-        const fx = k === 'Day' ? x : x + W + PAIR_GAP, fy = y + CAP_H + LOOK_H;
+        const fx = k === 'Day' ? x : x + W + PAIR_GAP, fy = y + CAP_H + LOOK_H, H = hOf(shot);
         defs += `<clipPath id="c${id}${k}"><rect x="${fx}" y="${fy}" width="${W}" height="${H}" rx="${R}"/></clipPath>`;
         card += `<g id="${esc(`${k}`)}">`
           + `<text x="${fx}" y="${fy - 10}" font-family="${FONT}" font-size="14" font-weight="800" letter-spacing="1.5" fill="${C.muted}">${k.toUpperCase()}</text>`
@@ -81,12 +83,12 @@ for (const gi of groups) {
       x += pairW + STATE_GAP;
     });
     body += `<g id="${esc(r.title)}">${rowSvg}</g>`;
-    y += rowH + ROW_GAP;
+    y += rowHs[ri] + ROW_GAP;
   });
 
   const head = `<g id="Header">`
     + `<text x="${PAD}" y="${PAD + 56}" font-family="${DISPLAY}" font-size="64" font-weight="600" fill="${C.ink}">${P.label} · ${esc(group)}</text>`
-    + `<text x="${PAD}" y="${PAD + 104}" font-family="${FONT}" font-size="24" fill="${C.muted}">${rows.length} screens · ${totalImages} frames (every demo state, day and night) · ${P.device(W, H)} · sample data</text>`
+    + `<text x="${PAD}" y="${PAD + 104}" font-family="${FONT}" font-size="24" fill="${C.muted}">${rows.length} screens · ${totalImages} frames (every demo state, day and night) · ${P.device(W, H)}, full page · sample data</text>`
     + `<rect x="${PAD}" y="${PAD + 134}" width="${width - PAD * 2}" height="2" fill="${C.line}"/></g>`;
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`

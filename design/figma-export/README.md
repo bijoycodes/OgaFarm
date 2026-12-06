@@ -5,8 +5,8 @@ Every screen of the OgaFarm **mobile app** and every page of the **admin web con
 ## What's in `output/`
 ```
 output/
-  app/      mobile app (design/app-prototype-staging), phone frames 390×844
-  admin/    admin web console (design/prototype-staging), desktop frames 1440×900
+  app/      mobile app (design/app-prototype-staging), phone frames 390 wide, full page (at least 844 tall)
+  admin/    admin web console (design/prototype-staging), desktop frames 1440 wide, full page (at least 900 tall)
 ```
 
 ### `output/app/`: mobile app
