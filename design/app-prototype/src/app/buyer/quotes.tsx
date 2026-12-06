@@ -64,6 +64,7 @@ export default function Quotes() {
               <Row gap={6} wrap>{t.verified && <Badge tone="ok" icon="shield">Verified</Badge>}{tag && <Badge tone="gold">{tag}</Badge>}</Row>
               <T v="xs" muted>{t.vehicle} · up to {t.payload} · {t.jobs} jobs</T>
               <Rating value={t.rating} count={t.reviews} />
+              {!!t.noCarry && <Row gap={6} style={{ alignItems: 'flex-start' }}><Icon name="alert" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>Won't carry: {t.noCarry.replace(/\.$/, '')}</T></Row>}
               <Row gap={6} style={{ alignItems: 'flex-start' }}><Icon name="clock" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>{when}</T></Row>
             </Choice>
           </Rise>

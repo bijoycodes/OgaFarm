@@ -5,11 +5,13 @@ import type { IconName } from '@/ui/Icon';
 export interface Transporter {
   id: string; name: string; person: string; initials: string; vehicle: string; plate: string; phone: string;
   payload: string; base: string; rating: number; reviews: number; jobs: number; verified: boolean;
+  /** Optional free-text note: items this transporter will not carry. */
+  noCarry?: string;
 }
 
 export const TRANSPORTERS: Record<'ike' | 'okada' | 'cold', Transporter> = {
-  ike: { id: 'ike', name: 'Ike Haulage', person: 'Sunday Ike', initials: 'IH', vehicle: 'Pickup truck', plate: 'AGB 482 KT', phone: '+2348024419087', payload: '1,500 kg', base: 'Issele-Uku, Delta', rating: 4.7, reviews: 31, jobs: 58, verified: true },
-  okada: { id: 'okada', name: 'Tega Express', person: 'Tega Omoru', initials: 'TE', vehicle: 'Motorcycle', plate: 'ASB 117 QA', phone: '+2348031110000', payload: '80 kg', base: 'Asaba, Delta', rating: 4.5, reviews: 12, jobs: 27, verified: true },
+  ike: { id: 'ike', name: 'Ike Haulage', person: 'Sunday Ike', initials: 'IH', vehicle: 'Pickup truck', plate: 'AGB 482 KT', phone: '+2348024419087', payload: '1,500 kg', base: 'Issele-Uku, Delta', rating: 4.7, reviews: 31, jobs: 58, verified: true, noCarry: 'No live animals, no chemicals or pesticides, no fuel or gas.' },
+  okada: { id: 'okada', name: 'Tega Express', person: 'Tega Omoru', initials: 'TE', vehicle: 'Motorcycle', plate: 'ASB 117 QA', phone: '+2348031110000', payload: '80 kg', base: 'Asaba, Delta', rating: 4.5, reviews: 12, jobs: 27, verified: true, noCarry: 'No loads over 80 kg, no frozen food, no glass bottles or crates of eggs.' },
   cold: { id: 'cold', name: 'Agbor Cold Van', person: 'Peter Nwachukwu', initials: 'AC', vehicle: 'Refrigerated van', plate: 'AGR 905 LM', phone: '+2348032220000', payload: '2,000 kg', base: 'Agbor, Delta', rating: 4.9, reviews: 4, jobs: 9, verified: true }
 };
 

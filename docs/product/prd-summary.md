@@ -245,7 +245,7 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - R4 Atomic stock reservation. Urgent pickup window. Expiry when the sell-by date passes.
 
 ### F12 Transport and order tracking (P0)
-- R1 Transporter onboarding: name exactly as on ID, display name, phone, vehicle type (motorcycle, keke, pickup, small or large truck, refrigerated, air cargo, other), plate, operating location, service areas, max payload, capacity in 50/100 kg bags, bio, photo, private documents (F03).
+- R1 Transporter onboarding: name exactly as on ID, display name, phone, vehicle type (motorcycle, keke, pickup, small or large truck, refrigerated, air cargo, other), plate, operating location, service areas, max payload, capacity in 50/100 kg bags, an optional free-text note of **items they won't carry** (shown on their profile and with their quotes), bio, photo, private documents (F03).
 - R2 Public transporter profile after approval. **Unverified transporters cannot be assigned** (U12).
 - R3 Flow: request transport quote → transporters bid → buyer accepts → assignment (driver name and phone shared with the ordering party) → pickup verified → in transit → delivered.
 - R4 Capacity guard: block an assignment when payload or bag capacity is exceeded.

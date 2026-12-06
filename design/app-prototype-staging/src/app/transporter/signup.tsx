@@ -10,6 +10,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { radius } from '@/theme/tokens';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Alert, Badge, Button, Card, Checklist, Chip, Empty, Field, Input, Press, Rise, Row, Steps, T } from '@/ui/kit';
+import { TextArea } from '@/ui/market';
 import { PhoneInput } from '@/ui/pickers';
 import { Screen } from '@/ui/screen';
 import { Select } from '@/ui/select';
@@ -46,6 +47,7 @@ function TransporterSignup() {
   const [plate, setPlate] = useState(sunday ? 'AGB 482 KT' : '');
   const [load, setLoad] = useState('1500');
   const [bags, setBags] = useState('25');
+  const [noCarry, setNoCarry] = useState(sunday ? 'No live animals, no chemicals or pesticides, no fuel or gas.' : '');
   const [areas, setAreas] = useState(['Aniocha North', 'Oshimili South (Asaba)', 'Ika South (Agbor)']);
   const [id, setId] = useState(false);
   const [bill, setBill] = useState(false);
@@ -94,6 +96,7 @@ function TransporterSignup() {
             <View style={{ flex: 1 }}><Field label="50 kg bags that fit"><Input value={bags} onChangeText={t => setBags(t.replace(/\D/g, ''))} keyboardType="number-pad" /></Field></View>
           </Row>
           <Field label="Areas you cover" hint="More areas bring more requests."><Select multiple label="Areas you cover" options={AREAS} value={areas} onChange={setAreas} placeholder="Choose your areas" /></Field>
+          <Field label="Items you won't carry (optional)" hint="Shown on your profile and with your quotes, so buyers know before they choose you."><TextArea value={noCarry} onChangeText={setNoCarry} maxLength={500} placeholder="e.g. No live animals, no chemicals or pesticides, no frozen food." accessibilityLabel="Items you won't carry" /></Field>
         </Card>
       </Rise>
 

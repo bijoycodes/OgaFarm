@@ -63,6 +63,10 @@ export default function Profile() {
         <Card>
           <T v="h3">Vehicle and capacity</T>
           <Kv rows={[['Vehicle', `${t.vehicle} · ${t.plate}`], ['Max load', t.payload], ['Areas', 'Aniocha North, Asaba, Agbor']]} />
+          <View style={{ gap: 4 }}>
+            <T v="label">Items I won't carry</T>
+            <T v="small" muted>{t.noCarry || 'None added. You can add a note in Edit vehicle and capacity.'}</T>
+          </View>
         </Card>
       </Rise>
 
@@ -70,7 +74,7 @@ export default function Profile() {
         <T v="eyebrow">Your business</T>
         <ListCard>
           <ListRow first icon="wallet" title="Payouts" sub="₦6,500 on the way · paid every weekday" onPress={() => nav.push('/transporter/payouts', 'default')} />
-          <ListRow icon="truck" title="Edit vehicle and capacity" sub="Change vehicle, plate or load" onPress={() => nav.push('/transporter/signup', 'default')} />
+          <ListRow icon="truck" title="Edit vehicle and capacity" sub="Change vehicle, plate, load or items you won't carry" onPress={() => nav.push('/transporter/signup', 'default')} />
           <ListRow icon="map" title="Areas you cover" sub="3 areas" onPress={() => toast('Areas open')} />
           <ListRow icon="doc" title="Documents" sub={verified ? 'ID and utility bill approved' : 'Under review'} right={<Badge tone={verified ? 'ok' : 'warn'} align="center">{verified ? 'Verified' : 'Pending'}</Badge>} />
         </ListCard>
