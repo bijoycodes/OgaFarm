@@ -71,7 +71,7 @@ export function Overview() {
         </Section>}
         {can('payments') && <Section title="Gateway">
           <div className="row" style={{ gap: 8 }}><Icon name="check" /><span className="small"><b>Connected</b> · marketplace split on</span></div>
-          <p className="xs muted">Last payment {PAYMENTS[0].when.toLowerCase()} · provider to be confirmed (Paystack or Flutterwave).</p>
+          <p className="xs muted">Last payment {PAYMENTS[0].when.toLowerCase()} · through Flutterwave.</p>
         </Section>}
       </div>
     </div>

@@ -33,7 +33,7 @@ export default function Payment() {
           <View style={{ width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', backgroundColor: look[0] }}><Icon name={look[2]} size={34} color={look[1]} weight="bold" /></View>
           {state === 'pending' && <>
             <T v="h2" center>Confirming your payment</T>
-            <T v="small" muted center>We switch on your plan only after the payment provider confirms it. This usually takes under a minute.</T>
+            <T v="small" muted center>We switch on your plan only after Flutterwave confirms it. This usually takes under a minute.</T>
             <Skel h={8} r={4} />
             <T v="xs" muted center>Reference OGF-SUB-88213 · You can leave this screen. We will notify you.</T>
           </>}

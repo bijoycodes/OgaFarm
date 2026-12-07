@@ -32,7 +32,7 @@ export default function Order() {
     <Screen>
       <Stack.Screen options={{ title: 'Order OGF-10421' }} />
       <Rise>{state === 'confirming'
-        ? <Empty icon="clock" tone="warn" title="Confirming your payment">Your stock is held. We confirm the order as soon as the payment provider confirms your payment.</Empty>
+        ? <Empty icon="clock" tone="warn" title="Confirming your payment">Your stock is held. We confirm the order as soon as Flutterwave confirms your payment.</Empty>
         : <Empty icon="alert" tone="danger" title="Payment failed" action={<Button title="Try again" onPress={() => nav.replace('/buyer/checkout', 'pickup')} />}>No money was taken and the stock was released. You can try again while the farmer still has stock.</Empty>}
       </Rise>
     </Screen>

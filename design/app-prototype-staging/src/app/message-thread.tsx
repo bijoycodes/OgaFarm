@@ -45,7 +45,7 @@ export default function Thread() {
     )}>
       <Stack.Screen options={{ title: t.who }} />
       {sq ? (
-        <Card onPress={() => nav.push('/buyer/supplier-quote', 'quoted')} style={{ borderColor: c.primary, borderWidth: 1.5 }}>
+        <Card style={{ borderColor: c.primary, borderWidth: 1.5 }}>
           <Row between><T v="eyebrow">Quote {SUPPLIER_QUOTE.id}</T><Badge tone="warn" icon="clock">Expires {SUPPLIER_QUOTE.expires}</Badge></Row>
           <T v="label">{t.about} · {SUPPLIER_QUOTE.qty} bags</T>
           <Kv rows={[['Price', `${naira(SUPPLIER_QUOTE.unitPrice)} per bag`], ['Delivery', `${naira(SUPPLIER_QUOTE.delivery)} · ${SUPPLIER_QUOTE.ready}`], ['Stock', 'Confirmed']]} />

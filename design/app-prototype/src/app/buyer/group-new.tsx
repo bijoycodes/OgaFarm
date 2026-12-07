@@ -50,7 +50,7 @@ export default function GroupNew() {
       <Stack.Screen options={{ title: 'Group requested', headerBackVisible: false }} />
       <Rise><Empty icon="check" tone="ok" title="Sent to Okafor Family Farm">The farmer sets the group price and approves your pickup point, usually within a day. Then you can invite people.</Empty></Rise>
       <Rise i={1}><Card><T v="h3">What happens next</T><Checklist items={[['Group requested', true], ['Farmer sets the price and approves the pickup point', false], ['You share the link and people join', false], ['Each member pays their own share', false], ['The farm prepares the order when the group is full', false]]} /></Card></Rise>
-      <Rise i={2}><Alert tone="info" icon="lock">You never collect money from anyone. Each member pays their own share through our payment provider, and gets a full refund if the group does not fill.</Alert></Rise>
+      <Rise i={2}><Alert tone="info" icon="lock">You never collect money from anyone. Each member pays their own share through Flutterwave, and gets a full refund if the group does not fill.</Alert></Rise>
     </Screen>
   );
 

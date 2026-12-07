@@ -45,7 +45,7 @@ export default function Privacy() {
         <ListCard>
           <ListRow first danger icon="close" title="Delete my account" sub="Switched off at once · 30 days to cancel" onPress={() => nav.push('/delete-account', 'warning')} />
         </ListCard>
-        <T v="xs" muted>Privacy questions and deletion requests can also go to info@chatplianceconsultancy.com.</T>
+        <T v="xs" muted>Privacy questions and deletion requests can also go to privacy@farmoga.com.</T>
       </Rise>
     </Screen>
   );

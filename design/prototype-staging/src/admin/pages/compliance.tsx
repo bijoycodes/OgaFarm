@@ -109,13 +109,13 @@ export function Settings() {
         <Btn onClick={() => confirm({ title: 'Save new prices?', ok: 'Save and notify users', body: 'Existing subscribers are told 30 days before the new price applies to their next renewal.', onOk: () => toast('Prices saved. Notice scheduled.') })}>Save prices</Btn>
       </Section>
       <Section title="Payment gateway">
-        <Kv rows={[['Provider', 'To be confirmed (Paystack or Flutterwave)'], ['Mode', 'Marketplace split'], ['Gateway fee', '1.5% + ₦100, capped at ₦2,000 (sample)'], ['Who pays the fee', 'Buyer (products, delivery), subscriber (plans)'], ['OgaFarm commission', 'None'], ['Settlement currency', 'NGN to sellers · CAD/USD for Chatpliance']]} />
+        <Kv rows={[['Provider', 'Flutterwave (holds and releases marketplace money)'], ['Mode', 'Marketplace split'], ['Gateway fee', '1.5% + ₦100, capped at ₦2,000 (sample)'], ['Who pays the fee', 'Buyer (products, delivery), subscriber (plans)'], ['OgaFarm commission', 'None'], ['Settlement currency', 'NGN to sellers · CAD/USD for Chatpliance']]} />
         <Toggle locked label="Marketplace payments live" sub="Stays off until the legal and regulatory check is done (Marketplace policy §4)." onChange={() => toast('Can’t switch on: the legal and regulatory check is not recorded yet')} />
         <Toggle label="Auto-renew for subscriptions" sub="Waiting for the client’s decision." on />
       </Section>
     </div>}
     {tab === 'Policies' && <Table head={['Policy', 'Version', 'Effective', 'Users accepted', '']}
-      rows={[['Terms and conditions', '1.0', 'April 2026', '9,820'], ['Privacy and data protection', '1.0', 'April 2026', '9,820'], ['Billing and refunds', '1.0', 'To be set', '171'], ['Marketplace payments', '1.0', 'April 2026', '—'], ['Product safety', '1.0', 'April 2026', '214 sellers'], ['Acceptable use', '1.0', 'To be set', '—'], ['Cookies', '1.0', 'April 2026', '—'], ['Marketing consent', '1.0', 'To be set', '2,140 opted in'], ['Data retention and deletion', '1.0', 'To be set', '—']]
+      rows={[['Terms and conditions', '1.0', 'April 2027', '9,820'], ['Privacy and data protection', '1.0', 'April 2027', '9,820'], ['Billing and refunds', '1.0', 'To be set', '171'], ['Marketplace payments', '1.0', 'April 2027', '—'], ['Product safety', '1.0', 'April 2027', '214 sellers'], ['Acceptable use', '1.0', 'To be set', '—'], ['Cookies', '1.0', 'April 2027', '—'], ['Marketing consent', '1.0', 'To be set', '2,140 opted in'], ['Data retention and deletion', '1.0', 'To be set', '—']]
         .map(([n, v, e, u]) => ({ key: n, cells: [<b>{n}</b>, v, e, u, <Btn size="sm" variant="soft" icon="upload" onClick={() => toast('New version uploaded as draft. Users accept it on next sign-in.')}>New version</Btn>] }))} />}
     {tab === 'Staff' && <>
       <Table head={['Staff', 'Role', 'Email', 'Last sign-in']} rows={(Object.keys(STAFF) as Role[]).map(r => ({ key: r, cells: [<Who name={STAFF[r].name} />, STAFF[r].title, STAFF[r].email, r === 'super' ? 'Now' : 'Today'] }))} />
@@ -123,8 +123,9 @@ export function Settings() {
     </>}
     {tab === 'Rules' && <div className="g2">
       <Section title="Orders and payouts"><Kv rows={[['Payment terms', '100% up front'], ['Dispute window', '48 h after delivery or pickup'], ['Payout run', 'Weekdays, 4 pm'], ['Hide a listing after', '3 safety reports']]} /></Section>
-      <Section title="Accounts"><Kv rows={[['Minimum age', '18'], ['Admin session timeout', '30 min idle'], ['Wrong tries before lock', '5 passwords (sign in) · 3 codes (handover)'], ['Grace period after a failed renewal', '7 days']]} /></Section>
+      <Section title="Accounts"><Kv rows={[['Minimum age', '18'], ['Sign-up', 'Email required · phone optional'], ['Admin session timeout', '30 min idle'], ['Wrong tries before lock', '5 passwords (sign in) · 3 codes (handover)'], ['Grace period after a failed renewal', '7 days']]} /></Section>
+      <Section title="Contact mailboxes"><Kv rows={[['Main', 'info@farmoga.com'], ['Help and complaints', 'support@farmoga.com'], ['Privacy and deletion', 'privacy@farmoga.com'], ['Billing and refunds', 'billing@farmoga.com'], ['Marketing', 'marketing@farmoga.com'], ['Logistics and partners', 'partnerships@farmoga.com']]} /></Section>
     </div>}
-    <p className="xs muted row" style={{ gap: 6 }}><Icon name="info" size={14} />Operated by Chatpliance Inc., Canada. Amounts in Nigerian naira, e.g. {naira(45000)}.</p>
+    <p className="xs muted row" style={{ gap: 6 }}><Icon name="info" size={14} />Operated by Chatpliance Inc., 1025 King Street East, Unit 107, Cambridge, Ontario N3H 3P5, Canada. Amounts in Nigerian naira, e.g. {naira(45000)}.</p>
   </>;
 }

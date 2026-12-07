@@ -1,0 +1,55 @@
+Hi,
+
+Following our last meeting, here is our update on the points you asked about. We kept everything simple so we can launch faster.
+
+*1. Figma update*
+
+We also updated the Figma as per your instructions. Please check it:
+
+- *Safer payout account change:* the user needs their password and a code sent to their email. The bank account name must match their verified name. Payouts pause for 48 hours after a change, and the user gets an email with a "This wasn't me" button. Only one change every 30 days.
+- *No SMS:* all messages now go by email or in the app.
+- *Transporter note:* transporters can add the items they won't carry. Buyers see it on their profile and quotes.
+- *Admin:* new screens to see payout account changes, approve or hold a first payout, and see the history.
+- Every page is now a full-page screenshot, so you can see the whole screen.
+
+*2. Shipping companies*
+
+*Our suggestion (easy, nothing new to build):*
+Shipping companies join the same way as transporters. Each driver or vehicle signs up for free, gets verified, and bids on delivery jobs. The company can tell its drivers to join OgaFarm.
+
+*Later (after launch):*
+We can add a company account, where one company manages all its drivers, and connect a big logistics partner for international shipping.
+
+*3. Payment*
+
+*Our suggestion: keep the plan you approved.*
+
+- The buyer pays the full amount at checkout through Flutterwave.
+- *Flutterwave holds the money, not OgaFarm.* (Holding other people's money ourselves may need a licence. Please confirm with your legal adviser.)
+- The farmer sees "payment confirmed" before preparing the order, so they know the money is real.
+- The farmer gets paid *48 hours after the buyer confirms delivery with their PIN*, if there is no complaint.
+
+*This solves both problems:*
+
+- *Buyer pays, farmer doesn't send:* the farmer gets nothing until the buyer gives the PIN. If the farmer doesn't send within *72 hours*, the buyer gets a full refund and the farmer gets a warning. Repeated problems can lead to suspension.
+- *Farmer is afraid to send first:* the money is already paid and locked, so it is safe. The buyer pays for transport, not the farmer. The pickup code proves the farmer handed over the goods.
+
+We don't recommend farmers taking payment directly, because then we can't protect or refund the buyer.
+
+*4. Local payment (Flutterwave)*
+
+Yes, people can pay their usual local way. We will use Flutterwave's normal checkout, so all of these work with no extra work from us:
+
+- Bank transfer
+- Cards (Verve, Mastercard, Visa)
+- USSD (works without internet)
+- Foreign cards for diaspora buyers
+
+Refunds also go through Flutterwave. Before launch, we will confirm with Flutterwave that it can hold payouts for 48 hours.
+
+*What we need from you*
+
+1. Are you okay with shipping companies joining as transporters for now?
+2. Are you okay with the payment plan above and the 72-hour time limit for sending an order?
+
+Thank you!

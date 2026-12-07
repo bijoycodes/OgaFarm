@@ -13,9 +13,9 @@ import { Screen } from '@/ui/screen';
 type Refund = { id: string; what: string; kind: 'Full refund' | 'Partial refund'; amount: number; of: number; to: string; status: string; steps: [string, string?][]; done: number };
 const REFUNDS: Refund[] = [
   { id: 'RF-1093', what: 'Group G-163 · Catfish (did not fill)', kind: 'Full refund', amount: 14200, of: 14200, to: 'Card ending 4417', status: 'Refund started',
-    steps: [['Approved', '18 Nov · automatic, group did not fill'], ['Sent to payment provider', '19 Nov'], ['At your bank', 'Usually 3–5 business days'], ['Received', '']], done: 2 },
+    steps: [['Approved', '18 Nov · automatic, group did not fill'], ['Sent to Flutterwave', '19 Nov'], ['At your bank', 'Usually 3–5 business days'], ['Received', '']], done: 2 },
   { id: 'RF-1088', what: 'Order OGF-10452 · 8 kg tomatoes short', kind: 'Partial refund', amount: 2800, of: 27500, to: 'Card ending 4417', status: 'Refunded',
-    steps: [['Approved', '25 Nov · OgaFarm support, case DSP-2031'], ['Sent to payment provider', '26 Nov'], ['At your bank', '27 Nov'], ['Received', '28 Nov']], done: 4 }
+    steps: [['Approved', '25 Nov · OgaFarm support, case DSP-2031'], ['Sent to Flutterwave', '26 Nov'], ['At your bank', '27 Nov'], ['Received', '28 Nov']], done: 4 }
 ];
 
 export default function Refunds() {

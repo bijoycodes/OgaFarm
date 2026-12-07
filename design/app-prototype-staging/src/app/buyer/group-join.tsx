@@ -35,7 +35,7 @@ export default function GroupJoin() {
       <Button title="Invite someone" icon="share" variant="ghost" onPress={() => nav.replace('/buyer/group', 'open')} />
     </>}>
       <Stack.Screen options={{ title: 'You joined', headerBackVisible: false }} />
-      <Rise><Empty icon="check" tone="ok" title={`You are in: ${naira(total + fee)} paid`}>Your payment is held by our payment provider, not by OgaFarm or the organiser. If the group does not fill by {G.deadline}, you get a full refund.</Empty></Rise>
+      <Rise><Empty icon="check" tone="ok" title={`You are in: ${naira(total + fee)} paid`}>Your payment is held by Flutterwave, not by OgaFarm or the organiser. If the group does not fill by {G.deadline}, you get a full refund.</Empty></Rise>
       <Rise i={1}><Card><FundBar paid={paid + shares} target={G.target} cap={G.cap} /><T v="xs" muted>{Math.max(0, G.target - paid - shares)} more shares needed. Share the link to fill it faster.</T></Card></Rise>
       <Rise i={2}><Alert tone="info" icon="bell">We tell you when the group is full, when the farm is packing, and the day before collection.</Alert></Rise>
     </Screen>

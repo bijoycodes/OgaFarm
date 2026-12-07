@@ -80,7 +80,7 @@ export default function Group() {
           <Card>
             <Row between><T v="h3">Funding</T>{live && <Badge tone="warn" icon="clock">Closes {G.deadline}</Badge>}</Row>
             <FundBar paid={state === 'funded' ? 14 : paid} target={G.target} cap={G.cap} />
-            <T v="xs" muted>{live ? `Needs ${G.target - paid} more paid shares. The farm can supply up to ${G.cap} shares; after that the group is closed.` : 'Target reached and capped at the farm’s stock. Payments are held by our payment provider until collection.'}</T>
+            <T v="xs" muted>{live ? `Needs ${G.target - paid} more paid shares. The farm can supply up to ${G.cap} shares; after that the group is closed.` : 'Target reached and capped at the farm’s stock. Payments are held by Flutterwave until collection.'}</T>
           </Card>
         </Rise>
       )}
@@ -137,7 +137,7 @@ export default function Group() {
                 </Row>
               </View>
             ))}
-            <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="lock" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>Members see first names only. Each person pays their own share through our payment provider. Nobody collects money for others.</T></Row>
+            <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="lock" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>Members see first names only. Each person pays their own share through Flutterwave. Nobody collects money for others.</T></Row>
           </Card>
         </Rise>
       )}

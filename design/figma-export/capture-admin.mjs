@@ -94,7 +94,7 @@ const MAX_H = 16000;
 const hiddenHeight = () => page.evaluate(() => {
   let best = document.documentElement.scrollHeight - innerHeight;
   for (const el of document.querySelectorAll('*')) {
-    if (!/(auto|scroll)/.test(getComputedStyle(el).overflowY) || el.clientWidth < 300) continue;
+    if (!/(auto|scroll)/.test(getComputedStyle(el).overflowY) || el.clientWidth < 200) continue;
     best = Math.max(best, el.scrollHeight - el.clientHeight);
   }
   return best;

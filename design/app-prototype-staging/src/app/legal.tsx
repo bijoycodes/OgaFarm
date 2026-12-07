@@ -47,7 +47,7 @@ export default function Legal() {
           ))}
         </Card>
       </Rise>
-      <Rise i={2}><T v="xs" muted>This summary does not replace the full policy. Questions: Info@chatplianceconsultancy.com</T></Rise>
+      <Rise i={2}><T v="xs" muted>This summary does not replace the full policy. Questions: info@farmoga.com · OgaFarm (Chatpliance Inc.), 1025 King Street East, Unit 107, Cambridge, Ontario N3H 3P5, Canada</T></Rise>
       <Button title="All policies" variant="ghost" onPress={() => nav.state('/legal', 'index')} />
     </Screen>
   );

@@ -39,7 +39,7 @@ export default function DeleteAccount() {
       <Rise><Empty icon="clock" tone="warn" title="Your account is switched off">Nobody can see your profile or listings now. You have 30 days to change your mind. On 1 Jan 2027 your personal details are removed or anonymised.</Empty></Rise>
       <Rise i={1}><Card><Kv rows={[['Requested', 'Tue 2 Dec 2026'], ['You can cancel until', 'Wed 31 Dec 2026'], ['Personal details removed', 'Thu 1 Jan 2027'], ['Reference', 'DEL-0091']]} /></Card></Rise>
       <Rise i={2}><Card tone="sunken"><T v="h3">What we keep, and why</T><Kv rows={[['Orders, payments and invoices', '6 years, under an anonymous ID · tax and accounting law'], ['Records of open disputes', 'Until resolved'], ['Marketing opt-out', 'So we never message you again'], ['Encrypted backups', 'Up to 90 days, then gone']]} /></Card></Rise>
-      <Rise i={3}><Alert tone="info" icon="mail">We email you now, and again when it is complete, listing what was kept and why. You can also ask about it at info@chatplianceconsultancy.com.</Alert></Rise>
+      <Rise i={3}><Alert tone="info" icon="mail">We email you now, and again when it is complete, listing what was kept and why. You can also ask about it at privacy@farmoga.com.</Alert></Rise>
     </Screen>
   );
 

@@ -42,7 +42,7 @@ export default function Account() {
         <ListCard>
           <ListRow first icon="user" title="Personal details" sub="Name, phone, email" onPress={open('Personal details')} />
           <ListRow icon="pin" title="Saved addresses" sub={address} onPress={open('Saved addresses')} />
-          <ListRow icon="card" title="Payment methods" sub="Cards saved with our payment provider" onPress={open('Payment methods')} />
+          <ListRow icon="card" title="Payment methods" sub="Cards saved with Flutterwave" onPress={open('Payment methods')} />
           {payee && <ListRow icon="wallet" title="Payouts" sub="Where and when you get paid" onPress={() => nav.push(`/${payee}/payouts`, 'default')} />}
           <ListRow icon="coins" title="Refunds" sub="Status of refunds, or ask about a charge" onPress={() => nav.push('/refunds', 'default')} />
         </ListCard>

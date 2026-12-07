@@ -1,6 +1,6 @@
 {
-  "app": "http://localhost:8090",
-  "captured": "2026-12-06T05:26:48.092Z",
+  "app": "http://localhost:8084",
+  "captured": "2026-12-07T08:38:27.582Z",
   "screens": [
     {
       "group": "Sign-in & account",
@@ -654,7 +654,7 @@
       "look": "Day",
       "file": "041-sign-in-account--legal-and-policies--billing--day.png",
       "width": 390,
-      "height": 942,
+      "height": 1011,
       "scale": 2,
       "serial": 41
     },
@@ -670,7 +670,7 @@
       "look": "Night",
       "file": "042-sign-in-account--legal-and-policies--billing--night.png",
       "width": 390,
-      "height": 942,
+      "height": 1011,
       "scale": 2,
       "serial": 42
     },
@@ -846,7 +846,7 @@
       "look": "Day",
       "file": "053-sign-in-account--legal-and-policies--data-retention--day.png",
       "width": 390,
-      "height": 950,
+      "height": 967,
       "scale": 2,
       "serial": 53
     },
@@ -862,7 +862,7 @@
       "look": "Night",
       "file": "054-sign-in-account--legal-and-policies--data-retention--night.png",
       "width": 390,
-      "height": 950,
+      "height": 967,
       "scale": 2,
       "serial": 54
     },
@@ -1134,7 +1134,7 @@
       "look": "Day",
       "file": "071-sign-in-account--delete-account--scheduled--day.png",
       "width": 390,
-      "height": 1020,
+      "height": 1000,
       "scale": 2,
       "serial": 71
     },
@@ -1150,7 +1150,7 @@
       "look": "Night",
       "file": "072-sign-in-account--delete-account--scheduled--night.png",
       "width": 390,
-      "height": 1020,
+      "height": 1000,
       "scale": 2,
       "serial": 72
     },
@@ -1710,7 +1710,7 @@
       "look": "Day",
       "file": "107-buyer--order-status-and-tracking--driver-assigned--day.png",
       "width": 390,
-      "height": 1456,
+      "height": 1439,
       "scale": 2,
       "serial": 107
     },
@@ -1726,7 +1726,7 @@
       "look": "Night",
       "file": "108-buyer--order-status-and-tracking--driver-assigned--night.png",
       "width": 390,
-      "height": 1456,
+      "height": 1439,
       "scale": 2,
       "serial": 108
     },
@@ -1742,7 +1742,7 @@
       "look": "Day",
       "file": "109-buyer--order-status-and-tracking--in-transit--day.png",
       "width": 390,
-      "height": 1518,
+      "height": 1501,
       "scale": 2,
       "serial": 109
     },
@@ -1758,7 +1758,7 @@
       "look": "Night",
       "file": "110-buyer--order-status-and-tracking--in-transit--night.png",
       "width": 390,
-      "height": 1518,
+      "height": 1501,
       "scale": 2,
       "serial": 110
     },
@@ -1774,7 +1774,7 @@
       "look": "Day",
       "file": "111-buyer--order-status-and-tracking--delivered--day.png",
       "width": 390,
-      "height": 1577,
+      "height": 1560,
       "scale": 2,
       "serial": 111
     },
@@ -1790,7 +1790,7 @@
       "look": "Night",
       "file": "112-buyer--order-status-and-tracking--delivered--night.png",
       "width": 390,
-      "height": 1577,
+      "height": 1560,
       "scale": 2,
       "serial": 112
     },
@@ -2446,7 +2446,7 @@
       "look": "Day",
       "file": "153-buyer--supplier-quote-accept-and-pay--quoted--day.png",
       "width": 390,
-      "height": 1661,
+      "height": 1644,
       "scale": 2,
       "serial": 153
     },
@@ -2462,7 +2462,7 @@
       "look": "Night",
       "file": "154-buyer--supplier-quote-accept-and-pay--quoted--night.png",
       "width": 390,
-      "height": 1661,
+      "height": 1644,
       "scale": 2,
       "serial": 154
     },
@@ -2478,7 +2478,7 @@
       "look": "Day",
       "file": "155-buyer--supplier-quote-accept-and-pay--accepted-and-paid--day.png",
       "width": 390,
-      "height": 1893,
+      "height": 1876,
       "scale": 2,
       "serial": 155
     },
@@ -2494,7 +2494,7 @@
       "look": "Night",
       "file": "156-buyer--supplier-quote-accept-and-pay--accepted-and-paid--night.png",
       "width": 390,
-      "height": 1893,
+      "height": 1876,
       "scale": 2,
       "serial": 156
     },
@@ -7726,7 +7726,7 @@
       "look": "Day",
       "file": "483-farm-supplier--payout-account--default--day.png",
       "width": 390,
-      "height": 980,
+      "height": 960,
       "scale": 2,
       "serial": 483
     },
@@ -7742,7 +7742,7 @@
       "look": "Night",
       "file": "484-farm-supplier--payout-account--default--night.png",
       "width": 390,
-      "height": 980,
+      "height": 960,
       "scale": 2,
       "serial": 484
     },
@@ -7790,7 +7790,7 @@
       "look": "Day",
       "file": "487-farm-supplier--payout-account--name-mismatch--day.png",
       "width": 390,
-      "height": 1021,
+      "height": 1001,
       "scale": 2,
       "serial": 487
     },
@@ -7806,7 +7806,7 @@
       "look": "Night",
       "file": "488-farm-supplier--payout-account--name-mismatch--night.png",
       "width": 390,
-      "height": 1021,
+      "height": 1001,
       "scale": 2,
       "serial": 488
     },

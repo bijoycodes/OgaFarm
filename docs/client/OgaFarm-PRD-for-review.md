@@ -94,7 +94,7 @@ Please check these carefully. They shape how the whole system works.
 | 3.33 | **Payout account protection:** changing the bank account needs the password and a code sent to the email (not SMS), the account name must match the seller's verified name, payouts pause for 48 hours, and the seller gets an alert with a "This wasn't me" button that freezes everything. One change per 30 days, and admin checks risky first payouts |
 
 **Still waiting for your answer**
-- **Payment gateway:** you named Stripe and Flutterwave. Stripe doesn't open accounts for Nigerian businesses or pay out in naira to Nigerian banks. We suggest **Paystack** (owned by Stripe) or **Flutterwave**, both of which support marketplace splits. Which one?
+- **Payment gateway:** you named Stripe and Flutterwave. Stripe doesn't open accounts for Nigerian businesses or pay out in naira to Nigerian banks. We suggest **Paystack** (owned by Stripe) or **Flutterwave**, both of which support marketplace splits. Which one? **Answered: Flutterwave.**
 - **Refund timing:** your note says "one to two-five business days". Is it "refunds start within 5 business days of approval", as in your Billing policy?
 - **Failed group refund:** is the gateway fee refunded too?
 - **Automatic renewal:** offer it at launch, or manual renewal only?

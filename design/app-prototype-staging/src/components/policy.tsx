@@ -18,11 +18,11 @@ import { Screen } from '@/ui/screen';
 import { Select } from '@/ui/select';
 
 /** The gateway is still to be confirmed by the client, so screens name it generically. */
-export const PROVIDER = 'our payment provider';
+export const PROVIDER = 'Flutterwave';
 /** Sample gateway fee: 1.5% + ₦100, capped at ₦2,000 (shown to the buyer on its own line). */
 export const gatewayFee = (n: number) => Math.min(Math.round(n * 0.015) + (n >= 2500 ? 100 : 0), 2000);
 /** Same recipient wording on every checkout. */
-export const paidTo = (who: string) => `Paid securely through ${PROVIDER} to ${who}. OgaFarm never holds your money.`;
+export const paidTo = (who: string) => `Paid securely through ${PROVIDER} to ${who}. Flutterwave holds the money, not OgaFarm.`;
 export const REFUND_TIMING = 'Approved refunds start within 5 business days, back to the way you paid. Your bank may take a few more days.';
 
 /** Itemised payment summary (Marketplace §7): product, delivery, gateway fee, total, recipient, terms. */
