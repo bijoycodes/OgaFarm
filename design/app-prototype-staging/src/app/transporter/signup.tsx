@@ -53,7 +53,7 @@ function TransporterSignup() {
   const [bill, setBill] = useState(false);
   const [photo, setPhoto] = useState(false);
   const motor = veh !== 'Other';
-  const ready = id && bill && !!legal.trim() && (!motor || !!plate.trim()) && !!Number(load);
+  const ready = id && bill && !!legal.trim() && !!phone.trim() && (!motor || !!plate.trim()) && !!Number(load);
 
   if (state === 'submitted') return (
     <Screen footer={<Button title="Go to my dashboard" onPress={() => nav.replace('/transporter/home', 'pending verification')} />}>
@@ -67,7 +67,7 @@ function TransporterSignup() {
   return (
     <Screen keyboard footer={<>
       <Button title="Send for review" icon="check" disabled={!ready} onPress={() => { haptic.success(); setState('submitted'); }} />
-      {!ready && <T v="xs" muted center>Add your ID and utility bill{motor && !plate.trim() ? ', and your plate number' : ''} to continue.</T>}
+      {!ready && <T v="xs" muted center>Add your ID and utility bill{!phone.trim() ? ', your phone number' : ''}{motor && !plate.trim() ? ', and your plate number' : ''} to continue.</T>}
     </>}>
       <Stack.Screen options={{ title: 'Become a transporter' }} />
       <Rise><View style={{ gap: 6 }}><Row between><Badge tone="info" align="center">Transporter sign-up</Badge><T v="xs" muted>Step 2 of 3</T></Row><Steps n={2} of={3} /></View></Rise>
@@ -81,7 +81,7 @@ function TransporterSignup() {
           <T v="h3">Your details</T>
           <Field label="Full name, exactly as on your ID" required hint="It must match your driver's licence or National ID."><Input value={legal} onChangeText={setLegal} autoComplete="name" /></Field>
           <Field label="Name customers will see" hint="Your business name, or your own name."><Input value={shown} onChangeText={setShown} /></Field>
-          <Field label="Phone number (optional)" hint="Recommended, so buyers can call you. Shared with a customer only after you are assigned to their delivery."><PhoneInput value={phone} onChangeText={setPhone} /></Field>
+          <Field label="Phone number" required hint="So buyers can call you. Shared with a customer only after you are assigned to their delivery."><PhoneInput value={phone} onChangeText={setPhone} /></Field>
           <Field label="Where you are based" required><Input value={base} onChangeText={setBase} /></Field>
         </Card>
       </Rise>

@@ -1,4 +1,4 @@
-/* Sign up: one role to start (Buyer by default), email (required) + phone (optional, with country) + password. Code by email, once.
+/* Sign up: one role to start (Buyer by default), email (required) + phone (required, with country; not used to sign in or reset) + password. Code by email, once.
    Terms and age boxes start unticked; marketing is a separate optional box (Terms §1, §4, Marketing policy §3). */
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -29,7 +29,7 @@ export default function Signup() {
       <Rise i={3}><Field label="Email address" required error={bad ? 'Enter a full email address, for example ngozi@example.com.' : undefined}>
         <Input value={bad ? 'ngozi.eze@' : email} onChangeText={setEmail} invalid={bad} keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" />
       </Field></Rise>
-      <Rise i={4}><Field label="Phone number (optional)" hint="So sellers and drivers can call you about orders. We never send codes to your phone."><PhoneInput value={phone} onChangeText={setPhone} /></Field></Rise>
+      <Rise i={4}><Field label="Phone number" required hint="So sellers and drivers can call you about orders. You sign in with your email, not your phone, and we never send codes to it."><PhoneInput value={phone} onChangeText={setPhone} /></Field></Rise>
       <Rise i={5}><Field label="Create a password" required><PasswordInput value={pw} onChangeText={setPw} strength autoComplete="new-password" /></Field></Rise>
       <Rise i={6}><Stack gap={2}>
         <CheckRow label="I am 18 or older." on={adult} onChange={setAdult} />

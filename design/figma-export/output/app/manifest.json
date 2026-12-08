@@ -1,6 +1,6 @@
 {
-  "app": "http://localhost:8084",
-  "captured": "2026-12-07T08:38:27.582Z",
+  "app": "http://localhost:8090",
+  "captured": "2026-12-08T03:00:57.219Z",
   "screens": [
     {
       "group": "Sign-in & account",

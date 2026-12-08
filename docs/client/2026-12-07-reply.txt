@@ -1,0 +1,38 @@
+Hi,
+
+Thank you for your reply. Here are our answers, and we have updated the Figma.
+
+*1. Figma update*
+
+- Your email addresses and Cambridge, Ontario address are now in the legal pages and admin settings.
+- Flutterwave is now named as the payment provider in the app and admin.
+
+Please check it.
+
+*2. Shipping companies*
+
+Agreed, a big company should not register every driver one by one.
+
+*Our recommendation:*
+- *Now:* individual drivers join as transporters (already ready).
+- *Next:* a simple *company account*. One company is verified with its business registration (CAC), adds its own drivers and vehicles, bids on jobs, and gets paid as a company.
+- *Swiftport Express and Triple* can join with a company account. Later, if they have their own system for prices and tracking, we can connect it directly.
+
+Please let us know if you want the company account before launch or right after launch.
+
+*3. Notifications (no SMS)*
+
+Yes, push + in-app + email works well:
+- *Push* arrives even when the app is closed. The app asks the user to allow notifications on first open.
+- *In-app* shows everything inside the app, including order tracking.
+- *Email* is used for sign-up codes, password reset and security messages.
+
+So yes, push + in-app is good for order tracking.
+
+About people without email: we keep email required, because it keeps accounts safe without SMS. A free Gmail takes a few minutes, and our team or agents can help farmers create one during onboarding. Phone number stays optional, so buyers and drivers can still call each other.
+
+*4. Payment*
+
+Thank you for agreeing. Flutterwave holds the money, and OgaFarm does not. We will use *48 hours* after the buyer's PIN, so there is enough time for traffic and delays.
+
+Thank you!

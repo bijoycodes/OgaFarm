@@ -123,7 +123,7 @@ export function Settings() {
     </>}
     {tab === 'Rules' && <div className="g2">
       <Section title="Orders and payouts"><Kv rows={[['Payment terms', '100% up front'], ['Dispute window', '48 h after delivery or pickup'], ['Payout run', 'Weekdays, 4 pm'], ['Hide a listing after', '3 safety reports']]} /></Section>
-      <Section title="Accounts"><Kv rows={[['Minimum age', '18'], ['Sign-up', 'Email required · phone optional'], ['Admin session timeout', '30 min idle'], ['Wrong tries before lock', '5 passwords (sign in) · 3 codes (handover)'], ['Grace period after a failed renewal', '7 days']]} /></Section>
+      <Section title="Accounts"><Kv rows={[['Minimum age', '18'], ['Sign-up', 'Email and phone required · sign-in and reset by email only'], ['Admin session timeout', '30 min idle'], ['Wrong tries before lock', '5 passwords (sign in) · 3 codes (handover)'], ['Grace period after a failed renewal', '7 days']]} /></Section>
       <Section title="Contact mailboxes"><Kv rows={[['Main', 'info@farmoga.com'], ['Help and complaints', 'support@farmoga.com'], ['Privacy and deletion', 'privacy@farmoga.com'], ['Billing and refunds', 'billing@farmoga.com'], ['Marketing', 'marketing@farmoga.com'], ['Logistics and partners', 'partnerships@farmoga.com']]} /></Section>
     </div>}
     <p className="xs muted row" style={{ gap: 6 }}><Icon name="info" size={14} />Operated by Chatpliance Inc., 1025 King Street East, Unit 107, Cambridge, Ontario N3H 3P5, Canada. Amounts in Nigerian naira, e.g. {naira(45000)}.</p>
