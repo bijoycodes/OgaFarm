@@ -100,7 +100,7 @@ export default function Rfq() {
 
       {air && <>
         <Rise i={1}><Alert tone="warn" icon="clock" title="Waiting for the logistics provider">Skyline Cargo is checking that 500 kg of fresh tomatoes can fly Asaba → London, and is pricing the freight. Usually 1–2 business days. You cannot pay until both are confirmed.</Alert></Rise>
-        <Rise i={3}><Card><T v="h3">International shipment</T><Kv rows={[['Seller', 'Okafor Family Farm · accepted'], ['Goods', naira(chosen.total)], ['Air freight', 'Skyline Cargo · quote pending'], ['Shipment allowed', 'Checking'], ['Freight quote', 'Waiting'], ['Customs and duties', 'Shown with the freight quote']]} /></Card></Rise>
+        <Rise i={3}><Card><T v="h3">International shipment</T><Kv rows={[['Seller', 'Okafor Family Farm · accepted'], ['Goods', naira(chosen.total)], ['Air freight', 'Skyline Cargo · quote pending'], ['Shipment allowed', 'Checking'], ['Freight quote', 'Waiting'], ['Customs and duties', 'Shown with the freight quote']]} /><Button title="Check the shipping rules" icon="route" variant="secondary" small onPress={() => nav.push('/goods-advisory', 'United Kingdom')} /></Card></Rise>
       </>}
 
       {(state === 'accepted' || state === 'ordered') && <>

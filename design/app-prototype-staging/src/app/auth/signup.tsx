@@ -26,7 +26,7 @@ export default function Signup() {
       {bad && <Rise><Alert tone="danger" icon="alert" title="There is a problem">Enter a full email address.</Alert></Rise>}
       <Rise i={1}><Field label="I want to join as" required hint="Pick one to start. You can add more roles later from your account."><RolePicker value={role} onChange={setRole} /></Field></Rise>
       <Rise i={2}><Field label="Full name" required><Input value={name} onChangeText={setName} autoComplete="name" textContentType="name" /></Field></Rise>
-      <Rise i={3}><Field label="Email address" required error={bad ? 'Enter a full email address, for example ngozi@example.com.' : undefined}>
+      <Rise i={3}><Field label="Email address" required hint={bad ? undefined : 'No email yet? You can create a free one, for example with Gmail, in a few minutes.'} error={bad ? 'Enter a full email address, for example ngozi@example.com.' : undefined}>
         <Input value={bad ? 'ngozi.eze@' : email} onChangeText={setEmail} invalid={bad} keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" />
       </Field></Rise>
       <Rise i={4}><Field label="Phone number" required hint="So sellers and drivers can call you about orders. You sign in with your email, not your phone, and we never send codes to it."><PhoneInput value={phone} onChangeText={setPhone} /></Field></Rise>

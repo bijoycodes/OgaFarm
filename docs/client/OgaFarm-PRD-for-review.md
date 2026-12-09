@@ -109,7 +109,7 @@ Please check these carefully. They shape how the whole system works.
 - **Languages:** we agreed English only at launch. You now list Hausa, Yorùbá, Igbo, Chinese and French. Which ones, and when?
 - **Partner rewards** were removed on 23 Nov. Should they come back?
 - **International shipping:** which logistics partner reviews shipments, gives freight quotes and handles documents and tracking? Who approves a shipment?
-- **Import guidance:** we suggest showing only the official links and a disclaimer, not item-by-item advice, because official rules change and the pages don't name items like pomo, crayfish or seasoning cubes. Agree?
+- **Import guidance:** we suggest showing only the official links and a disclaimer, not item-by-item advice, because official rules change and the pages don't name items like pomo, crayfish or seasoning cubes. Agree? **Answered (9 Dec): agreed for Phase 1.** The Goods Advisory shows the official Nigeria export links (Trade Portal, NAQS, Customs, NAFDAC, NEPC) and the Canada, UK and US import links, with no automatic check.
 - **Rescue with delivery:** if no transporter accepts in time, refund the produce in full, or let the buyer switch to pickup?
 - Do you have a logo file or brand colours?
 

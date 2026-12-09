@@ -43,6 +43,7 @@ function Root() {
           <Stack.Screen name="privacy" options={{ ...stackHeader(c), headerShown: true, title: 'Privacy and data' }} />
           <Stack.Screen name="refunds" options={{ ...stackHeader(c), headerShown: true, title: 'Refunds' }} />
           <Stack.Screen name="delete-account" options={{ ...stackHeader(c), headerShown: true, title: 'Delete account' }} />
+          <Stack.Screen name="goods-advisory" options={{ ...stackHeader(c), headerShown: true, title: 'Goods advisory' }} />
           <Stack.Screen name="suspended" options={{ ...stackHeader(c), headerShown: true, title: 'Account restricted' }} />
           <Stack.Screen name="role-menu" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.62, 0.95], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />
           <Stack.Screen name="screens" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.8, 1], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />

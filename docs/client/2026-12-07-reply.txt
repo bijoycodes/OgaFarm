@@ -15,10 +15,8 @@ Agreed, a big company should not register every driver one by one.
 
 *Our recommendation:*
 - *Now:* individual drivers join as transporters (already ready).
-- *Next:* a simple *company account*. One company is verified with its business registration (CAC), adds its own drivers and vehicles, bids on jobs, and gets paid as a company.
-- *Swiftport Express and Triple* can join with a company account. Later, if they have their own system for prices and tracking, we can connect it directly.
-
-Please let us know if you want the company account before launch or right after launch.
+- *In the future (after launch):* a simple *company account*. One company is verified with its business registration (CAC), adds its own drivers and vehicles, bids on jobs, and gets paid as a company.
+- *Swiftport Express and Triple* can join with the company account when it is added. After that, if they have their own system for prices and tracking, we can connect it directly.
 
 *3. Notifications (no SMS)*
 

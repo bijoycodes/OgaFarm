@@ -43,6 +43,7 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/buyer/requests', title: 'My buying requests', version: 'V3', batch: 'E' },
     { href: '/buyer/rfq-new', title: 'Post a buying request', version: 'V3', batch: 'E' },
     { href: '/buyer/rfq', title: 'Request and quote comparison', version: 'V3', batch: 'E' },
+    { href: '/goods-advisory', title: 'Goods advisory (shipping rules)', version: 'V5', batch: 'H' },
     { href: '/buyer/groups', title: 'Group orders', version: 'V4', batch: 'F' },
     { href: '/buyer/group-new', title: 'Start a group order', version: 'V4', batch: 'F' },
     { href: '/buyer/group', title: 'Group page (shared link)', version: 'V4', batch: 'F' },

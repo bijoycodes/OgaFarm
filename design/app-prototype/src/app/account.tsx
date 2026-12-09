@@ -66,6 +66,7 @@ export default function Account() {
       <Rise i={4} style={{ gap: 8 }}>
         <ListCard>
           <ListRow first icon="chat" title="Help and support" onPress={open('Help and support')} />
+          <ListRow icon="route" title="Goods advisory" sub="Export and import rules for international shipping" onPress={() => nav.push('/goods-advisory', 'Canada')} />
           <ListRow icon="doc" title="Legal and policies" sub="Terms, privacy, billing, payments, safety" onPress={() => nav.push('/legal', 'index')} />
           <ListRow icon="close" danger title="Delete account" onPress={() => nav.push('/delete-account', 'warning')} />
         </ListCard>

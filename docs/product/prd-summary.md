@@ -138,7 +138,7 @@ Priorities are **proposed**. P0 is the contracted scope from the PDF (S01–S13 
 | F36 | Automation and AI insights | P2 | Prototype |
 | F37 | Delivery-partner integration (named partner) | P2 | Prototype |
 | F38 | Activity analytics (e.g. busy hours) | P2 | Prototype |
-| F39 | International shipping and import advisory | Proposed (change request) | Client reply, 1 Dec 2026 |
+| F39 | International shipping and import advisory | Goods Advisory: Phase 1, prototype (links only). Rest of the hub: proposed (change request) | Client replies, 1 and 9 Dec 2026 |
 | F40 | Team members for paid sellers | Proposed (change request) | Client reply, 2 Dec 2026 |
 
 ---
@@ -363,8 +363,8 @@ From the client's reply of 2 Dec 2026. Separate from "Add another role", which i
 - R4 The owner can remove a staff member at any time; their sessions end at once. Every action is logged under the staff member's name.
 - R5 Possible seat limit per plan (to be agreed).
 
-### F39 International shipping and import advisory (proposed, change request — Q19)
-From the client's reply of 1 Dec 2026. Not in the current scope until the client confirms it (Q1).
+### F39 International shipping and import advisory (Goods Advisory in Phase 1; rest proposed — Q19)
+From the client's replies of 1 and 9 Dec 2026. The **Goods Advisory & Regulatory Compliance** screen (R2–R4, R6) is in Phase 1 as **external links to official sources**, with no automatic compliance check (D49). The rest of the hub (R1, R5) is not in the current scope until the client confirms it (Q1).
 - R1 **Transport & Logistics hub:** Domestic delivery, International delivery, Import and export advisory, Request a freight quote, Logistics partners, Shipment documents, Shipping payments, Track my shipment (with estimated arrival days), Shipment history. Pickup, port and warehouse locations.
 - R2 **Check before you ship:** origin Nigeria; destination Canada, United Kingdom or United States. Purpose: personal use, or commercial sale and distribution. Product picker (multi-select): dried fish, frozen soup, dry snail, pomo, crayfish, tinko meat, herbs, vegetables, beef or goat meat, dry products, seasoning cubes, other (list the items).
 - R3 Country guidance shows only short neutral notes and **links to the official pages** (clean links, no tracking parameters):
@@ -373,6 +373,10 @@ From the client's reply of 1 Dec 2026. Not in the current scope until the client
   - United States (FDA): https://www.fda.gov/food/food-imports-exports/importing-food-products-united-states
 - R4 The user ticks "I understand this preliminary information is not customs clearance or import authorisation", then continues to **Shipment review**. Every shipment gets a product-specific review by the logistics partner before acceptance. Footer: "OgaFarm provides preliminary guidance only. Final shipment acceptance is subject to applicable regulations and logistics partner review."
 - R5 Payment only after eligibility and the freight quote are confirmed (D31, BR-ORD-09). Documents and tracking come from the logistics partner (F37).
+- R6 **Nigeria export rules** (always shown, whatever the destination): Nigerian Trade Information Portal https://tip.nsw.gov.ng/trading-with-nigeria/export-procedure · NAQS https://naqs.gov.ng/faq/ · Nigeria Customs Service https://customs.gov.ng/ · NAFDAC https://nafdac.gov.ng/our-services/categories-of-exports/ · NEPC https://nepc.gov.ng/get-started/export-documents-procedures/. The screen tells users to check **both** the Nigerian export rules and the destination's import rules, and to confirm the requirements with the logistics provider before shipping.
+- R7 **Where it appears:** the buying request when air cargo or international transport is chosen, the international shipment card on the request, and Account › Goods advisory (all roles). Then "Request a freight quote". Staff can update the links in Admin › Settings › Rules (the government sites may move).
+- R9 **Links checked 9 Dec 2026:** all 10 open the right official pages. The GOV.UK guide covers food for **your own use** only, and the FDA page covers **commercial** imports only, so the screen tells users to confirm the other case with the logistics provider. The Trade Portal says commercial exports need exporter registration and certificates; the screen points there rather than copying the steps.
+- R8 **No product classification.** The app does not label items as permitted, restricted or prohibited (the idea in the client's 9 Dec mock-up), because OgaFarm would then be giving a regulatory decision. It may be reconsidered later only with a qualified customs or legal review.
 - Note: the official pages are mostly about **personal** imports (Canada, UK) or **commercial** imports (US), and none of them name items like pomo, crayfish, seasoning cubes or frozen soup. OgaFarm must not tell users an item is allowed; it links to the authority and leaves the decision to the partner and the authorities.
 
 ---
@@ -466,6 +470,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | D46 | Contact mailboxes and address | info@farmoga.com (main), support@farmoga.com (help, complaints, fraud reports), privacy@farmoga.com (privacy and deletion), billing@farmoga.com (subscriptions, refunds), marketing@farmoga.com, partnerships@farmoga.com (logistics partners). Address: Chatpliance Inc., 1025 King Street East, Unit 107, Cambridge, Ontario N3H 3P5, Canada. Replaces info@chatplianceconsultancy.com | Client, 7 Dec 2026 |
 | D47 | Sign-up contact details | **Email and phone both required** for every role (changed 8 Dec 2026; was phone optional). Sign-in and password reset use **email only**; the phone is for contact and is never used to sign in, reset or receive codes. Email carries account codes and security messages (D13, no SMS codes). Push and in-app notifications are the main channels for order tracking, also when the app is closed | Client and Forazi Tech, 7 Dec 2026; updated 8 Dec 2026 |
 | D48 | Shipping companies | For launch, drivers of shipping companies join as transporters. A **company account** (one company manages its drivers and bids as the company) is a proposed change request (§15), not designed yet. Named logistics partners: Swiftport Express and Triple (local and international, see F39) | Client, 7 Dec 2026 |
+| D49 | Goods advisory | **Goods Advisory & Regulatory Compliance** is in Phase 1 as links to official Nigerian export sources (Trade Portal, NAQS, Customs, NAFDAC, NEPC) and Canada, UK and US import sources. No automatic check and no permitted/prohibited labels; the logistics provider reviews every shipment (F39 R2–R8) | Client, 9 Dec 2026 |
 
 ## 12. Open questions for the client
 
@@ -489,7 +494,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | Q16 | The Terms list four account types. Add individual, group and diaspora buyers, Farm Owner, Job Seeker and Consultant? | Terms, F02 |
 | Q17 | Policy placeholders: privacy, security and legal emails, registered address, effective dates. Supplier and Farm Owner plan prices | Legal pages, F04 |
 | Q18 | Who carries out the legal and regulatory check of the marketplace payment structure, and when? Marketplace payments can't go live before it | Launch gate | Note: a design where OgaFarm keeps the buyer's money in its own Flutterwave balance and later transfers it to the seller counts as holding marketplace funds; confirm with the gateway that it can hold and release the seller's share itself.
-| Q19 | Is international shipping (F39) in scope, and which logistics partner does the review, freight quote, documents and tracking? | F39, F37 |
+| Q19 | Is international shipping (F39) in scope, and which logistics partner does the review, freight quote, documents and tracking? **Partly answered (9 Dec 2026):** the Goods Advisory is in Phase 1 as links only (D49). Still open: the rest of the hub, the logistics partner, and the shipping company account. | F39, F37 |
 | Q20 | Languages: we agreed English only at launch (D21). The client now lists Hausa, Yorùbá, Igbo, Chinese and French. Which, and when? | F28 |
 | Q21 | Partner offers and member rewards were removed on 23 Nov 2026. Should they come back? | F31, §14 |
 | Q22 | Who approves an international shipment: the logistics partner, OgaFarm admin, or both? | F39 |

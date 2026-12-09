@@ -10,7 +10,7 @@ import { useNav, useProto, useScreenState } from '@/proto/Proto';
 import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Icon } from '@/ui/Icon';
-import { Alert, Button, Card, Checklist, Empty, Field, Input, Rise, Row, SwitchCard, T } from '@/ui/kit';
+import { Alert, Button, Card, Checklist, Empty, Field, Input, Rise, Row, SwitchCard, T, TextLink } from '@/ui/kit';
 import { TextArea } from '@/ui/market';
 import { Screen } from '@/ui/screen';
 import { Select } from '@/ui/select';
@@ -81,7 +81,7 @@ export default function RfqNew() {
           <Field label="Deliver to" required><Input value={dest} onChangeText={setDest} /></Field>
           <Field label="How fast"><Select label="How fast" options={SPEEDS} value={speed} onChange={setSpeed} /></Field>
           <Field label="Transport" hint="Transport is always priced separately."><Select label="Transport" options={METHODS} value={method} onChange={setMethod} /></Field>
-          {method.startsWith('Air') && <Alert tone="info" icon="lock" title="Air cargo and international">You can pay only after the logistics provider confirms the shipment is allowed and sends the freight quote.</Alert>}
+          {method.startsWith('Air') && <Alert tone="info" icon="lock" title="Air cargo and international" action={<TextLink title="Check the shipping rules first" onPress={() => nav.push('/goods-advisory', 'Canada')} />}>You can pay only after the logistics provider confirms the shipment is allowed and sends the freight quote. Check the Nigerian export and destination import rules before you ask.</Alert>}
           <Field label="Quotes by"><Select label="Quotes by" options={DEADLINES} value={deadline} onChange={setDeadline} /></Field>
         </Card>
       </Rise>
