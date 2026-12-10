@@ -1,0 +1,46 @@
+Hi,
+
+Thank you for the review, social media links and FAQ. We have made the updates and refreshed the Figma.
+
+*1. Updated as you asked*
+
+- *Search by state:* Browse now has a state picker at the top, so buyers can find produce by state quickly.
+- *Cancellation:* "Cancel free within 30 minutes of payment. After that, requests are reviewed. Report a problem within 48 hours of delivery or pickup. Approved refunds start within 5 business days, back to the way you paid."
+- *Plans:* Quarterly ₦30,000, Half-yearly ₦45,000, Annual ₦80,000. The price now says "Incl. taxes and gateway fees", with no exact fee number.
+- *Verification:* now says "usually takes 3-5 business days".
+- *Transporter fees:* "Transporter registration is free today. OgaFarm may introduce fees later, with at least 30 days' written notice by email and in the app."
+- *Vehicle types:* added van, medium truck and air cargo.
+- *Supplier documents:* the documents asked depend on the supply category. A fertilizer supplier will not see batch or hatchery records.
+- *Farm jobs:* suppliers with a paid plan can now post jobs too. Name and phone are shown only after the job seeker agrees.
+- *Consultants:* farmers can get a notification when a new consultant joins near them.
+
+*2. Your questions*
+
+- *Supplier quote:* yes, it is in the design. The buyer gets the quote in "My quotes" (price, quantity, stock, delivery terms), then accepts and pays.
+- *Pickup and delivery time:* recorded automatically when the driver's job code and the buyer's PIN are entered. If the delivery is late, the order shows "Running late" with a new time, updated automatically, and the driver is asked for a reason.
+- *Too heavy for a vehicle:* the request stays open for other drivers straight away.
+
+*3. Help and FAQ (added)*
+
+New Help and FAQ screen with your FAQ, support@farmoga.com and the official pages (Facebook @theogaFarm, Instagram @ogafaam, TikTok @ogafarm0).
+
+We made a few small changes so the FAQ matches the app:
+- Scam reports go to support@farmoga.com, not a Gmail address.
+- Buying and selling happen in the app. farmoga.com has information and policies.
+- We removed the waitlist parts, as there is no waitlist in the app.
+- We left out the AI questions for now (see below).
+
+*4. Not added yet*
+
+- *AI assistant and AI features in plans*
+- *Import products from Excel, Word or PDF* (farmers and suppliers)
+
+These are big features that need extra services and running costs. We will review your AI list and send you the scope and cost separately.
+
+*5. Transport*
+
+Our recommendation stays simple:
+- *Now:* every driver and vehicle registers and gets verified. This matches your FAQ: "Each driver and vehicle must satisfy verification."
+- *Later:* a company account, where one company manages its drivers and vehicles. Swiftport Express and Triple can join this way.
+
+Thank you!

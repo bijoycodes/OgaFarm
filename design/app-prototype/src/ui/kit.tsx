@@ -140,6 +140,7 @@ export function Badge({ tone = 'neutral', icon, children, align = 'flex-start' }
   );
 }
 const STATUS_TONE: Record<string, Tone> = {
+  'Running late': 'warn',
   'New': 'gold', 'Preparing': 'info', 'Ready for pickup': 'ok', 'Collected': 'neutral', 'Cancelled': 'danger', 'Available now': 'ok', 'Recurring supply': 'ok',
   'Expected soon': 'info', 'Seasonal': 'neutral', 'Sold out': 'danger', 'Paid': 'ok', 'Payment pending': 'warn', 'Active': 'ok', 'Expiring': 'warn', 'Expired': 'danger',
   'Pending review': 'warn', 'Approved': 'ok', 'Assigned': 'info', 'In transit': 'info', 'Delivered': 'ok', 'Open': 'ok', 'Quote sent': 'info',

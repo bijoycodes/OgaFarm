@@ -52,14 +52,14 @@ function TransporterSignup() {
   const [id, setId] = useState(false);
   const [bill, setBill] = useState(false);
   const [photo, setPhoto] = useState(false);
-  const motor = veh !== 'Other';
+  const motor = !['Other', 'Air cargo'].includes(veh);
   const ready = id && bill && !!legal.trim() && !!phone.trim() && (!motor || !!plate.trim()) && !!Number(load);
 
   if (state === 'submitted') return (
     <Screen footer={<Button title="Go to my dashboard" onPress={() => nav.replace('/transporter/home', 'pending verification')} />}>
       <Stack.Screen options={{ title: 'Sign-up sent', headerBackVisible: false }} />
       <Rise><View style={{ gap: 6 }}><Row between><Badge tone="info" align="center">Transporter sign-up</Badge><T v="xs" muted>Step 3 of 3</T></Row><Steps n={3} of={3} /></View></Rise>
-      <Rise i={1}><Empty icon="shield" tone="ok" title="Documents sent for review">Our team checks transporter documents within 1 working day. We will email you the result. You can look at delivery requests now, and send quotes once you are approved.</Empty></Rise>
+      <Rise i={1}><Empty icon="shield" tone="ok" title="Documents sent for review">Our team checks transporter documents, usually within 3–5 business days. We will email you the result. You can look at delivery requests now, and send quotes once you are approved.</Empty></Rise>
       <Checklist items={[['Email address verified', true], ['Vehicle and capacity added', true], ['ID and utility bill reviewed by OgaFarm', false]]} />
     </Screen>
   );
@@ -73,7 +73,7 @@ function TransporterSignup() {
       <Rise><View style={{ gap: 6 }}><Row between><Badge tone="info" align="center">Transporter sign-up</Badge><T v="xs" muted>Step 2 of 3</T></Row><Steps n={2} of={3} /></View></Rise>
       <Rise i={1} style={{ gap: 4 }}>
         <T v="h1">Your vehicle and documents</T>
-        <T v="small" muted>Transporting on OgaFarm is free. Only verified transporters can send quotes and be assigned to deliveries.</T>
+        <T v="small" muted>Registration is free today. OgaFarm may introduce fees in future, with at least 30 days' written notice by email and in the app. Only verified transporters can send quotes and be assigned to deliveries.</T>
       </Rise>
 
       <Rise i={2}>

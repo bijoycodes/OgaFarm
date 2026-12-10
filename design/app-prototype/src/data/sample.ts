@@ -58,7 +58,7 @@ export const ORDERS: Order[] = [
 export const PLANS = [
   { key: 'q', name: 'Quarterly', price: 30000, per: '3 months', monthly: '₦10,000 / month', features: ['Storefront with five category tabs', 'Unlimited product listings', 'Buyer orders and enquiries', 'Order tracking'] },
   { key: 'h', name: 'Half-yearly', price: 45000, per: '6 months', monthly: '₦7,500 / month', popular: true, features: ['Everything in Quarterly', 'Weekly activity report', 'Sales history summary', 'Renewal reminders'] },
-  { key: 'a', name: 'Annual', price: 95000, per: '12 months', monthly: 'about ₦7,917 / month', features: ['Everything in Half-yearly', 'Monthly summary report', 'Exportable records', 'One payment for the year'] }
+  { key: 'a', name: 'Annual', price: 80000, per: '12 months', monthly: 'about ₦6,667 / month', features: ['Everything in Half-yearly', 'Monthly summary report', 'Exportable records', 'One payment for the year'] }
 ];
 
 export const naira = (n: number) => '₦' + n.toLocaleString('en-NG');

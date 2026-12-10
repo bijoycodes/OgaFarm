@@ -228,7 +228,7 @@ Each recommendation has the same layout:
 ## D. What we are keeping exactly as you designed it
 
 Many parts of your design are already the best choice, and we will build them as written:
-- Three subscription plans and their prices (₦30,000 / ₦45,000 / ₦95,000).
+- Three subscription plans and their prices (₦30,000 / ₦45,000 / ₦80,000).
 - Membership activates only after the payment gateway confirms payment, never from a "success" screen.
 - Stock is reserved at checkout so the same item can never be sold twice.
 - Public storefront and product links work without installing the app, and keep the buyer's place through sign-up.

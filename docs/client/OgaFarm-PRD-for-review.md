@@ -59,7 +59,7 @@ Please check these carefully. They shape how the whole system works.
 
 | # | Decision |
 |---|---|
-| 3.1 | **Plans and prices for paid users:** Quarterly ₦30,000, Half-yearly ₦45,000, Annual ₦95,000 (from your Billing policy). **Admin can change prices** from the admin panel, with 30 days' notice to existing users |
+| 3.1 | **Plans and prices for paid users:** Quarterly ₦30,000, Half-yearly ₦45,000, Annual ₦80,000 (from your Billing policy). **Admin can change prices** from the admin panel, with 30 days' notice to existing users |
 | 3.2 | **Farm Owner / Hiring Client** prices are separate from farmer prices and are **set by admin** |
 | 3.3 | **No commission** on sales. OgaFarm earns from subscriptions only |
 | 3.4 | **Free draft first:** farmers can sign up, build their storefront and add products **for free**. Paying a plan is what makes the storefront visible to buyers |

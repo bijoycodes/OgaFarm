@@ -4,7 +4,7 @@
 import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { INPUT_CATS, REGULATED } from '@/data/supplier';
+import { CAT_DOCS, INPUT_CATS, REGULATED } from '@/data/supplier';
 import { useAccount, useNav, useProto, useScreenState } from '@/proto/Proto';
 import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -51,9 +51,9 @@ function SupplierSignup() {
   const [cats, setCats] = useState<string[]>(bola ? ['Seeds and seedlings', 'Fertiliser', 'Feed and livestock supplies', 'Day-old chicks'] : []);
   const [id, setId] = useState(false);
   const [cert, setCert] = useState(false);
-  const [proof, setProof] = useState(false);
+  const [proofs, setProofs] = useState<string[]>([]);
   const regulated = cats.filter(x => REGULATED.includes(x));
-  const ready = !!biz.trim() && !!addr.trim() && cats.length > 0 && id && cert && (regulated.length === 0 || proof);
+  const ready = !!biz.trim() && !!addr.trim() && cats.length > 0 && id && cert && regulated.every(r => proofs.includes(r));
 
   if (state === 'submitted') return (
     <Screen footer={<>
@@ -62,7 +62,7 @@ function SupplierSignup() {
     </>}>
       <Stack.Screen options={{ title: 'Details sent', headerBackVisible: false }} />
       <Rise><Progress n={3} /></Rise>
-      <Rise i={1}><Empty icon="shield" tone="ok" title="Business details sent for review">We check supplier documents within 1 working day{regulated.length ? ', with an extra check for regulated inputs' : ''}. You can build your catalogue now. It goes live after your plan is paid and you are approved.</Empty></Rise>
+      <Rise i={1}><Empty icon="shield" tone="ok" title="Business details sent for review">We check supplier documents within 3–5 business days{regulated.length ? ', with an extra check for regulated inputs' : ''}. You can build your catalogue now. It goes live after your plan is paid and you are approved.</Empty></Rise>
       <Checklist items={[['Email address verified', true], ['Business details and categories', true], ['Documents reviewed by OgaFarm', false], ['Supplier plan paid', false]]} />
     </Screen>
   );
@@ -96,7 +96,9 @@ function SupplierSignup() {
           <Field label="Categories" required hint="You will be matched to buying requests in these categories.">
             <Select multiple label="Categories" options={INPUT_CATS.map(([value, icon]) => ({ value, icon, sub: REGULATED.includes(value) ? 'Needs extra proof' : undefined }))} value={cats} onChange={setCats} placeholder="Choose categories" />
           </Field>
-          {regulated.length > 0 && <Alert tone="info" icon="shield" title="Extra check for regulated inputs">{regulated.join(', ')}: add batch, registration or hatchery records below.</Alert>}
+          {regulated.length > 0
+            ? <Alert tone="info" icon="shield" title="Extra check for some categories">{regulated.length === 1 ? `${regulated[0]} needs` : `${regulated.slice(0, -1).join(', ')} and ${regulated[regulated.length - 1].toLowerCase()} each need`} an extra document, listed below. Other categories need only your ID and business certificate.</Alert>
+            : cats.length > 0 && <T v="xs" muted>These categories need only your ID and business certificate.</T>}
         </Card>
       </Rise>
 
@@ -106,7 +108,7 @@ function SupplierSignup() {
           <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="lock" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>Private. Only the OgaFarm review team can see them.</T></Row>
           <Doc icon="doc" title="Owner's National ID or passport" note="Photo or PDF · required" done={id} onPress={() => { haptic.tap(); setId(true); toast('ID added'); }} />
           <Doc icon="doc" title="CAC certificate or trade licence" note="Photo or PDF · required" done={cert} onPress={() => { haptic.tap(); setCert(true); toast('Certificate added'); }} />
-          {regulated.length > 0 && <Doc icon="seal" title="Batch, registration or hatchery records" note={`For ${regulated.join(', ').toLowerCase()} · required`} done={proof} onPress={() => { haptic.tap(); setProof(true); toast('Records added'); }} />}
+          {regulated.map(r => <Doc key={r} icon="seal" title={CAT_DOCS[r]} note={`For ${r.toLowerCase()} · required`} done={proofs.includes(r)} onPress={() => { haptic.tap(); setProofs(p => [...p, r]); toast('Document added'); }} />)}
         </Card>
       </Rise>
       {!bola && <Rise i={5}><Alert tone="info" icon="info">Your ID is checked once and reused for any later role. Your buyer orders stay under Buyer.</Alert></Rise>}

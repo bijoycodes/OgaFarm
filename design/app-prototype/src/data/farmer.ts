@@ -17,9 +17,10 @@ export const FARMER_NOTES: { icon: IconName; title: string; body: string; when: 
   { icon: 'sparkle', title: 'Urgent request matches your ugu', body: 'A hotel in Agbor needs 80 bunches twice a week. You are one of the first 3 farms asked.', when: '15 min ago', unread: false, href: '/farmer/demand-respond', state: 'default' },
   { icon: 'users', title: 'Group order request', body: 'Asaba Mums Co-op wants 20 × 10 bunches of ugu. Set a group price and approve the pickup point.', when: '30 min ago', unread: true, href: '/farmer/group-request', state: 'request' },
   { icon: 'truck', title: 'Transporter on the way', body: 'Ike Haulage arrives around 12:30 pm for order OGF-10452.', when: '40 min ago', unread: true, href: '/farmer/order', state: 'delivery · assigned' },
+  { icon: 'users', title: 'New consultant near you', body: 'Dr. Adaeze Nwankwo (crop agronomy and plant health) joined OgaFarm in Asaba. Turn these alerts off in Notification settings.', when: 'Yesterday', unread: true, href: '/farmer/consultant' },
   { icon: 'star', title: 'New 5-star review', body: '“Very fresh tomatoes, well packed.” — Ngozi Eze', when: 'Yesterday', unread: false, href: '/farmer/reviews' },
   { icon: 'shield', title: 'Your farm is verified', body: 'The Verified badge now shows on your storefront.', when: 'Yesterday', unread: false },
-  { icon: 'card', title: 'Annual plan active', body: 'Payment of ₦95,000 confirmed. Paid until 23 Nov 2027.', when: '23 Nov', unread: false, href: '/farmer/subscription', state: 'active' },
+  { icon: 'card', title: 'Annual plan active', body: 'Payment of ₦80,000 confirmed. Paid until 23 Nov 2027.', when: '23 Nov', unread: false, href: '/farmer/subscription', state: 'active' },
   { icon: 'clock', title: 'Stock check due', body: 'Yellow maize was last confirmed 6 days ago.', when: '22 Nov', unread: false, href: '/farmer/stock' }
 ];
 

@@ -1,5 +1,5 @@
-/* Hiring screens shared by farmers and farm owners (F13 R2–R5, BR-JOB-02…04). Each route passes its own `base`
-   (/farmer or /farmowner) so its screen id and links stay in its role. */
+/* Hiring screens shared by farmers, farm suppliers and farm owners (F13 R2–R5, BR-JOB-02…04). Each route passes its own `base`
+   (/farmer, /supplier or /farmowner) so its screen id and links stay in its role. */
 import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -16,8 +16,11 @@ import { Stepper, TextArea } from '@/ui/market';
 import { Screen, TabHeader } from '@/ui/screen';
 import { Select } from '@/ui/select';
 
-type Base = '/farmer' | '/farmowner';
-const MINE = (base: Base) => base === '/farmer' ? [JOBS[0]] : [JOBS[3], { ...JOBS[0], id: 'J-4960', title: 'Palm fruit harvesters', employer: 'Okonjo Palm Estate', initials: 'OP', applicants: 0, posted: '5 weeks ago', status: 'Closed' as const, start: '3 Nov', deadline: '30 Oct', pay: 5000 }];
+type Base = '/farmer' | '/supplier' | '/farmowner';
+/** Supplier sample job (client reply 7: subscribed suppliers can post jobs too). */
+const SUPPLIER_JOB = { ...JOBS[0], id: 'J-5030', title: 'Warehouse loaders', employer: 'GreenGrow Agro Inputs', initials: 'GG', place: 'Agbor, Delta', km: '0 km', skill: 'Packing and sorting', type: 'Contract' as const,
+  workers: 2, pay: 5000, applicants: 4, posted: 'Yesterday', details: ['Load and stack fertiliser and feed bags', '8 am to 4 pm, Monday to Saturday', 'About 3 weeks during the planting season'], provides: ['Lunch every day', 'Gloves and back support belt', 'Paid every Friday'] };
+const MINE = (base: Base) => base === '/farmer' ? [JOBS[0]] : base === '/supplier' ? [SUPPLIER_JOB] : [JOBS[3], { ...JOBS[0], id: 'J-4960', title: 'Palm fruit harvesters', employer: 'Okonjo Palm Estate', initials: 'OP', applicants: 0, posted: '5 weeks ago', status: 'Closed' as const, start: '3 Nov', deadline: '30 Oct', pay: 5000 }];
 
 /** My job posts: farmer stack screen, or the farm owner's Hiring tab. */
 export function MyJobs({ base, tab }: { base: Base; tab?: boolean }) {
@@ -70,12 +73,12 @@ export function JobForm({ base }: { base: Base }) {
   const [state, setState] = useScreenState(`${base}/job-form`, 'Post a farm job', ['add', 'posted']);
   const nav = useNav();
   const { toast } = useProto();
-  const farmer = base === '/farmer';
-  const [title, setTitle] = useState(farmer ? 'Tomato harvesters' : 'Tractor operator');
-  const [skill, setSkill] = useState(farmer ? 'Harvesting' : 'Tractor and machinery');
+  const farmer = base === '/farmer', supplier = base === '/supplier';
+  const [title, setTitle] = useState(farmer ? 'Tomato harvesters' : supplier ? 'Warehouse loaders' : 'Tractor operator');
+  const [skill, setSkill] = useState(farmer ? 'Harvesting' : supplier ? 'Packing and sorting' : 'Tractor and machinery');
   const [type, setType] = useState(farmer ? 'Seasonal' : 'Contract');
-  const [workers, setWorkers] = useState(farmer ? 6 : 1);
-  const [pay, setPay] = useState(farmer ? '4000' : '9000');
+  const [workers, setWorkers] = useState(farmer ? 6 : supplier ? 2 : 1);
+  const [pay, setPay] = useState(farmer ? '4000' : supplier ? '5000' : '9000');
   const [per, setPer] = useState('per day');
   const [start, setStart] = useState('Mon 8 Dec');
   const [deadline, setDeadline] = useState('Fri 5 Dec');
@@ -120,7 +123,7 @@ export function JobForm({ base }: { base: Base }) {
             <View style={{ flex: 1 }}><Field label="Starts"><Select label="Starts" options={['Tue 2 Dec', 'Mon 8 Dec', 'Mon 15 Dec']} value={start} onChange={setStart} /></Field></View>
             <View style={{ flex: 1 }}><Field label="Apply by"><Select label="Apply by" options={['Sun 30 Nov', 'Fri 5 Dec', 'Wed 10 Dec']} value={deadline} onChange={setDeadline} /></Field></View>
           </Row>
-          <Field label="Location"><Input value={farmer ? 'Okafor Family Farm, Issele-Uku' : 'Okonjo Palm Estate, Ogwashi-Uku'} editable={false} /></Field>
+          <Field label="Location"><Input value={farmer ? 'Okafor Family Farm, Issele-Uku' : supplier ? 'GreenGrow Agro Inputs, Agbor' : 'Okonjo Palm Estate, Ogwashi-Uku'} editable={false} /></Field>
         </Card>
       </Rise>
       <Rise i={3}>
@@ -139,7 +142,7 @@ export function Applicants({ base }: { base: Base }) {
   const [state, setState] = useScreenState(`${base}/applicants`, 'Applicants and matches', ['default', 'matches', 'contact requested']);
   const nav = useNav();
   const { toast } = useProto();
-  const job = base === '/farmer' ? JOBS[0] : JOBS[3];
+  const job = base === '/farmer' ? JOBS[0] : base === '/supplier' ? SUPPLIER_JOB : JOBS[3];
   const [status, setStatus] = useState<Record<string, string>>(Object.fromEntries(APPLICANTS.map(a => [a.id, a.status])));
   const tab = state === 'default' ? 'Applicants' : 'Private matches';
   const set = (id: string, s: string) => { haptic.success(); setStatus(v => ({ ...v, [id]: s })); toast(s === 'Hired' ? 'Marked as hired. Other applicants are told when the job closes.' : s === 'Not selected' ? 'Applicant told politely' : 'Added to your shortlist'); };

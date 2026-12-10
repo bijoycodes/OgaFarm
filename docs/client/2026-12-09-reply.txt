@@ -1,0 +1,42 @@
+Hi,
+
+Thank you. Here is our update. We have added the Goods Advisory and updated the Figma.
+
+*1. Goods Advisory (added)*
+
+Yes, it is now in the app. Users can open it from:
+- the transport request, when they choose air cargo or international shipping
+- the international shipment card
+- Account > Goods advisory
+
+What it shows:
+- From Nigeria to Canada, UK or US
+- Purpose of shipment and product selection (your list)
+- *Nigeria export links:* Trade Portal, NAQS, Customs, NAFDAC, NEPC
+- *Import links* for Canada, UK and US
+- A tick box: "I understand this is not customs clearance or import authorisation" before requesting a freight quote
+
+We checked all the links, and they open the right official pages. Our team can update the links from the admin panel if a government site changes.
+
+*2. About the permitted / restricted / prohibited labels*
+
+We did not add these labels in Phase 1. If OgaFarm marks a product as "permitted", it looks like we are giving a legal decision, and that is the audit risk you are worried about.
+
+Our way is safer:
+- We only link to official government pages
+- The user ticks that this is not customs clearance
+- The logistics partner reviews every shipment before accepting it
+
+So OgaFarm does not go against any government rule. Labels can be added later, but only after a customs or legal expert reviews them.
+
+*3. Transport companies*
+
+Noted. The company account stays a pending item for later, as agreed.
+
+*4. Email*
+
+Sign-up now shows a tip: "No email yet? You can create a free one, for example with Gmail, in a few minutes." Our team or agents can also help farmers create one.
+
+Phone number is now also required at sign-up. It is only for contact, not for sign-in or codes.
+
+Thank you!

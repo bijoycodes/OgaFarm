@@ -1,6 +1,6 @@
 {
   "app": "http://localhost:5174",
-  "captured": "2026-12-09T04:57:29.048Z",
+  "captured": "2026-12-10T08:50:46.066Z",
   "screens": [
     {
       "group": "Sign-in & access",
@@ -1934,7 +1934,7 @@
       "look": "Day",
       "file": "121-compliance--settings--rules--day.png",
       "width": 1440,
-      "height": 1226,
+      "height": 1535,
       "scale": 2,
       "serial": 121
     },
@@ -1950,7 +1950,7 @@
       "look": "Night",
       "file": "122-compliance--settings--rules--night.png",
       "width": 1440,
-      "height": 1226,
+      "height": 1535,
       "scale": 2,
       "serial": 122
     }

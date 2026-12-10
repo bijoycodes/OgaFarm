@@ -17,6 +17,7 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/messages', title: 'Messages (all roles)', version: 'V5', batch: 'G' },
     { href: '/message-thread', title: 'Conversation', version: 'V5', batch: 'G' },
     { href: '/notifications', title: 'Notification settings', version: 'V5', batch: 'G' },
+    { href: '/help', title: 'Help and FAQ', version: 'V5', batch: 'H' },
     { href: '/legal', title: 'Legal and policies', version: 'Policy', batch: 'H' },
     { href: '/privacy', title: 'Privacy and data', version: 'Policy', batch: 'H' },
     { href: '/refunds', title: 'Refunds', version: 'Policy', batch: 'H' },
@@ -104,6 +105,9 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/supplier/respond', title: 'Reply with a quote', version: 'V3', batch: 'E' },
     { href: '/supplier/orders', title: 'Orders', version: 'V3', batch: 'E' },
     { href: '/supplier/alerts', title: 'Notifications', version: 'V3', batch: 'E' },
+    { href: '/supplier/jobs', title: 'Farm jobs (hiring)', version: 'V5', batch: 'G' },
+    { href: '/supplier/job-form', title: 'Post a farm job', version: 'V5', batch: 'G' },
+    { href: '/supplier/applicants', title: 'Applicants and private matches', version: 'V5', batch: 'G' },
     { href: '/supplier/payouts', title: 'Payouts', version: 'Policy', batch: 'H' },
     { href: '/supplier/payout-account', title: 'Payout account', version: 'Policy', batch: 'H' }
   ] },

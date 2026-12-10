@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <Screen tabs refresh header={<TabHeader role="transporter" title={`Hi, ${first}`} subtitle={verified ? 'Good morning. You have 4 delivery requests near you.' : 'Good morning. Your documents are being reviewed.'} />}>
       <Rise><AvailabilityCard on={live} disabled={!verified} onChange={v => { setOn(v); toast(v ? 'You are available for jobs' : 'You are offline. No new requests.'); }} /></Rise>
-      {!verified && <Rise><Alert tone="warn" icon="clock" title="Waiting for verification">You can look at delivery requests, but you can send quotes only after our team approves your ID and utility bill. This usually takes 1 working day.</Alert></Rise>}
+      {!verified && <Rise><Alert tone="warn" icon="clock" title="Waiting for verification">You can look at delivery requests, but you can send quotes only after our team approves your ID and utility bill. This usually takes 3–5 business days.</Alert></Rise>}
 
       <StatGrid>
         <Stat i={0} icon="list" label="New requests" value="4" sub="In your areas" />

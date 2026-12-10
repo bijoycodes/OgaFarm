@@ -16,7 +16,7 @@ export default function ConsultantHome() {
   return (
     <Screen tabs refresh header={<TabHeader role="consultant" title={state === 'verified' ? 'Good morning, Adaeze' : 'Your application'} subtitle={state === 'verified' ? 'Crop agronomy and plant health · Asaba' : undefined} />}>
       {state === 'pending' ? <>
-        <Rise><Alert tone="warn" icon="clock" title="We are checking your credentials">Sent 28 Nov. Usually 2 to 3 working days. You are not in the directory yet.</Alert></Rise>
+        <Rise><Alert tone="warn" icon="clock" title="We are checking your credentials">Sent 28 Nov. Usually 3 to 5 business days. You are not in the directory yet.</Alert></Rise>
         <Rise i={1}><Card><Checklist items={[['Application sent', true], ['ID checked', true], ['Degree or certificate checked', false], ['Profile live in the directory', false]]} /></Card></Rise>
         <Rise i={2}><Button title="Preview my public profile" variant="secondary" onPress={() => nav.replace('/consultant/profile', 'preview')} /></Rise>
       </> : state === 'needs more info' ? <>

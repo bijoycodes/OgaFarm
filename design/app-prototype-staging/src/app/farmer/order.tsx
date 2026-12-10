@@ -54,6 +54,7 @@ export default function FarmerOrder() {
       <Screen keyboard footer={ready
         ? <Button title="Confirm handover" icon="check" disabled={code.length !== 4 || wrong} loading={busy} onPress={() => later(() => { toast('Order marked as collected'); nav.replace('/farmer/orders'); })} />
         : <>
+            <T v="xs" muted center>The buyer can cancel free until 12:00 pm (30 minutes after payment). Start preparing after that.</T>
             <Button title="Confirm and start preparing" icon="check" loading={busy} onPress={() => later(() => { setState('pickup · ready'); toast('Buyer notified: order confirmed'); })} />
             <Button title="Cannot fulfil · cancel and refund" variant="danger" onPress={() => toast('Cancel flow: the buyer is refunded in full')} />
           </>}>

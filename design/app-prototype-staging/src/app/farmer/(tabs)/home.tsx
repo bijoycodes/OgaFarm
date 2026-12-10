@@ -55,7 +55,7 @@ export default function Home() {
 
   return (
     <Screen tabs refresh header={<TabHeader role="farmer" title={`Hi, ${first}`} subtitle="Good morning. Here is your farm today." />}>
-      {state === 'unverified' && <Rise><Alert tone="info" icon="clock" title="Verification in progress">Your storefront is ready but hidden from buyers until our team approves your documents (usually 1 working day).</Alert></Rise>}
+      {state === 'unverified' && <Rise><Alert tone="info" icon="clock" title="Verification in progress">Your storefront is ready but hidden from buyers until our team approves your documents (usually 3–5 business days).</Alert></Rise>}
       {expired && <Rise><Alert tone="danger" icon="alert" title="Your plan ended on 20 Nov" action={<View style={{ marginTop: 8 }}><Button title="Renew" small onPress={() => nav.push('/farmer/plan')} /></View>}>Your storefront and 5 listings are hidden from buyers. Nothing was deleted. Renew to show them again.</Alert></Rise>}
 
       <StatGrid>

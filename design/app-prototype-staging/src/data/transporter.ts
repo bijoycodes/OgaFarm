@@ -34,5 +34,5 @@ export const PROFILE_REVIEWS: { who: string; stars: number; text: string; when: 
   { who: 'Okafor Family Farm', stars: 5, text: 'Careful with our baskets. We use him every week.', when: '9 Nov' }
 ];
 
-export const VEHICLES: [string, IconName][] = [['Motorcycle', 'route'], ['Keke (tricycle)', 'route'], ['Pickup truck', 'truck'], ['Small truck', 'truck'], ['Large truck', 'truck'], ['Refrigerated van', 'truck'], ['Other', 'box']];
+export const VEHICLES: [string, IconName][] = [['Motorcycle', 'route'], ['Keke (tricycle)', 'route'], ['Pickup truck', 'truck'], ['Van', 'truck'], ['Small truck', 'truck'], ['Medium truck', 'truck'], ['Large truck', 'truck'], ['Refrigerated van', 'truck'], ['Air cargo', 'route'], ['Other', 'box']];
 export const AREAS = ['Aniocha North', 'Oshimili South (Asaba)', 'Ika South (Agbor)', 'Oshimili North (Ibusa)', 'Ughelli North'];

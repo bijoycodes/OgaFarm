@@ -23,6 +23,7 @@ export const PROVIDER = 'Flutterwave';
 export const gatewayFee = (n: number) => Math.min(Math.round(n * 0.015) + (n >= 2500 ? 100 : 0), 2000);
 /** Same recipient wording on every checkout. */
 export const paidTo = (who: string) => `Paid securely through ${PROVIDER} to ${who}. Flutterwave holds the money, not OgaFarm.`;
+export const CANCEL_TERMS = 'Cancel free of charge within 30 minutes of successful payment. After that, once preparation begins, cancellation requests are reviewed. If there is an issue with your order, report it within 48 hours of delivery or pickup.';
 export const REFUND_TIMING = 'Approved refunds start within 5 business days, back to the way you paid. Your bank may take a few more days.';
 
 /** Itemised payment summary (Marketplace §7): product, delivery, gateway fee, total, recipient, terms. */
@@ -41,7 +42,7 @@ export function PayBreakdown({ items, delivery, recipient, terms, title = 'Summa
       <Divider />
       <Row between><T v="label">Total you pay</T><Text style={{ fontFamily: fonts.bodyHeavy, fontSize: size.md, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(sub + fee)}</Text></Row>
       <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="lock" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>{paidTo(recipient)}</T></Row>
-      <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="coins" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>{terms ?? 'Cancel free until the seller starts preparing. If something is wrong, report it within 48 hours of delivery or pickup.'} {REFUND_TIMING}</T></Row>
+      <Row gap={8} style={{ alignItems: 'flex-start' }}><Icon name="coins" size={15} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>{terms ?? CANCEL_TERMS} {REFUND_TIMING}</T></Row>
     </Card>
   );
 }

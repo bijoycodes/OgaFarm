@@ -17,6 +17,7 @@ const TOPICS: [string, IconName, string][] = [
   ['Quotes and requests', 'doc', 'Quotes received, matching buying requests'],
   ['Deliveries', 'truck', 'Transporter assigned, on the way, delivered'],
   ['Jobs', 'briefcase', 'Matching jobs, applicants, contact requests'],
+  ['Consultants', 'users', 'A new consultant joins near you, replies to your requests'],
   ['Messages', 'chat', 'New messages in your conversations'],
   ['Plan and renewals', 'card', 'Renewal reminders and receipts']
 ];

@@ -24,7 +24,7 @@ export default function Subscription() {
   const [auto, setAuto] = useState(state === 'active' || failed);
   const [ask, setAsk] = useState(false);
   const until = soon || failed ? '2 Dec 2026' : '23 Nov 2027';
-  const price = 95000, fee = gatewayFee(price);
+  const price = 80000, fee = gatewayFee(price);
   const on = auto && !cancelled;
 
   return (

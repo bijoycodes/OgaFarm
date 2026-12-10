@@ -26,7 +26,7 @@ export default function Plan() {
   return (
     <Screen footer={<>
       <Row between><View><T v="label">{plan.name} plan</T><T v="xs" muted>{plan.per} · {plan.monthly}</T></View>
-        <View style={{ alignItems: 'flex-end' }}><Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(total)}</Text><T v="xs" muted>incl. {naira(fee)} gateway fee</T></View></Row>
+        <View style={{ alignItems: 'flex-end' }}><Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(total)}</Text><T v="xs" muted>Incl. taxes and gateway fees</T></View></Row>
       <Button title={`Pay ${naira(total)}`} icon="lock" loading={paying} onPress={pay} />
     </>}>
       <Stack.Screen options={{ title: '' }} />
@@ -63,7 +63,7 @@ export default function Plan() {
       <Rise i={5}>
         <Card tone="sunken">
           <T v="h3">Before you pay</T>
-          <Kv rows={[[`${plan.name} plan · ${plan.per}`, naira(plan.price)], ['Payment gateway fee (paid by you)', naira(fee)], ['Tax', 'Included where it applies'], ['Currency', 'Nigerian naira (NGN)']]} />
+          <Kv rows={[[`${plan.name} plan · ${plan.per}`, naira(plan.price)], ['Taxes and gateway fees', 'Included in the total'], ['Currency', 'Nigerian naira (NGN)']]} />
           <Divider />
           <Row between><T v="label">Total today</T><T v="label">{naira(total)}</T></Row>
           {([['calendar', `Covers ${plan.per} from the day payment is confirmed. One payment, not monthly.`],

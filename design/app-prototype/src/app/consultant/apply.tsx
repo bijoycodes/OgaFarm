@@ -41,7 +41,7 @@ export default function ConsultantApply() {
   if (state === 'submitted') return (
     <Screen footer={<Button title="Go to my dashboard" onPress={() => nav.replace('/consultant/home', 'pending')} />}>
       <Stack.Screen options={{ title: 'Application sent', headerBackVisible: false }} />
-      <Rise><Empty icon="seal" tone="ok" title="We are checking your credentials">This usually takes 2 to 3 working days. You do not show in the directory until you are verified.</Empty></Rise>
+      <Rise><Empty icon="seal" tone="ok" title="We are checking your credentials">This usually takes 3 to 5 business days. You do not show in the directory until you are verified.</Empty></Rise>
       <Rise i={1}><Card><Checklist items={[['Application sent', true], ['Credentials checked by our team', false], ['Profile goes live in the directory', false]]} /></Card></Rise>
     </Screen>
   );

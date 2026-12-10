@@ -55,7 +55,7 @@ function Verification() {
         <Card>
           <Badge tone="info" icon="clock">Under review</Badge>
           <T v="h2">Thanks, {acct.name.split(' ')[0]}. We are checking your documents.</T>
-          <T v="small" muted>Most farms are reviewed within 1 working day. You can set up your storefront now; it goes public once you are verified.</T>
+          <T v="small" muted>Most farms are reviewed within 3–5 business days. You can set up your storefront now; it goes public once you are verified.</T>
         </Card>
       </Rise>
       <Checklist items={[['Email address verified', true], ['Annual plan active', true], ['Identity and farm documents reviewed', false]]} />

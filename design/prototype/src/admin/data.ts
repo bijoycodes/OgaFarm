@@ -131,7 +131,7 @@ export const PAYMENTS = [
 export const PLANS = [
   { name: 'Quarterly', length: '3 months', price: 30000, active: 41 },
   { name: 'Half-yearly', length: '6 months', price: 45000, active: 63 },
-  { name: 'Annual', length: '12 months', price: 95000, active: 44 }
+  { name: 'Annual', length: '12 months', price: 80000, active: 44 }
 ];
 export const SUBS = [
   { who: 'Emeka Okafor', type: 'Farmer', plan: 'Annual', until: '23 Nov 2027', renew: 'Auto-renew on', status: 'Active' },

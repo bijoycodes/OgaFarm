@@ -9,7 +9,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { Icon } from '@/ui/Icon';
 import { PayoutsLink } from '@/components/policy';
 import { Alert, Button, Card, Empty, Press, Rise, Row, Stat, StatGrid, Status, T, TextLink } from '@/ui/kit';
-import { ListCard } from '@/ui/market';
+import { ListCard, ListRow } from '@/ui/market';
 import { Screen, TabHeader } from '@/ui/screen';
 
 export default function SupplierHome() {
@@ -50,7 +50,7 @@ export default function SupplierHome() {
 
   return (
     <Screen tabs refresh header={<TabHeader role="supplier" title={`Hi, ${first}`} subtitle="Here is GreenGrow Agro Inputs today." />}>
-      {state === 'unverified' && <Rise><Alert tone="info" icon="clock" title="Verification in progress">Your catalogue is ready but hidden from buyers until we approve your business documents (usually 1 working day). Regulated inputs such as chicks and crop protection get an extra check.</Alert></Rise>}
+      {state === 'unverified' && <Rise><Alert tone="info" icon="clock" title="Verification in progress">Your catalogue is ready but hidden from buyers until we approve your business documents (usually 3–5 business days). Regulated inputs such as chicks and crop protection get an extra check.</Alert></Rise>}
 
       <StatGrid>
         <Stat i={0} icon="grid" label="Catalogue" value="7" sub="1 needs a stock check" />
@@ -84,6 +84,8 @@ export default function SupplierHome() {
       <Rise i={6}><Alert tone="warn" icon="clock" title="Confirm stock: Glyphosate herbicide" action={<View style={{ marginTop: 6 }}><TextLink title="Open catalogue" onPress={() => nav.replace('/supplier/catalogue')} /></View>}>Last confirmed 8 days ago. Fresh stock ranks higher when requests are matched.</Alert></Rise>
 
       <Rise i={7}><ShareSupplier /></Rise>
+
+      <Rise i={7}><ListCard><ListRow first icon="briefcase" title="Hire farm workers" sub="1 open job · 4 applicants · needs an active plan" onPress={() => nav.push('/supplier/jobs', 'default')} /></ListCard></Rise>
 
       <Rise i={8} style={{ gap: 8 }}>
         <Row between><T v="h3">Recent orders</T><TextLink title="View all" onPress={() => nav.replace('/supplier/orders')} /></Row>

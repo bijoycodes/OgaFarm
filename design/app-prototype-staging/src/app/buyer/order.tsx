@@ -1,5 +1,5 @@
 /* Buyer · Order status. Delivery orders (V2): progress, delivery code, driver, route, payment.
-   Pickup orders (V1): pickup code and details. States: driver assigned, in transit, delivered,
+   Pickup orders (V1): pickup code and details. States: driver assigned, in transit, running late (estimate updated automatically), delivered,
    pickup order, confirming (payment), failed (payment). */
 import { Stack } from 'expo-router';
 import { useEffect } from 'react';
@@ -17,7 +17,7 @@ const ID = '/buyer/order';
 const T_ = TRANSPORTERS.ike;
 
 export default function Order() {
-  const [state, setState] = useScreenState(ID, 'Order status', ['driver assigned', 'in transit', 'delivered', 'pickup order', 'confirming', 'failed']);
+  const [state, setState] = useScreenState(ID, 'Order status', ['driver assigned', 'in transit', 'running late', 'delivered', 'pickup order', 'confirming', 'failed']);
   const nav = useNav();
   const { toast } = useProto();
 
@@ -56,18 +56,20 @@ export default function Order() {
     </Screen>
   );
 
-  const step = ['driver assigned', 'in transit', 'delivered'].indexOf(state);
-  const steps: [string, string?][] = [['Paid', 'Today, 11:52 am'], ['Transporter assigned', '11:58 am'], ['Picked up at the farm', step >= 1 ? '12:41 pm' : 'Expected 12:30 pm'], ['On the way', step >= 1 ? '12:45 pm' : ''], ['Delivered', step >= 2 ? '3:12 pm' : 'Expected by 3:30 pm']];
+  const late = state === 'running late';
+  const step = late ? 1 : ['driver assigned', 'in transit', 'delivered'].indexOf(state);
+  const steps: [string, string?][] = [['Paid', 'Today, 11:52 am'], ['Transporter assigned', '11:58 am'], ['Picked up at the farm', step >= 1 ? '12:41 pm' : 'Expected 12:30 pm'], ['On the way', step >= 1 ? '12:45 pm' : ''], ...(late ? [['Running late', 'New estimate 4:15 pm · updated automatically at 3:30 pm']] as [string, string][] : []), ['Delivered', step >= 2 ? '3:12 pm' : late ? 'Expected by 4:15 pm' : 'Expected by 3:30 pm']];
   return (
     <Screen>
       <Stack.Screen options={{ title: `Order ${D.id}` }} />
       <Rise style={{ gap: 6 }}>
         <Row gap={8}><T v="h2">{D.item}</T></Row>
-        <Row gap={8}><Status s={['Assigned', 'In transit', 'Delivered'][step]} /><T v="small" muted>{D.qty} · from {D.farm}</T></Row>
+        <Row gap={8}><Status s={late ? 'Running late' : ['Assigned', 'In transit', 'Delivered'][step]} /><T v="small" muted>{D.qty} · from {D.farm}</T></Row>
       </Rise>
       <Rise i={1}>
         {step === 0 && <Alert tone="ok" icon="check" title="Paid. Ike Haulage is collecting your order">Sunday will pick up at the farm around 12:30 pm and deliver by 3:30 pm.</Alert>}
-        {step === 1 && <Alert tone="info" icon="truck" title="On the way · expected by 3:30 pm">Updates come from the driver. Check your order when it arrives, before you give your code.</Alert>}
+        {late && <Alert tone="warn" icon="clock" title="Running late · new estimate 4:15 pm">The delivery time of 3:30 pm has passed, so we updated your order automatically and asked the driver for a reason. Pickup and delivery times are recorded when the codes are entered.</Alert>}
+        {step === 1 && !late && <Alert tone="info" icon="truck" title="On the way · expected by 3:30 pm">Updates come from the driver. Check your order when it arrives, before you give your code.</Alert>}
         {step === 2 && <Alert tone="ok" icon="check" title="Delivered at 3:12 pm">You confirmed 60 kg in good condition. If you find a problem, you can still report it from this order.</Alert>}
       </Rise>
 

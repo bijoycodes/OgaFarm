@@ -86,7 +86,7 @@ export default function SupplierQuote() {
 
       {(quoted || paid) && <Rise i={5}>
         <PayBreakdown title={paid ? 'What you paid' : 'Summary'} items={[[`${Q.qty} bags × ${naira(Q.unitPrice)}`, goods]]} delivery={pickup ? 'pickup' : Q.delivery} recipient={SUPPLIER.name}
-          terms="Full payment up front. Cancel free until GreenGrow starts preparing. Wrong or damaged bags: report within 48 hours of delivery." />
+          terms="Full payment up front. Cancel free within 30 minutes of payment; after that, requests are reviewed. Wrong or damaged bags: report within 48 hours of delivery." />
       </Rise>}
 
       <Rise i={6}><Card><T v="h3">Progress</T><Timeline steps={steps} done={state === 'waiting' ? 1 : paid ? 3 : 2} /></Card></Rise>

@@ -27,7 +27,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | ID | Rule |
 |---|---|
 | BR-SUB-01 | Paid roles are Farmer, Farm Supplier and Farm Owner / Hiring Client. All other roles are free **for now**; free access is not a permanent right. New fees or price rises need at least 30 days' notice to affected users and are never applied retrospectively. |
-| BR-SUB-02 | Plans: Quarterly ₦30,000 for 3 calendar months, Half-yearly ₦45,000 for 6 calendar months, Annual ₦95,000 for 12 calendar months (Billing policy §3). Supplier and Farm Owner prices are set by admin. The price shown and accepted at checkout governs the term. Before paying, the user sees price, currency, taxes, gateway fee, length, renewal type, how to cancel and refund conditions. |
+| BR-SUB-02 | Plans: Quarterly ₦30,000 for 3 calendar months, Half-yearly ₦45,000 for 6 calendar months, Annual ₦80,000 for 12 calendar months (Billing policy §3). Supplier and Farm Owner prices are set by admin. The price shown and accepted at checkout governs the term. Before paying, the user sees price, currency, taxes, gateway fee, length, renewal type, how to cancel and refund conditions. |
 | BR-SUB-03 | Expiry is calendar-based from the actual entitlement end timestamp (e.g. 3 months from 15 Jan is 15 Apr). Never assume 90/180/365 days. |
 | BR-SUB-04 | The entitlement ends at `paid_until`. Every change to it is written to an entitlement ledger (payment, renewal, refund, admin adjustment with reason). |
 | BR-SUB-05 | *(proposed, D4)* An early renewal or plan change starts the new term at the current `paid_until`. After expiry, the new term starts at payment time. No paid day is lost. |
@@ -90,6 +90,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-ORD-07 | Transport is always a separate line item and is never set by the farmer. |
 | BR-ORD-08 | Orders in inspection or dispute never auto-close. A problem must be reported within **48 hours** of verified pickup or delivery; after that, with no dispute, the order completes and becomes eligible for payout (BR-PAY-09). |
 | BR-ORD-09 | International transport is paid only after the logistics provider confirms the shipment is eligible and gives the freight quote. |
+| BR-ORD-10 | *(Client reply 7, 10 Dec 2026)* **Free cancellation for 30 minutes** after successful payment. Sellers start preparing only after this window. After it, cancellation requests are reviewed. Problems are reported within 48 hours of delivery or pickup; approved refunds start within 5 business days, back to the way the buyer paid. |
 
 ## BR-GRP — Group buying
 
@@ -119,6 +120,9 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-TRN-04 | Driver contact is shared with the ordering party only after assignment, using a number the driver agreed to share. |
 | BR-TRN-05 | States: `requested → quoted → assigned → pickup → in_transit → delivered`. Proof of delivery (receiver confirmation plus quantity and condition) is required for `delivered`. |
 | BR-TRN-06 | The transporter **cannot mark an order delivered without the buyer's unique PIN or OTP** (one per order, never reused). The buyer checks every item before giving it. If the code can't be given, the transporter asks OgaFarm support instead. Pickup handover works the same way: the farmer or supplier enters the **driver's job code** and checks the driver's name and plate before handing goods to a transporter. In a group order **every member has their own code**; the farmer (pickup) or the transporter (one drop-off point) works through a list of member names and shares and enters each code. A member may send someone with their code. Farmers and drivers never see codes in advance. |
+| BR-TRN-07 | Pickup and delivery times are recorded automatically when the pickup and delivery codes are entered. When the delivery-by time passes, the order shows **Running late** with a new estimate, updated automatically, and the driver is asked for a reason. |
+| BR-TRN-08 | A request that is too heavy for a driver's vehicle stays open for other drivers straight away. |
+| BR-TRN-09 | Transporter registration is free today. OgaFarm may introduce fees later, with at least **30 days' written notice** by email and in the app. |
 
 ## BR-JOB — Jobs and consultants
 

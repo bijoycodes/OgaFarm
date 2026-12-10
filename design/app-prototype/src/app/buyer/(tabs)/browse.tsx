@@ -9,6 +9,8 @@ import { CATS } from '@/data/delivery';
 import { RESCUE } from '@/data/group';
 import { INPUT_CATS, SUPPLIER } from '@/data/supplier';
 import { useNav, useProto, useScreenState } from '@/proto/Proto';
+import { ANY_AREA, stateOptions } from '@/data/places';
+import { Select } from '@/ui/select';
 import { activeChips, applyFilters, applyInputs, DEFAULT_FILTERS, SECTIONS, setFilters, useFilters } from '@/proto/filters';
 import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -113,6 +115,9 @@ export default function Browse() {
             <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 11, color: c.onPrimary }}>{filterCount}</Text></View>}
         </Press>
       </Row>
+
+      {/* Search by state: visible without opening Filters (client reply 7) */}
+      <Select label="Search by state" options={stateOptions} value={f.state} onChange={st => setFilters({ state: st, area: ANY_AREA })} />
 
       {/* Categories: choose one or more */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space[4] }} contentContainerStyle={{ paddingHorizontal: space[4], gap: 8 }} accessibilityLabel="Categories, choose one or more">

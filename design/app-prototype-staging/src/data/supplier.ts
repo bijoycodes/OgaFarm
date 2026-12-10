@@ -18,6 +18,12 @@ export const INPUT_CATS: [string, IconName][] = [
 export const catIcon = (cat: string): IconName => INPUT_CATS.find(c => c[0] === cat)?.[1] ?? 'box';
 /** Categories that need batch, expiry, registration or hatchery notes (extra checks). */
 export const REGULATED = ['Seeds and seedlings', 'Crop protection', 'Day-old chicks'];
+/** The extra document each regulated category asks for (client reply 7: a fertiliser supplier should not see hatchery records). */
+export const CAT_DOCS: Record<string, string> = {
+  'Seeds and seedlings': 'Seed certificate or batch and germination test',
+  'Crop protection': 'Product registration for agro-chemicals',
+  'Day-old chicks': 'Hatchery and vaccination records',
+};
 export const INPUT_AVAIL = ['Available now', 'Low stock', 'Expected on date', 'Seasonal', 'Out of stock'];
 export const INPUT_UNITS = ['bag', 'litre', 'box', 'unit', 'bundle', 'kg', 'carton', 'dozen', 'tray', 'gallon', 'jerrycan', 'metric tonne', 'pack', 'whole', 'bottle'];
 

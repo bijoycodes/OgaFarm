@@ -48,7 +48,7 @@ export default function Bid() {
         <Row gap={8} wrap><Status s={sent ? 'Quote sent' : 'Open'} /><T v="xs" muted>Posted 25 min ago · {r.quotes}</T></Row>
       </Rise>
       {sent && <Rise><Alert tone="ok" icon="check" title={`Your quote of ${naira(Number(price) || D.fee)} was sent`}>The buyer is comparing quotes. We will notify you if you are chosen. You can change or withdraw your quote until then.</Alert></Rise>}
-      {heavy && <Rise><Alert tone="danger" icon="alert" title="This load is too heavy for your vehicle">The cargo is 2,400 kg. Your pickup truck carries up to 1,500 kg, so you can't quote for this request.</Alert></Rise>}
+      {heavy && <Rise><Alert tone="danger" icon="alert" title="This load is too heavy for your vehicle">The cargo is 2,400 kg. Your pickup truck carries up to 1,500 kg, so you can't quote for this request. It stays open for other drivers straight away.</Alert></Rise>}
       {!verified && !heavy && <Rise><Alert tone="warn" icon="lock" title="You can't send quotes yet">Only verified transporters can quote. Your documents are under review.</Alert></Rise>}
 
       <Rise i={1}>
