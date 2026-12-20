@@ -57,7 +57,7 @@ export function Overview() {
       </div>
       <div className="stack-lg">
         <Section title="Alerts">
-          {can('payments') && <Alert tone="danger" icon="card" title="Payment mismatch">OGF-SUB-88190: the gateway says ₦54,000 (old price). The plan is ₦45,000 + ₦775 fee. Plan not activated.</Alert>}
+          {can('payments') && <Alert tone="danger" icon="card" title="Payment mismatch">OGF-SUB-88190: the gateway says ₦45,000 (old price). The plan is ₦25,000 + ₦475 fee. Plan not activated.</Alert>}
           {can('deliveries') && <Alert tone="danger" icon="truck" title="Driver can’t get the code">OGF-10448 · Agbor Cold Van at FreshMart, 3 wrong codes. The delivery stays incomplete.</Alert>}
           {can('listings') && <Alert tone="warn" icon="flag" title="Product hidden automatically">Weed killer, 1 litre (Bayo Agrochem) passed 3 reports and was hidden until reviewed.</Alert>}
           <Alert tone="info" icon="clock" title="3 listings with stale stock">Not confirmed for more than 7 days. Sellers were reminded.</Alert>

@@ -2,10 +2,11 @@
    audit log; settings (plans, fees, policies, staff). */
 import { useState } from 'react';
 import { Icon } from '@shared/ui/Icon';
-import { AUDIT, BROADCASTS, CONSULTANTS, JOBS, MARKETS, PLANS, PRIVACY } from '../data';
+import { AUDIT, BROADCASTS, CONSULTANTS, JOBS, MARKETS, PRIVACY } from '../data';
 import { STAFF, useAdmin, type Role } from '../state';
 import { Alert, AuditNote, Badge, Btn, Drawer, Field, Kv, naira, PageHead, Search, Section, Seg, Status, Table, Toggle, Who } from '../ui';
 import { useStatuses } from './people';
+import { PlanSettings } from './plans';
 
 /* ---------- Jobs, consultants, markets ---------- */
 export function Directory() {
@@ -102,18 +103,14 @@ export function Settings() {
   return <>
     <PageHead title="Settings" sub="Super admins only. Price and fee changes need 30 days’ notice to existing users and never apply backwards." />
     <Seg items={[['Plans and fees'], ['Policies'], ['Staff'], ['Rules']]} value={tab} onChange={setTab} />
-    {tab === 'Plans and fees' && <div className="g2">
-      <Section title="Farmer plans (NGN)">
-        {PLANS.map(p => <Field key={p.name} label={`${p.name} · ${p.length}`}><div className="input-group"><span>₦</span><input className="input num" defaultValue={p.price.toLocaleString('en-NG')} /></div></Field>)}
-        <Field label="Supplier and farm owner plans" hint="Waiting for the client’s prices."><input className="input" placeholder="To be confirmed" /></Field>
-        <Btn onClick={() => confirm({ title: 'Save new prices?', ok: 'Save and notify users', body: 'Existing subscribers are told 30 days before the new price applies to their next renewal.', onOk: () => toast('Prices saved. Notice scheduled.') })}>Save prices</Btn>
-      </Section>
+    {tab === 'Plans and fees' && <>
+      <PlanSettings />
       <Section title="Payment gateway">
         <Kv rows={[['Provider', 'Flutterwave (holds and releases marketplace money)'], ['Mode', 'Marketplace split'], ['Gateway fee', '1.5% + ₦100, capped at ₦2,000 (sample)'], ['Who pays the fee', 'Buyer (products, delivery), subscriber (plans)'], ['OgaFarm commission', 'None'], ['Settlement currency', 'NGN to sellers · CAD/USD for Chatpliance']]} />
         <Toggle locked label="Marketplace payments live" sub="Stays off until the legal and regulatory check is done (Marketplace policy §4)." onChange={() => toast('Can’t switch on: the legal and regulatory check is not recorded yet')} />
-        <Toggle label="Auto-renew for subscriptions" sub="Waiting for the client’s decision." on />
+        <Toggle label="Let users turn on auto-renew" sub="Monthly plans and free trials always need it, to take the next payment." on />
       </Section>
-    </div>}
+    </>}
     {tab === 'Policies' && <Table head={['Policy', 'Version', 'Effective', 'Users accepted', '']}
       rows={[['Terms and conditions', '1.0', 'April 2027', '9,820'], ['Privacy and data protection', '1.0', 'April 2027', '9,820'], ['Billing and refunds', '1.0', 'To be set', '171'], ['Marketplace payments', '1.0', 'April 2027', '—'], ['Product safety', '1.0', 'April 2027', '214 sellers'], ['Acceptable use', '1.0', 'To be set', '—'], ['Cookies', '1.0', 'April 2027', '—'], ['Marketing consent', '1.0', 'To be set', '2,140 opted in'], ['Data retention and deletion', '1.0', 'To be set', '—']]
         .map(([n, v, e, u]) => ({ key: n, cells: [<b>{n}</b>, v, e, u, <Btn size="sm" variant="soft" icon="upload" onClick={() => toast('New version uploaded as draft. Users accept it on next sign-in.')}>New version</Btn>] }))} />}
@@ -124,13 +121,13 @@ export function Settings() {
     {tab === 'Rules' && <div className="g2">
       <Section title="Orders and payouts"><Kv rows={[['Payment terms', '100% up front'], ['Free cancellation', '30 min after payment, then reviewed'], ['Dispute window', '48 h after delivery or pickup'], ['Payout run', 'Weekdays, 4 pm'], ['Hide a listing after', '3 safety reports']]} /></Section>
       <Section title="Accounts"><Kv rows={[['Minimum age', '18'], ['Verification target', '3–5 business days'], ['Sign-up', 'Email and phone required · sign-in and reset by email only'], ['Admin session timeout', '30 min idle'], ['Wrong tries before lock', '5 passwords (sign in) · 3 codes (handover)'], ['Grace period after a failed renewal', '7 days']]} /></Section>
-      <Section title="Contact mailboxes"><Kv rows={[['Main', 'info@farmoga.com'], ['Help and complaints', 'support@farmoga.com'], ['Privacy and deletion', 'privacy@farmoga.com'], ['Billing and refunds', 'billing@farmoga.com'], ['Marketing', 'marketing@farmoga.com'], ['Logistics and partners', 'partnerships@farmoga.com']]} /></Section>
+      <Section title="Contact mailboxes"><Kv rows={[['Main', 'info@farmoga.com'], ['Help and complaints', 'support@farmoga.com'], ['WhatsApp (text only)', '+234 810 358 9159'], ['Privacy and deletion', 'privacy@farmoga.com'], ['Billing and refunds', 'billing@farmoga.com'], ['Marketing', 'marketing@farmoga.com'], ['Logistics and partners', 'partnerships@farmoga.com']]} /></Section>
       <Section title="Official social accounts"><Kv rows={[['Facebook', '@theogaFarm · facebook.com/theogaFarm'], ['Instagram', '@ogafaam · instagram.com/ogafaam'], ['TikTok', '@ogafarm0 · tiktok.com/@ogafarm0'], ['Website', 'farmoga.com']]} />
         <p className="xs muted">Shown in the app under Help and FAQ. Scam and impersonation reports go to support@farmoga.com.</p></Section>
       <Section title="Goods advisory links (Phase 1)"><Kv rows={[['Nigerian Trade Information Portal', 'tip.nsw.gov.ng/trading-with-nigeria/export-procedure'], ['Agricultural Quarantine Service (NAQS)', 'naqs.gov.ng/faq'], ['Nigeria Customs Service', 'customs.gov.ng'], ['NAFDAC', 'nafdac.gov.ng/our-services/categories-of-exports'], ['Export Promotion Council (NEPC)', 'nepc.gov.ng/get-started/export-documents-procedures'], ['Canada (CFIA)', 'inspection.canada.ca/en/importing-food-plants-animals · /food-safety-consumers/bring-food-personal-use'], ['United Kingdom (GOV.UK)', 'gov.uk/bringing-food-into-great-britain'], ['United States (FDA)', 'fda.gov/food/food-imports-exports/importing-food-products-united-states']]} />
         <p className="xs muted">Links to official sources only. No automatic check, and the app never says an item is allowed: the logistics provider reviews every shipment. Check the links every quarter.</p>
         <div className="row"><Btn size="sm" variant="soft" icon="edit" onClick={() => toast('Edit a link and save. The app shows the new link on its next open.')}>Edit links</Btn></div></Section>
     </div>}
-    <p className="xs muted row" style={{ gap: 6 }}><Icon name="info" size={14} />Operated by Chatpliance Inc., 1025 King Street East, Unit 107, Cambridge, Ontario N3H 3P5, Canada. Amounts in Nigerian naira, e.g. {naira(45000)}.</p>
+    <p className="xs muted row" style={{ gap: 6 }}><Icon name="info" size={14} />Operated by Chatpliance Inc., 1025 King Street East, Unit 107, Cambridge, Ontario N3H 3P5, Canada. Amounts in Nigerian naira, e.g. {naira(25000)}.</p>
   </>;
 }

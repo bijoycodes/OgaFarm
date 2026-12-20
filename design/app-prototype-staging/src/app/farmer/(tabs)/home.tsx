@@ -26,7 +26,7 @@ export default function Home() {
 
   if (state === 'new account') {
     const steps: [string, string, boolean, () => void][] = [
-      ['Choose a plan and verify your farm', 'Your storefront goes live after both', false, () => nav.push('/farmer/plan')],
+      ['Choose a plan and verify your farm', 'Your storefront goes live after both', false, () => nav.push('/farmer/plan', 'free trial')],
       ['Set up your storefront', 'Name, photos, pickup location', acct.key === 'emeka', () => nav.push('/farmer/storefront-editor', 'default')],
       ['Add your first product', 'Price, quantity and unit', false, () => nav.push('/farmer/product-form', 'add')],
       ['Share your storefront', 'Send your link on WhatsApp', false, () => nav.push('/farmer/farm')]
@@ -56,7 +56,7 @@ export default function Home() {
   return (
     <Screen tabs refresh header={<TabHeader role="farmer" title={`Hi, ${first}`} subtitle="Good morning. Here is your farm today." />}>
       {state === 'unverified' && <Rise><Alert tone="info" icon="clock" title="Verification in progress">Your storefront is ready but hidden from buyers until our team approves your documents (usually 3–5 business days).</Alert></Rise>}
-      {expired && <Rise><Alert tone="danger" icon="alert" title="Your plan ended on 20 Nov" action={<View style={{ marginTop: 8 }}><Button title="Renew" small onPress={() => nav.push('/farmer/plan')} /></View>}>Your storefront and 5 listings are hidden from buyers. Nothing was deleted. Renew to show them again.</Alert></Rise>}
+      {expired && <Rise><Alert tone="danger" icon="alert" title="Your plan ended on 20 Nov" action={<View style={{ marginTop: 8 }}><Button title="Renew" small onPress={() => nav.push('/farmer/plan', 'trial used')} /></View>}>Your storefront and 5 listings are hidden from buyers. Nothing was deleted. Renew to show them again.</Alert></Rise>}
 
       <StatGrid>
         <Stat i={0} icon="box" label="Active listings" value={expired ? '0' : '5'} sub={expired ? '5 hidden' : stockDone ? 'All stock confirmed' : '1 needs a stock check'} />

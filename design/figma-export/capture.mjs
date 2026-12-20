@@ -134,8 +134,10 @@ for (const g of todo) {
       if (!states.length) states = ['Default'];
 
       for (const [ti, state] of states.entries()) {
-        if (ti > 0) {
+        if (states.length > 1) {
           await openScreens();
+          // First state: leave it and come back, so a screen that moves on by itself starts its timer again
+          if (ti === 0) { await pickState(states[states.length - 1]); await pause(250); }
           if (!(await pickState(state))) console.warn(`\n  could not pick state "${state}" on ${s.href}`);
           await pause(250);
           await page.goBack();

@@ -43,6 +43,7 @@ export const BUYER_NOTES: { icon: IconName; title: string; body: string; when: s
   { icon: 'doc', title: 'GreenGrow sent your quote', body: '20 bags of NPK 15-15-15 at ₦37,500 a bag. Accept and pay by Thu 4 Dec, 6 pm.', when: '30 min ago', unread: true, href: '/buyer/supplier-quote', state: 'quoted' },
   { icon: 'coins', title: '3 delivery quotes received', body: 'Compare prices for order OGF-10452 and pick one.', when: '1 h ago', unread: true, href: '/buyer/quotes', state: 'ready' },
   { icon: 'chat', title: 'New message from Okafor Family Farm', body: '“Yes, we can pack them in 20 kg crates for you.”', when: '1 h ago', unread: false, href: '/message-thread', state: 'default' },
+  { icon: 'bell', title: 'Ripe plantain is ready', body: 'You are on the waiting list at Okafor Family Farm. Order now: stock is not reserved.', when: '2 h ago', unread: false, href: '/buyer/product?id=p6', state: 'default' },
   { icon: 'users', title: 'Your group is 7 of 12 paid', body: 'G-208 tomatoes: 5 more shares needed by Wed 3 Dec. Share the link to fill it.', when: '2 h ago', unread: false, href: '/buyer/group', state: 'open' },
   { icon: 'doc', title: '3 quotes on your tomato request', body: 'RFQ-3120: compare price, stock and transport, then choose one.', when: '3 h ago', unread: false, href: '/buyer/rfq', state: 'quoted' },
   { icon: 'check', title: 'Order OGF-10421 confirmed', body: 'Okafor Family Farm is preparing your tomatoes.', when: 'Today, 9:05 am', unread: false, href: '/buyer/order', state: 'pickup order' },

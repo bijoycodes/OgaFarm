@@ -63,6 +63,7 @@ export const REGISTRY: ScreenGroup[] = [
     { href: '/farmer/listings', title: 'Listings', version: 'V1', batch: 'C' },
     { href: '/farmer/product-form', title: 'Add or edit product', version: 'V1', batch: 'C' },
     { href: '/farmer/stock', title: 'Update stock (sheet)', version: 'V1', batch: 'C' },
+    { href: '/farmer/waiting-list', title: 'Waiting list', version: 'V1', batch: 'C' },
     { href: '/farmer/orders', title: 'Orders', version: 'V1', batch: 'C' },
     { href: '/farmer/order', title: 'Order detail (pickup and delivery)', version: 'V2', batch: 'C' },
     { href: '/farmer/subscription', title: 'Subscription', version: 'V1', batch: 'C' },

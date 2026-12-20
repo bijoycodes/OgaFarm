@@ -38,7 +38,7 @@ export default function AddRole() {
 
   if (state === 'farmer added') return (
     <Screen footer={<>
-      <Button title="Choose a plan" onPress={() => nav.push('/farmer/plan')} />
+      <Button title="Choose a plan" onPress={() => nav.push('/farmer/plan', 'free trial')} />
       <Button title="Do it later" variant="ghost" onPress={() => nav.replace('/buyer/browse')} />
     </>}>
       <Stack.Screen options={{ title: 'Role added' }} />

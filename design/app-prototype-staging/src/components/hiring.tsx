@@ -33,9 +33,9 @@ export function MyJobs({ base, tab }: { base: Base; tab?: boolean }) {
   const body = state === 'new' ? <>
       <Rise><Alert tone="info" icon="briefcase" title="Two steps before you can post jobs">Posting jobs and getting private worker matches needs an active plan and a verified farm.</Alert></Rise>
       <Rise i={1}><Card><Checklist items={[['Account created', true], ['Choose a plan', false], ['Verify your farm or estate', false]]} />
-        <Button title="Choose a plan" onPress={() => nav.push('/farmer/plan')} /></Card></Rise>
+        <Button title="Choose a plan" onPress={() => nav.push('/farmer/plan', 'free trial')} /></Card></Rise>
     </>
-    : state === 'no plan' ? <Rise><Empty icon="lock" tone="warn" title="Your plan has ended" action={<Button title="Renew plan" onPress={() => nav.push('/farmer/subscription', 'expired')} />}>Renew to post jobs and receive worker matches. Your old posts are kept.</Empty></Rise>
+    : state === 'no plan' ? <Rise><Empty icon="lock" tone="warn" title="Your plan has ended" action={<Button title="Renew plan" onPress={() => nav.push('/farmer/plan', 'trial used')} />}>Renew to post jobs and receive worker matches. Your old posts are kept.</Empty></Rise>
     : state === 'empty' ? <Rise><Empty icon="briefcase" title="No job posts yet" action={<Button title="Post a farm job" icon="plus" onPress={post} />}>Post a job and verified job seekers nearby can apply. We also show you private matches.</Empty></Rise>
     : <>
       <StatGrid>

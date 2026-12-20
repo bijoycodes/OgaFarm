@@ -1,0 +1,51 @@
+Hi,
+
+Here is our update after the meeting and your messages. The Figma is updated too.
+
+*1. Subscription*
+
+- *New prices:* Monthly ₦5,000, Half-yearly ₦25,000, Annual ₦40,000. Quarterly is removed.
+- *3 months free:* added on the Monthly plan. The user adds a card and pays ₦0 that day. After 3 months, ₦5,000 is taken automatically every month. We send a reminder 7 days and 1 day before, and they can cancel any time before the first payment.
+- *Admin control:* you can change prices and the free trial from the admin panel, for each account type, without a new app release.
+- *Price changes:* a period already paid for never changes. Users get at least 30 days' notice before a new price applies.
+
+*2. Waiting list (added)*
+
+The part we removed from the FAQ was about a sign-up waitlist before launch. Your yam example is different and useful, so we added it.
+
+Buyers can join the list for a product that is sold out, seasonal or expected soon, with the quantity and date they need. The farmer sees who is waiting and tells them when it is ready. Joining does not reserve the stock. Whoever orders and pays first gets it.
+
+*3. Weight for delivery quotes (added)*
+
+We checked the DHL link. Customers now enter the weight in kg when they ask for a delivery quote, and transporters see it before they send a price. For air cargo, they also enter the package size.
+
+There is no direct connection to DHL or Swift Express at launch. That can come later.
+
+*4. WhatsApp*
+
+Your number is now in Help, marked "text messages only".
+
+*5. Kwugwo*
+
+We looked at it. It does not replace Flutterwave. It sits on top of Flutterwave, Paystack, OPay and others, and adds its own fee (about 0.5% per payment when two or more providers are connected).
+
+Its website does not say if it supports holding the farmer's money for 48 hours, splitting payments, or automatic monthly payments. We need all three.
+
+*Our advice:* start with Flutterwave only. It is simpler and cheaper. We can look at Kwugwo again after launch.
+
+*6. Will the policies block the backend?*
+
+No. We can start the backend without them. We only need the final policies before launch. Please ask your legal team to include the new prices, the 3-month free trial and the automatic payment, because the current Billing policy still has the old prices.
+
+*7. Mobile app and web*
+
+- *Mobile app:* farmers, suppliers, buyers, transporters and job seekers do everything here.
+- *Web:* the admin panel for your team, and farmoga.com for information and policies.
+
+*What we need from you*
+
+1. Please check the Figma and confirm the design, so we can start the database and backend for the February launch.
+2. Please send the transporter and cargo quote document you mentioned in the meeting.
+3. Is the 3-month free trial okay on the Monthly plan only, with a card added at the start?
+
+Thank you!

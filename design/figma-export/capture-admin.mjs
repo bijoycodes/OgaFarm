@@ -38,12 +38,12 @@ const STATES = {
   refunds: [S('To approve', '#/refunds'), S('In progress', '#/refunds', { click: ['In progress'] }), S('Partial refund', '#/refunds/RF-1095'), S('Approve dialog', '#/refunds/RF-1095', { click: ['Approve refund'] })],
   payouts: [S('All', '#/payouts'), S('On hold', '#/payouts/PO-7735'), S('Account changes', '#/payouts', { click: ['Account changes'] }), S('Change in 48 h pause', '#/payouts/PAC-0219'), S('Frozen by user', '#/payouts/PAC-0217'), S('First payout review', '#/payouts/PAC-0214')],
   payments: [S('All', '#/payments'), S('Mismatch', '#/payments/PAY-55098')],
-  subscriptions: [S('All', '#/subscriptions')],
+  subscriptions: [S('All', '#/subscriptions'), S('Free trial', '#/subscriptions', { click: ['Free trial'] })],
   directory: [S('Jobs', '#/directory'), S('Consultants', '#/directory', { click: ['Consultants'] }), S('Markets', '#/directory', { click: ['Markets'] })],
   privacy: [S('List', '#/privacy'), S('Deletion, 30-day timer', '#/privacy/DEL-0091'), S('Legal hold', '#/privacy/DEL-0087'), S('Anonymised', '#/privacy/DEL-0071'), S('Download request', '#/privacy/PRV-0412')],
   messages: [S('Default', '#/messages')],
   audit: [S('Super admin', '#/audit'), S('Own actions only', '#/audit', { role: 'finance' })],
-  settings: [S('Plans and fees', '#/settings'), S('Policies', '#/settings', { click: ['Policies'] }), S('Staff', '#/settings', { click: ['Staff'] }), S('Rules', '#/settings', { click: ['Rules'] })]
+  settings: [S('Plans and fees', '#/settings'), S('Plans for a free account type', '#/settings', { click: ['Transporter'] }), S('Policies', '#/settings', { click: ['Policies'] }), S('Staff', '#/settings', { click: ['Staff'] }), S('Rules', '#/settings', { click: ['Rules'] })]
 };
 const groups = [{ title: 'Sign-in & access', screens: [{ href: '/signin', title: 'Staff sign in', key: 'signin' }, { href: '/denied', title: 'No access to a page', key: 'denied' }] }];
 for (const m of MODS) {

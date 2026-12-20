@@ -1,6 +1,6 @@
 /* Buyer · Product: swipeable photos, price, stock facts, quantity, pickup or delivery, the farm, Buy now bar.
    Condition, storage, defects and shelf life (Product safety §4), What Verified means, and Report this product.
-   States: default, sold out. */
+   States: default, sold out (join the waiting list with a quantity and date; no stock is reserved), on the waiting list. */
 import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -9,9 +9,10 @@ import { FARMS, naira, PRODUCTS, qtyText, unitFor } from '@/data/sample';
 import { useNav, useProto, useScreenState } from '@/proto/Proto';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, radius, size, space } from '@/theme/tokens';
-import { Alert, Badge, Button, Card, IconButton, Kv, Rise, Row, Status, T } from '@/ui/kit';
+import { Alert, Badge, Button, Card, Field, IconButton, Kv, Rise, Row, Status, T } from '@/ui/kit';
 import { Stepper, Who, shareLink } from '@/ui/market';
 import { Screen } from '@/ui/screen';
+import { Select } from '@/ui/select';
 import { ReportSheet, VerifiedInfo } from '@/components/policy';
 import { TextLink } from '@/ui/kit';
 
@@ -29,13 +30,21 @@ const FACTS: Record<string, [string, string][]> = {
 };
 const CROPS = [{ left: '50%', top: '50%' }, { left: '15%', top: '30%' }, { left: '85%', top: '70%' }, { left: '50%', top: '95%' }] as const;
 
+const WAIT_DATES = ['As soon as it is ready', 'Within 2 weeks', 'Within 1 month', 'Within 3 months', 'Next harvest season'];
+
 export default function ProductScreen() {
   const { c } = useTheme();
   const { width } = useWindowDimensions();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const p = PRODUCTS.find(x => x.id === id) ?? PRODUCTS[0], f = FARMS[p.farm];
-  const [state] = useScreenState('/buyer/product', 'Product', ['default', 'sold out']);
-  const out = state === 'sold out';
+  const [state, setState] = useScreenState('/buyer/product', 'Product', ['default', 'sold out', 'on the waiting list']);
+  const joined = state === 'on the waiting list', out = state === 'sold out' || joined;
+  const later = !out && (p.status === 'Expected soon' || p.status === 'Seasonal'); // can be ordered ahead by waiting
+  const [early, setEarly] = useState(false);
+  const joining = (out && !joined) || (later && early);
+  const [want, setWant] = useState(p.min * 5);
+  const [need, setNeed] = useState(WAIT_DATES[1]);
+  const [how, setHow] = useState('Either');
   const [qty, setQty] = useState(p.min);
   const [report, setReport] = useState(false);
   const [slide, setSlide] = useState(0);
@@ -48,8 +57,10 @@ export default function ProductScreen() {
   return (
     <>
       <Stack.Screen options={{ title: '', headerRight: () => <IconButton icon="share" label="Share product" onPress={share} /> }} />
-      <Screen footer={out
-        ? <Button title="Notify me when available" icon="bell" onPress={() => toast('We will tell you when it is back')} />
+      <Screen footer={joined
+        ? <Button title="Leave the waiting list" variant="secondary" onPress={() => { setState('sold out'); toast('You left the waiting list'); }} />
+        : joining
+        ? <Button title="Join the waiting list" icon="bell" onPress={() => { setEarly(false); setState('on the waiting list'); toast('You are on the waiting list'); }} />
         : <Row gap={12}>
             <View style={{ flex: 1 }}><T v="xs" muted>{qtyText(qty, p.unit)} × {naira(p.price)}</T><Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(qty * p.price)}</Text></View>
             <Button title="Buy now" onPress={() => nav.push(`/buyer/checkout?id=${p.id}&qty=${qty}`, 'pickup')} style={{ flex: 1.3 }} />
@@ -76,9 +87,32 @@ export default function ProductScreen() {
           </Text>
         </Rise>
 
-        {out ? (
-          <Rise i={2}><Alert tone="warn" icon="alert" title="Sold out for now">The farmer expects more on 30 Nov. Ask to be notified, or see similar produce.</Alert></Rise>
-        ) : (
+        {out && !joined && <Rise i={2}><Alert tone="warn" icon="alert" title="Sold out for now">The farmer expects more on 30 Nov. Join the waiting list and we tell you when it is ready.</Alert></Rise>}
+        {joined && (
+          <Rise i={2}>
+            <Card>
+              <Alert tone="ok" icon="check" title="You are on the waiting list">You are number 3. We notify you when the farmer says stock is ready. Then you order and pay as usual.</Alert>
+              <Kv rows={[['Quantity you want', qtyText(want, p.unit)], ['Needed', need], ['How you get it', how]]} />
+              <T v="xs" muted>This does not reserve stock and you pay nothing now.</T>
+            </Card>
+          </Rise>
+        )}
+        {later && !early && <Rise i={2}><Alert tone="info" icon="calendar" title={p.status === 'Seasonal' ? 'Seasonal produce' : 'More is expected soon'} action={<TextLink title="Join the waiting list" onPress={() => setEarly(true)} />}>Need it later, or more than is available now? Tell the farmer how much you want and when.</Alert></Rise>}
+        {joining && (
+          <Rise i={2}>
+            <Card>
+              <T v="h3">Join the waiting list</T>
+              <Row between>
+                <View style={{ gap: 2, flex: 1 }}><T v="label">How much do you want?</T><T v="xs" muted>Minimum {qtyText(p.min, p.unit)}</T></View>
+                <Stepper value={want} onChange={setWant} min={p.min} step={p.min >= 10 ? 5 : 1} unit={unitFor(p.unit, want)} label="Quantity you want" />
+              </Row>
+              <Field label="When do you need it?"><Select label="When do you need it?" options={WAIT_DATES} value={need} onChange={setNeed} /></Field>
+              <Field label="How do you want to get it?"><Select label="How do you want to get it?" options={['Either', 'Pickup at the farm', 'Delivery']} value={how} onChange={setHow} /></Field>
+              <T v="xs" muted>Joining is free. It does not reserve stock and is not an order. The farmer sees your buyer type and area, not your name or phone.</T>
+            </Card>
+          </Rise>
+        )}
+        {!out && !joining && (
           <Rise i={2}>
             <Card>
               <Kv rows={[['Available', p.qty], ['Minimum order', qtyText(p.min, p.unit)], ['Available until', '15 Dec 2026'], ['Stock confirmed', p.confirmed]]} />

@@ -59,7 +59,7 @@ Please check these carefully. They shape how the whole system works.
 
 | # | Decision |
 |---|---|
-| 3.1 | **Plans and prices for paid users:** Quarterly ₦30,000, Half-yearly ₦45,000, Annual ₦80,000 (from your Billing policy). **Admin can change prices** from the admin panel, with 30 days' notice to existing users |
+| 3.1 | **Plans and prices for paid users:** Monthly ₦5,000, Half-yearly ₦25,000, Annual ₦40,000 (introductory prices, your message of 16 Dec). The Monthly plan starts with a 3-month free trial. **Admin can change prices and the free trial for each account type** from the admin panel, with 30 days' notice to existing users |
 | 3.2 | **Farm Owner / Hiring Client** prices are separate from farmer prices and are **set by admin** |
 | 3.3 | **No commission** on sales. OgaFarm earns from subscriptions only |
 | 3.4 | **Free draft first:** farmers can sign up, build their storefront and add products **for free**. Paying a plan is what makes the storefront visible to buyers |
@@ -158,14 +158,14 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 - Admin can approve, reject with a reason, or ask for more information.
 
 ### 5.4 Plans and payments (paid users)
-- Choose Quarterly, Half-yearly or Annual and pay online.
+- Choose Monthly, Half-yearly or Annual and pay online.
 - The plan is activated only after the payment gateway confirms the payment.
 - Before paying, the user sees the price, currency, taxes, the gateway fee, the plan length, how renewal and cancelling work, and when refunds apply.
 - Reminders 7 days and 1 day before the plan ends, payment history and receipts.
 - Users can cancel future renewals at any time and keep access until the end of the paid period.
 - Plan benefits:
-  - **Quarterly:** storefront with five categories, unlimited products, buyer orders and enquiries, order tracking.
-  - **Half-yearly:** everything in Quarterly + weekly report, sales history, renewal reminders.
+  - **Monthly:** storefront with five categories, unlimited products, buyer orders and enquiries, order tracking.
+  - **Half-yearly:** everything in Monthly + weekly report, sales history, renewal reminders.
   - **Annual:** everything in Half-yearly + monthly summary and downloadable records.
 
 ### 5.5 Farmer storefront and products

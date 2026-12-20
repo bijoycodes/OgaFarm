@@ -24,7 +24,7 @@ export default function SupplierHome() {
   if (state === 'new account') {
     const steps: [string, string, boolean, () => void][] = [
       ['Business details and verification', 'Categories you supply and your documents', false, () => nav.push('/supplier/signup', 'default')],
-      ['Choose a supplier plan', 'Your storefront goes live after plan and checks', false, () => nav.push('/farmer/plan')],
+      ['Choose a supplier plan', 'Your storefront goes live after plan and checks', false, () => nav.push('/farmer/plan', 'free trial')],
       ['Add your first farm input', 'Price, pack size and stock', false, () => nav.push('/supplier/input-form', 'add')],
       ['Share your storefront', 'Send your link to farmers on WhatsApp', false, () => nav.replace('/supplier/catalogue')]
     ];

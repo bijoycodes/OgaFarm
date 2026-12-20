@@ -20,7 +20,7 @@ export const FARMER_NOTES: { icon: IconName; title: string; body: string; when: 
   { icon: 'users', title: 'New consultant near you', body: 'Dr. Adaeze Nwankwo (crop agronomy and plant health) joined OgaFarm in Asaba. Turn these alerts off in Notification settings.', when: 'Yesterday', unread: true, href: '/farmer/consultant' },
   { icon: 'star', title: 'New 5-star review', body: '“Very fresh tomatoes, well packed.” — Ngozi Eze', when: 'Yesterday', unread: false, href: '/farmer/reviews' },
   { icon: 'shield', title: 'Your farm is verified', body: 'The Verified badge now shows on your storefront.', when: 'Yesterday', unread: false },
-  { icon: 'card', title: 'Annual plan active', body: 'Payment of ₦80,000 confirmed. Paid until 23 Nov 2027.', when: '23 Nov', unread: false, href: '/farmer/subscription', state: 'active' },
+  { icon: 'card', title: 'Annual plan active', body: 'Payment of ₦40,000 confirmed. Paid until 23 Nov 2027.', when: '23 Nov', unread: false, href: '/farmer/subscription', state: 'active' },
   { icon: 'clock', title: 'Stock check due', body: 'Yellow maize was last confirmed 6 days ago.', when: '22 Nov', unread: false, href: '/farmer/stock' }
 ];
 
@@ -34,6 +34,15 @@ export const REVIEWS: { who: string; stars: number; text: string; when: string }
 export const STORE_URL = 'farmoga.com/farm/okafor-family-farm';
 export const UNITS = ['kg', 'crate', '50 kg bag', '100 kg bag', 'Derica', 'Mudu', 'paint bucket', 'basket', 'bunch', 'piece', 'dozen', 'tray', 'carton', 'gallon', 'litre', 'jerrycan', 'metric tonne', 'pack', 'whole', 'bottle'];
 export const SECTIONS = ['Crops & fresh produce', 'Livestock & animal products', 'Bulk produce & other goods'];
+/** Buyers waiting for a product, in the order they joined. Waiting never reserves stock (BR-PRM-03). */
+export const WAITING: { product: string; note: string; buyers: { who: string; place: string; qty: string; need: string; how: string; joined: string }[] }[] = [
+  { product: 'p6', note: 'Expected soon', buyers: [
+    { who: 'Business buyer', place: 'Asaba', qty: '40 bunches', need: 'Within 2 weeks', how: 'Delivery', joined: '24 Nov' },
+    { who: 'Individual buyer', place: 'Issele-Uku', qty: '5 bunches', need: 'As soon as it is ready', how: 'Pickup', joined: '25 Nov' },
+    { who: 'Business buyer', place: 'Agbor', qty: '60 bunches', need: 'Within 1 month', how: 'Either', joined: '26 Nov' }] },
+  { product: 'p7', note: 'Seasonal', buyers: [
+    { who: 'Business buyer', place: 'Onitsha', qty: '100 bags', need: 'Next harvest season', how: 'Delivery', joined: '18 Nov' }] }
+];
 export const STORE_TABS = ['Vegetables', 'Fruits', 'Grains & cereals', 'Livestock & poultry', 'Processed & dried'];
 export const AVAILABILITY = ['Available now', 'Expected soon', 'Recurring supply', 'Seasonal'];
 export const FARM_TYPES = ['Mixed farm', 'Crop farm', 'Poultry farm', 'Livestock farm', 'Fish farm'];

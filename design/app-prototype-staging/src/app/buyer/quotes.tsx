@@ -51,7 +51,7 @@ export default function Quotes() {
       <Stack.Screen options={{ title: 'Delivery quotes' }} />
       <Rise style={{ gap: 4 }}>
         <T v="h1">Choose your delivery</T>
-        <T v="small" muted>{D.item} · {D.qty} · from {D.farm} to {D.dropArea}</T>
+        <T v="small" muted>{D.item} · {D.qty}, {D.packing} · from {D.farm} to {D.dropArea}</T>
       </Rise>
 
       {waiting && <Rise><Alert tone="info" icon="clock" title="Asking verified transporters near the farm">Your stock is held while you wait. We notify you as each quote arrives. 1 of 3 quotes received.</Alert></Rise>}

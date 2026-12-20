@@ -123,7 +123,7 @@ Priorities are **proposed**. P0 is the contracted scope from the PDF (S01–S13 
 | F21 | Delivery inspection and disputes | P0 | PDF §8 |
 | F22 | AI assistants (Ask OgaFarm, plus a per-farmer assistant) | P1 | S13 |
 | F23 | Farm promotions | P1 | Prototype |
-| F24 | Product waitlist | P1 | Prototype |
+| F24 | Product waiting list | P1 | Prototype (client reply 8) |
 | F25 | Farm calendar and operating schedule | P1 | Prototype |
 | F26 | Farmer records and PDF report | P1 | Prototype |
 | F27 | Reports and scheduled weekly/monthly summaries | P1 | Prototype |
@@ -176,9 +176,11 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - R6 Admin queue: approve, reject with reason, or request more information. Every decision is audited.
 
 ### F04 Subscriptions, billing and entitlements (P0)
-- R1 Farmer plans (Billing policy §3): Quarterly ₦30,000 / 3 months, Half-yearly ₦45,000 / 6 months, Annual ₦80,000 / 12 months. Supplier and Farm Owner prices are shown on their pricing pages (set by admin, D7, D14).
+- R1 Introductory prices: Monthly ₦5,000 / 1 month, Half-yearly ₦25,000 / 6 months, Annual ₦40,000 / 12 months (D51, replaces Billing policy §3). Admin sets, **per account type**: whether a paid plan is needed, which plans are sold, their prices and the free trial. Supplier and Farm Owner plans start with the same prices. Changes show without a new app release.
+- R1b **Free trial** (D52): by default 3 months on the Monthly plan, once per account. A card is added at the start, nothing is taken that day, and the first payment is taken automatically when the trial ends unless the user cancels before then. The first payment date and amount are shown before starting.
+- R1c **Price changes** never affect a period already paid. Subscribers are told at least 30 days before a new price applies to their renewal, and the Subscription screen shows the new price.
 - R1a Before payment, show: price, billing currency, taxes, the gateway fee (paid by the subscriber, D29), plan length, renewal type, how to cancel, and refund conditions (Billing §5).
-- R2 Plan benefits as shown in the prototype. Quarterly: five custom storefront categories, unlimited listings, buyer discovery and enquiries, quotes, orders and delivery tracking, private worker-matching alerts. Half-yearly adds automatic weekly reports, history and renewal reminders. Annual adds weekly and monthly summaries and exportable records.
+- R2 Plan benefits as shown in the prototype. Monthly: five custom storefront categories, unlimited listings, buyer discovery and enquiries, quotes, orders and delivery tracking, private worker-matching alerts. Half-yearly adds automatic weekly reports, history and renewal reminders. Annual adds weekly and monthly summaries and exportable records.
 - R3 Checkout through the payment gateway. Activation **only** after a verified, signed, idempotent webhook (BR-PAY).
 - R4 Entitlement ledger keyed on `paid_until`. Expiry is calendar-based.
 - R5 Expiring and expired prompts for paid roles only. Listings are never silently deleted when membership lapses; they are hidden from public view until renewal (BR-SUB).
@@ -247,6 +249,7 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 ### F12 Transport and order tracking (P0)
 - R1 Transporter onboarding: name exactly as on ID, display name, phone, vehicle type (motorcycle, keke, pickup, van, small, medium or large truck, refrigerated, air cargo, other), plate, operating location, service areas, max payload, capacity in 50/100 kg bags, an optional free-text note of **items they won't carry** (shown on their profile and with their quotes), bio, photo, private documents (F03).
 - R2 Public transporter profile after approval. **Unverified transporters cannot be assigned** (U12).
+- R2a **Load details** (D54): the buyer gives an estimated weight in kg (required) and the packages (optional) when asking for delivery quotes or posting a buying request. Air cargo also asks for the size of each package. Transporters see the weight before quoting, and it feeds the capacity guard (R4).
 - R3 Flow: request transport quote → transporters bid → buyer accepts → assignment (driver name and phone shared with the ordering party) → pickup verified → in transit → delivered.
 - R4 Capacity guard: block an assignment when payload or bag capacity is exceeded.
 - R5 Delivery evidence: pickup confirmation (the farmer or supplier enters the driver's **job code** and checks the driver's name and plate before handing over), quantity or weight, condition, photos, and the receiver's **unique PIN or OTP** shown in the buyer's app. The transporter **cannot mark an order delivered without the PIN or OTP**. The buyer (individual, group or business) checks every item before giving the code. If the buyer can't give the code, the transporter asks OgaFarm support from the job screen; the delivery stays incomplete until support verifies it. This protects buyers from a driver leaving with their goods.
@@ -320,6 +323,7 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 ### F24 Product waitlist (P1)
 - R1 A buyer joins the waitlist for a product (quantity, unit, date, location, preferences, consent). This does not reserve stock.
 - R2 The farmer manages it: Confirm availability → Converted to order or Cancelled. The buyer is notified.
+- R3 As designed (D53): offered on products that are sold out, seasonal or expected soon. The farmer sees the list in joining order with quantity, date, buyer type and area (no name or phone) and taps "Tell them it is ready". Buyers then order and pay as usual.
 
 ### F25 Farm calendar and operating schedule (P1)
 - R1 Operating days and hours, buyer access (by appointment, walk-in, call first, delivery only), seasonal closures.
@@ -436,7 +440,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | D12 | Job seeker privacy | Anonymous matching. Contact is released only with the applicant's approval | Prototype |
 | D13 | Account verification | Codes are sent by email only, never by SMS. Phone numbers are kept as contact details | Client decision, 23 Nov 2026 |
 | D25 | Sign-in | Users sign in with **email and password**. The email code is used once at sign-up to confirm the address, and for password reset, never at every sign-in. Admin staff keep 2-step sign-in | Team decision, 24 Nov 2026 |
-| D14 | Plan prices | All plan prices are **editable by admin**. Current farmer prices (Billing policy §3): Quarterly ₦30,000, Half-yearly ₦45,000, Annual ₦80,000. Price changes and new fees need 30 days' notice and are never retrospective | Team decision, 23 Nov 2026; prices updated from the client's Billing policy, 1 Dec 2026 |
+| D14 | Plan prices | All plan prices are **editable by admin**. Current introductory prices (D51): Monthly ₦5,000, Half-yearly ₦25,000, Annual ₦40,000, set per account type. Price changes and new fees need 30 days' notice and are never retrospective | Team decision, 23 Nov 2026; prices updated from the client's Billing policy, 1 Dec 2026 |
 | D15 | Commission | **No commission** on sales. OgaFarm earns from subscriptions only | Team decision, 23 Nov 2026 (part of Q3) |
 | D16 | Draft before pay | Farmers can build their storefront and add products **for free as a draft**. Paying publishes it (recommendation #9 approved) | Team decision, 23 Nov 2026 |
 | D17 | Verification before selling | Farmers can sell **only after verification is approved**, not while it is in progress (recommendation #10 not taken) | Team decision, 23 Nov 2026 |
@@ -472,6 +476,11 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | D48 | Shipping companies | For launch, drivers of shipping companies join as transporters. A **company account** (one company manages its drivers and bids as the company) is a proposed change request (§15), not designed yet. Named logistics partners: Swiftport Express and Triple (local and international, see F39) | Client, 7 Dec 2026 |
 | D49 | Goods advisory | **Goods Advisory & Regulatory Compliance** is in Phase 1 as links to official Nigerian export sources (Trade Portal, NAQS, Customs, NAFDAC, NEPC) and Canada, UK and US import sources. No automatic check and no permitted/prohibited labels; the logistics provider reviews every shipment (F39 R2–R8) | Client, 9 Dec 2026 |
 | D50 | Client review of 9 Dec (reply 7) | **Free cancellation within 30 minutes** of payment, then reviewed (BR-ORD-10). Annual plan **₦80,000** (was ₦95,000); plan price shows "Incl. taxes and gateway fees" with no exact fee figure. Verification takes **3–5 business days**. Transporters: free today, fees only with 30 days' notice (BR-TRN-09). Visible **state picker on Browse**. **Running late** order update and too-heavy requests stay open (BR-TRN-07, 08). Supplier extra documents depend on category. Vehicle types add van, medium truck and air cargo. Farmers can get **new consultant** alerts. **Suppliers can post farm jobs** (BR-JOB-02). New **Help and FAQ** screen with the client's FAQ, support@farmoga.com and the official accounts (Facebook @theogaFarm, Instagram @ogafaam, TikTok @ogafarm0). Not taken up: AI assistant and listing import (scope and budget first) | Client and Forazi Tech, 10 Dec 2026 |
+| D51 | Introductory prices | Monthly **₦5,000**, Half-yearly **₦25,000**, Annual **₦40,000**. Quarterly removed. The client intends to keep them for the first 18 months after commercial launch. Admin sets prices **per account type**, without an app release. Paid periods never change; renewals get at least 30 days' notice. Replaces the prices in D14 and D50 | Client, 16 Dec 2026 |
+| D52 | Free trial | **3 months free**, then the payment is taken automatically. Admin can change the length, the plans and the account types, or turn it off. Starting setup (Forazi Tech, until the client changes it): Monthly plan only, card added at the start, once per account | Client, 17 Dec 2026; setup by Forazi Tech, 20 Dec 2026 |
+| D53 | Waiting list | Back in the design at the client's request (example: 1,000 yam tubers for September). Never reserves stock (BR-PRM-03) | Client, 12 Dec 2026 |
+| D54 | Weight for delivery quotes | Buyers enter an estimated weight in kg before transporters quote. No DHL or Swift Express connection at launch. The client still owes a document on transporter workflow and cargo quotes | Client meeting, 12 Dec 2026 |
+| D55 | WhatsApp contact | +234 810 358 9159, text messages only, shown in Help | Client, 18 Dec 2026 |
 
 ## 12. Open questions for the client
 
@@ -489,7 +498,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | Q10 | Confirm D2, D4, D6 and D7 above **D2 and D7 answered; D4 and D6 stand.** | Binding behaviour |
 | Q11 | Legal entity name in contracts, and ownership of product accounts and repositories. **Entity answered: Chatpliance Inc., Canada (D33). Account and repository ownership deferred.** | Handover |
 | Q12 | Do diaspora buyers pay in NGN only, or in foreign currency too? **Answered: D22.** | F08, gateway |
-| Q13 | Offer automatic subscription renewal in v1, or manual renewal only? | F04 |
+| Q13 | Offer automatic subscription renewal in v1, or manual renewal only? **Answered: automatic for the free trial and Monthly plan (D52); the user's choice on longer plans.** | F04 |
 | Q14 | Refund timing reads "one to two-five business days". Confirm: refunds start within 5 business days of approval (as in the Billing policy)? | F08, F21 |
 | Q15 | Failed group refund: is the gateway fee refunded too, or is the refund minus the fee? | F10 |
 | Q16 | The Terms list four account types. Add individual, group and diaspora buyers, Farm Owner, Job Seeker and Consultant? | Terms, F02 |
@@ -504,6 +513,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | Q25 | The client's message names "Chatpliance Consultancy Inc"; the policies say "Chatpliance Inc.". Which exact legal name goes on every page? | Legal pages |
 | Q26 | Team members (F40): in scope, and is there a seat limit per plan? | F40 |
 | Q27 | Billing policy §12–13 needs the new 7-day refund window so the app and the policy match. Will the client update the policy document? | F04 R9 |
+| Q28 | The Billing policy document still has the old prices and no free trial. Can the legal review add the new prices (D51), the free trial and automatic first payment (D52)? | F04, legal pages |
 
 ## 13. Milestones
 

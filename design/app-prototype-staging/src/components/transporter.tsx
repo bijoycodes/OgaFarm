@@ -53,7 +53,7 @@ export function RequestRow({ r, first, verified }: { r: Request; first?: boolean
   const { c } = useTheme();
   const nav = useNav();
   return (
-    <Press onPress={() => nav.push(`/transporter/bid?id=${r.id}`, r.state)} label={`${r.from} to ${r.to}. ${r.cargo}. ${r.when}. ${verified && r.fits ? 'Send quote' : 'View'}`} scaleTo={0.99}
+    <Press onPress={() => nav.push(`/transporter/bid?id=${r.id}`, r.state)} label={`${r.from} to ${r.to}. ${r.cargo}, ${r.weight}. ${r.when}. ${verified && r.fits ? 'Send quote' : 'View'}`} scaleTo={0.99}
       style={{ gap: 8, padding: 14, borderTopWidth: first ? 0 : 1, borderTopColor: c.line }}>
       <Row between gap={8}>
         <Row gap={6} style={{ flexShrink: 1 }}>
@@ -63,7 +63,7 @@ export function RequestRow({ r, first, verified }: { r: Request; first?: boolean
         </Row>
         <T v="xs" muted>{r.dist}</T>
       </Row>
-      <T v="small">{r.cargo}</T>
+      <T v="small">{r.cargo} · <T v="small" bold>{r.weight}</T></T>
       <Row gap={6} wrap>
         {r.today && <Badge tone="gold" icon="clock" align="center">Today</Badge>}
         {r.perishable && <Badge tone="warn" icon="leaf" align="center">Perishable</Badge>}

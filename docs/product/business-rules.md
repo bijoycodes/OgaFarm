@@ -27,7 +27,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | ID | Rule |
 |---|---|
 | BR-SUB-01 | Paid roles are Farmer, Farm Supplier and Farm Owner / Hiring Client. All other roles are free **for now**; free access is not a permanent right. New fees or price rises need at least 30 days' notice to affected users and are never applied retrospectively. |
-| BR-SUB-02 | Plans: Quarterly ₦30,000 for 3 calendar months, Half-yearly ₦45,000 for 6 calendar months, Annual ₦80,000 for 12 calendar months (Billing policy §3). Supplier and Farm Owner prices are set by admin. The price shown and accepted at checkout governs the term. Before paying, the user sees price, currency, taxes, gateway fee, length, renewal type, how to cancel and refund conditions. |
+| BR-SUB-02 | Introductory plans: Monthly ₦5,000 for 1 calendar month, Half-yearly ₦25,000 for 6, Annual ₦40,000 for 12 (D51). Admin sets prices and plans per account type. The price shown and accepted at checkout governs the term. Before paying, the user sees price, currency, taxes, gateway fee, length, renewal type, how to cancel and refund conditions. |
 | BR-SUB-03 | Expiry is calendar-based from the actual entitlement end timestamp (e.g. 3 months from 15 Jan is 15 Apr). Never assume 90/180/365 days. |
 | BR-SUB-04 | The entitlement ends at `paid_until`. Every change to it is written to an entitlement ledger (payment, renewal, refund, admin adjustment with reason). |
 | BR-SUB-05 | *(proposed, D4)* An early renewal or plan change starts the new term at the current `paid_until`. After expiry, the new term starts at payment time. No paid day is lost. |
@@ -35,8 +35,10 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-SUB-07 | When a subscription expires, listings, the storefront and jobs are hidden from public view, but **never deleted**. They come back on renewal. The grace period before hiding is set by admin, default 7 days (D18). |
 | BR-SUB-08 | Renewal and expired prompts show only for paid roles. |
 | BR-SUB-09 | Plan-tier extras: Half-yearly and Annual get weekly reports. Annual also gets monthly summaries and record export. |
-| BR-SUB-10 | Automatic renewal (if offered, Q13) only with prior disclosure of amount, frequency and how to cancel, and the user's authorisation. Users can cancel future renewals at any time; paid access continues to `paid_until`. Failed payments: notify the user and retry only within the authorisation. |
+| BR-SUB-10 | Automatic renewal (always on for Monthly and free trials, optional on longer plans) only with prior disclosure of amount, frequency and how to cancel, and the user's authorisation. Users can cancel future renewals at any time; paid access continues to `paid_until`. Failed payments: notify the user and retry only within the authorisation. |
 | BR-SUB-11 | Refund requests within **7 calendar days** of a successful subscription payment are assessed for eligibility and approval; later requests don't qualify for discretionary refunds unless the law or the contract requires one. Exceptions at any time: duplicate payment, unauthorised or incorrect charge, payment collected without the subscription being activated. Cancelling stops future renewals but doesn't refund the current period. Otherwise, subscription refunds only for duplicate, unauthorised or wrong-amount payments, payment without activation, a material service failure, or where the law requires. Cancelling alone gives no refund. Acknowledge within 2 business days, decide within 10, start an approved refund within 5 business days, back to the original method. |
+| BR-SUB-12 | Free trial (D52): once per account, on the plans and account types set by admin, default 3 calendar months on Monthly. Needs a saved card and the user's authorisation of the first payment date and amount. Reminders 7 days and 1 day before. If cancelled before the end, nothing is charged and access stays to the trial end date. |
+| BR-SUB-13 | A price change is stored with a start date. It applies to new subscriptions from that date and to renewals only after at least 30 days' notice. It never changes a paid period or a trial's agreed first payment without that notice. Old and new prices are written to the audit log. |
 
 ## BR-PAY — Payments
 
@@ -123,6 +125,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-TRN-07 | Pickup and delivery times are recorded automatically when the pickup and delivery codes are entered. When the delivery-by time passes, the order shows **Running late** with a new estimate, updated automatically, and the driver is asked for a reason. |
 | BR-TRN-08 | A request that is too heavy for a driver's vehicle stays open for other drivers straight away. |
 | BR-TRN-09 | Transporter registration is free today. OgaFarm may introduce fees later, with at least **30 days' written notice** by email and in the app. |
+| BR-TRN-10 | A delivery request needs an estimated load weight in kg above 0. It is compared with the vehicle's declared payload (BR-TRN-03). The driver checks the load at pickup. |
 
 ## BR-JOB — Jobs and consultants
 
@@ -159,7 +162,7 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 |---|---|
 | BR-PRM-01 | Promotion discount 0–90%. The promo price is calculated server-side from the original price. Shown only between its start and end dates while published. |
 | BR-PRM-02 | Promotion notifications go only to customers with marketing consent and to opted-in accounts. |
-| BR-PRM-03 | Joining a waitlist never reserves stock. |
+| BR-PRM-03 | Joining a waiting list never reserves stock and is not an order. When the farmer says stock is ready, everyone on the list is notified and stock goes to whoever orders and pays first. |
 | BR-PRM-04 | (P2) Partner discount 5–85%. A partner is visible only when verified, paid, approved and within its offer dates. |
 | BR-PRM-05 | (P2) Promo codes are single-use, short-lived and linked to the member's phone (hash + last 4 digits). Redemption checks the code, the phone, partner status and expiry. |
 
