@@ -57,7 +57,7 @@ function SupplierSignup() {
 
   if (state === 'submitted') return (
     <Screen footer={<>
-      <Button title="Choose a supplier plan" onPress={() => nav.push('/farmer/plan')} />
+      <Button title="Choose a supplier plan" onPress={() => nav.push('/farmer/plan', 'free trial')} />
       <Button title="Go to my dashboard" variant="ghost" onPress={() => nav.replace('/supplier/home', 'unverified')} />
     </>}>
       <Stack.Screen options={{ title: 'Details sent', headerBackVisible: false }} />

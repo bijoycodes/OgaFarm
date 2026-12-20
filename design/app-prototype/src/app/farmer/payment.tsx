@@ -1,9 +1,10 @@
-/* Farmer · Payment status for a plan. States: pending (confirms by itself after a few seconds), active, failed. */
+/* Farmer · Payment status for a plan. States: pending (confirms by itself after a few seconds), active, failed,
+   trial started (card saved, nothing taken today). */
 import { Stack } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import { SetupSteps } from '@/components/farmer';
-import { naira } from '@/data/sample';
+import { naira, TRIAL } from '@/data/sample';
 import { useNav, useScreenState } from '@/proto/Proto';
 import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -16,14 +17,14 @@ import { Screen } from '@/ui/screen';
 
 export default function Payment() {
   const { c } = useTheme();
-  const [state, setState] = useScreenState('/farmer/payment', 'Payment status', ['pending', 'active', 'failed']);
+  const [state, setState] = useScreenState('/farmer/payment', 'Payment status', ['pending', 'active', 'failed', 'trial started']);
   const nav = useNav();
   useEffect(() => {
     if (state !== 'pending') return;
     const t = setTimeout(() => { haptic.success(); setState('active'); }, 3200);
     return () => clearTimeout(t);
   }, [state, setState]);
-  const look = { pending: [c.warnBg, c.warn, 'clock'], active: [c.okBg, c.ok, 'check'], failed: [c.dangerBg, c.danger, 'alert'] }[state as 'pending'] as [string, string, 'clock'];
+  const look = { pending: [c.warnBg, c.warn, 'clock'], active: [c.okBg, c.ok, 'check'], 'trial started': [c.okBg, c.ok, 'check'], failed: [c.dangerBg, c.danger, 'alert'] }[state as 'pending'] as [string, string, 'clock'];
   return (
     <Screen>
       <Stack.Screen options={{ title: 'Payment', headerBackVisible: state !== 'pending' }} />
@@ -40,13 +41,20 @@ export default function Payment() {
           {state === 'active' && <>
             <T v="h2" center>Your Annual plan is active</T>
             <T v="small" muted center>Paid until 23 Nov 2027. Next, verify your farm so buyers can see your storefront.</T>
-            <View style={{ alignSelf: 'stretch' }}><Kv rows={[['Annual plan', naira(80000)], ['Gateway fee', naira(gatewayFee(80000))], ['Total paid', naira(80000 + gatewayFee(80000))], ['Reference', 'OGF-SUB-88213'], ['Confirmed', '23 Nov 2026, 11:42 am']]} /></View>
+            <View style={{ alignSelf: 'stretch' }}><Kv rows={[['Annual plan', naira(40000)], ['Gateway fee', naira(gatewayFee(40000))], ['Total paid', naira(40000 + gatewayFee(40000))], ['Reference', 'OGF-SUB-88213'], ['Confirmed', '23 Nov 2026, 11:42 am']]} /></View>
+            <Button title="Continue to verification" onPress={() => nav.replace('/farmer/verification', 'default')} style={{ alignSelf: 'stretch' }} />
+          </>}
+          {state === 'trial started' && <>
+            <T v="h2" center>Your {TRIAL.months} free months have started</T>
+            <T v="small" muted center>Nothing was taken today. Next, verify your account so buyers can see your storefront.</T>
+            <View style={{ alignSelf: 'stretch' }}><Kv rows={[['Plan', 'Monthly'], ['Paid today', naira(0)], ['Free until', TRIAL.firstCharge], ['First payment', `${naira(5000 + gatewayFee(5000))} on ${TRIAL.firstCharge}`], ['Card', 'Ending 4417']]} /></View>
+            <T v="xs" muted center>We remind you 7 days and 1 day before. Cancel before {TRIAL.firstCharge} in Subscription and you pay nothing.</T>
             <Button title="Continue to verification" onPress={() => nav.replace('/farmer/verification', 'default')} style={{ alignSelf: 'stretch' }} />
           </>}
           {state === 'failed' && <>
             <T v="h2" center>Payment did not go through</T>
             <T v="small" muted center>Your bank declined the payment. No money was taken. Try another card or bank transfer.</T>
-            <Button title="Try again" onPress={() => nav.replace('/farmer/plan')} style={{ alignSelf: 'stretch' }} />
+            <Button title="Try again" onPress={() => nav.replace('/farmer/plan', 'free trial')} style={{ alignSelf: 'stretch' }} />
           </>}
         </Card>
       </Rise>

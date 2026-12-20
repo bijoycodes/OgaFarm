@@ -34,9 +34,12 @@ export default function RfqNew() {
   const [method, setMethod] = useState('Road');
   const [freq, setFreq] = useState('Weekly');
   const [urgent, setUrgent] = useState(false);
+  const [kg, setKg] = useState('90');
+  const [packs, setPacks] = useState('');
+  const [dims, setDims] = useState('');
   const [notes, setNotes] = useState('');
   const [busy, setBusy] = useState(false);
-  const ready = !!item.trim() && !!Number(qty) && !!dest.trim();
+  const ready = !!item.trim() && !!Number(qty) && !!Number(kg) && !!dest.trim();
 
   if (state === 'posted') return (
     <Screen footer={<>
@@ -81,6 +84,12 @@ export default function RfqNew() {
           <Field label="Deliver to" required><Input value={dest} onChangeText={setDest} /></Field>
           <Field label="How fast"><Select label="How fast" options={SPEEDS} value={speed} onChange={setSpeed} /></Field>
           <Field label="Transport" hint="Transport is always priced separately."><Select label="Transport" options={METHODS} value={method} onChange={setMethod} /></Field>
+          <Row gap={10} style={{ alignItems: 'flex-start' }}>
+            <View style={{ flex: 1 }}><Field label="Total weight (kg)" required><Input value={kg} onChangeText={t => setKg(t.replace(/\D/g, ''))} keyboardType="number-pad" placeholder="e.g. 90" accessibilityLabel="Estimated total weight in kilograms" /></Field></View>
+            <View style={{ flex: 1 }}><Field label="Packages"><Input value={packs} onChangeText={setPacks} placeholder="e.g. 4 cartons" /></Field></View>
+          </Row>
+          <T v="xs" muted>An estimate is fine. It is used to price the transport and is checked when the goods are handed over.</T>
+          {method.startsWith('Air') && <Field label="Size of each package (cm)" hint="Length × width × height. Air cargo is priced by weight and size."><Input value={dims} onChangeText={setDims} placeholder="e.g. 50 × 40 × 30" /></Field>}
           {method.startsWith('Air') && <Alert tone="info" icon="lock" title="Air cargo and international" action={<TextLink title="Check the shipping rules first" onPress={() => nav.push('/goods-advisory', 'Canada')} />}>You can pay only after the logistics provider confirms the shipment is allowed and sends the freight quote. Check the Nigerian export and destination import rules before you ask.</Alert>}
           <Field label="Quotes by"><Select label="Quotes by" options={DEADLINES} value={deadline} onChange={setDeadline} /></Field>
         </Card>

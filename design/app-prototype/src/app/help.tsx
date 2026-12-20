@@ -3,7 +3,7 @@
 import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { Linking, TextInput, View } from 'react-native';
-import { FAQ, SOCIAL, SUPPORT_EMAIL, WEBSITE } from '@/data/faq';
+import { FAQ, SOCIAL, SUPPORT_EMAIL, SUPPORT_WHATSAPP, WEBSITE } from '@/data/faq';
 import { useNav, useProto, useScreenState } from '@/proto/Proto';
 import { haptic } from '@/proto/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -69,6 +69,8 @@ export default function Help() {
           <T v="h3">Still need help?</T>
           <T v="small" muted>Email us your order number and what happened. Every complaint gets a reference number.</T>
           <Button title={`Contact support · ${SUPPORT_EMAIL}`} icon="mail" onPress={() => go(`mailto:${SUPPORT_EMAIL}`)} />
+          <Button title={`WhatsApp · ${SUPPORT_WHATSAPP.label}`} icon="whatsapp" variant="secondary" onPress={() => go(SUPPORT_WHATSAPP.url)} />
+          <T v="xs" muted center>WhatsApp is for text messages only, no calls.</T>
         </Card>
       </Rise>
 

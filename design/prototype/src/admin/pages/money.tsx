@@ -2,7 +2,7 @@
    (eligible 48 h after the buyer's code), gateway payments and reconciliation, subscriptions. OgaFarm never holds
    marketplace money: the gateway's split feature pays sellers and transporters directly. */
 import { useState } from 'react';
-import { DISPUTES, PAYMENTS, PAYOUT_CHANGES, PAYOUTS, PLANS, REFUNDS, SUBS } from '../data';
+import { DISPUTES, PAYMENTS, PAYOUT_CHANGES, PAYOUTS, PLAN_SETUP, PLANS, REFUNDS, SUBS } from '../data';
 import { useAdmin } from '../state';
 import { Alert, AuditNote, Btn, Drawer, Field, Kv, naira, PageHead, Section, Seg, Stat, Status, Table, Who } from '../ui';
 import { useStatuses } from './people';
@@ -152,14 +152,14 @@ export function Payments() {
 /* ---------- Subscriptions ---------- */
 export function Subscriptions() {
   const { go, toast } = useAdmin();
-  const [tab, setTab] = useState<'All' | 'Expiring' | 'Grace period' | 'Expired'>('All');
+  const [tab, setTab] = useState<'All' | 'Free trial' | 'Expiring' | 'Grace period' | 'Expired'>('All');
   return <>
-    <PageHead title="Subscriptions" sub="Farmer and supplier plans, in naira. Reminders go 7 days and 1 day before the end. Users can cancel future renewals and keep access to the end date." actions={<Btn variant="secondary" icon="gear" onClick={() => go('settings')}>Edit plans</Btn>} />
-    <div className="g3">{PLANS.map(p => <div key={p.name} className="card card-tight stat-card"><span className="l">{p.name} · {p.length}</span><span className="v">{naira(p.price)}</span><span className="xs muted">{p.active} active · gateway fee paid by the subscriber</span></div>)}</div>
-    <Seg items={[['All'], ['Expiring'], ['Grace period'], ['Expired']]} value={tab} onChange={setTab} />
+    <PageHead title="Subscriptions" sub="Plans for farmers, suppliers and farm owners, in naira. Reminders go 7 days and 1 day before the end. Users can cancel future renewals and keep access to the end date." actions={<Btn variant="secondary" icon="gear" onClick={() => go('settings')}>Edit plans</Btn>} />
+    <div className="g3">{PLANS.map(p => ({ ...p, price: PLAN_SETUP.Farmer.plans.find(x => x.name === p.name)!.price })).map(p => <div key={p.name} className="card card-tight stat-card"><span className="l">{p.name} · {p.length}</span><span className="v">{naira(p.price)}</span><span className="xs muted">{p.active} active · farmer price · gateway fee paid by the subscriber</span></div>)}</div>
+    <Seg items={[['All'], ['Free trial'], ['Expiring'], ['Grace period'], ['Expired']]} value={tab} onChange={setTab} />
     <Table head={['Subscriber', 'Type', 'Plan', 'Paid until', 'Renewal', 'Status', '']}
       rows={SUBS.filter(s => tab === 'All' || s.status === tab).map(s => ({ key: s.who, cells: [<Who name={s.who} />, s.type, s.plan, s.until, s.renew, <Status s={s.status} />,
         s.status === 'Grace period' ? <Btn size="sm" variant="soft" onClick={() => toast('Renewal retry scheduled within the user’s authorisation')}>Retry</Btn> : s.status === 'Expiring' ? <Btn size="sm" variant="soft" onClick={() => toast('Reminder sent again')}>Remind</Btn> : null] }))} />
-    <Section title="Renewal rules"><Kv rows={[['Reminders', '7 days and 1 day before the end date'], ['Failed renewal', '7-day grace period, then listings are hidden'], ['Cancel renewal', 'Any time in the app; access stays to the end date'], ['Refund on cancel', 'None for time already paid, except wrong, duplicate or unauthorised charges']]} /></Section>
+    <Section title="Renewal rules"><Kv rows={[['Free trial', 'Set per account type. First payment is taken automatically when it ends, unless cancelled'], ['Price change', 'At least 30 days’ notice. Applies from the next renewal, never to a period already paid'], ['Reminders', '7 days and 1 day before the end date or first payment'], ['Failed renewal', '7-day grace period, then listings are hidden'], ['Cancel renewal', 'Any time in the app; access stays to the end date'], ['Refund on cancel', 'None for time already paid, except wrong, duplicate or unauthorised charges']]} /></Section>
   </>;
 }

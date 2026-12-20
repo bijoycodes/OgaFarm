@@ -41,6 +41,11 @@ export default function Checkout() {
   const [phone, setPhone] = useState('806 555 0142');
   const [address, setAddress] = useState('14 Okpanam Road, Asaba');
   const [landmark, setLandmark] = useState('Near Shoprite');
+  // Estimated load weight: filled from the quantity for goods sold by kg or in kg bags, until the buyer changes it
+  const perUnit = p.unit === 'kg' ? 1 : Number(/^(\d+) kg/.exec(p.unit)?.[1] ?? 0);
+  const [typedKg, setTypedKg] = useState<string | null>(null);
+  const kg = typedKg ?? (perUnit ? String(perUnit * qty) : '');
+  const [packs, setPacks] = useState('3 baskets');
   const [when, setWhen] = useState('Today, before 4 pm');
   const [paying, setPaying] = useState(false);
   const nav = useNav();
@@ -59,7 +64,7 @@ export default function Checkout() {
         <Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(delivery ? total : withFee(total))}</Text>
       </Row>
       {delivery
-        ? <Button title="Get delivery quotes" icon="truck" onPress={() => nav.push('/buyer/quotes', 'waiting')} />
+        ? <Button title="Get delivery quotes" icon="truck" disabled={!Number(kg)} onPress={() => nav.push('/buyer/quotes', 'waiting')} />
         : <Button title={changed ? 'Accept new price and pay' : `Pay ${naira(withFee(total))}`} icon="lock" loading={paying} onPress={pay} />}
     </>}>
       <Stack.Screen options={{ title: 'Checkout' }} />
@@ -92,6 +97,13 @@ export default function Checkout() {
             <Field label="Address" required><Input value={address} onChangeText={setAddress} autoComplete="street-address" textContentType="fullStreetAddress" /></Field>
             <Field label="Landmark" hint="Helps the driver find you."><Input value={landmark} onChangeText={setLandmark} /></Field>
             <Field label="Deliver by"><Select label="Deliver by" options={['Today, before 4 pm', 'Tomorrow', 'Flexible']} value={when} onChange={setWhen} /></Field>
+            <View style={{ height: 1, backgroundColor: c.line }} />
+            <T v="h3">Your load</T>
+            <Row gap={10} style={{ alignItems: 'flex-start' }}>
+              <View style={{ flex: 1 }}><Field label="Weight (kg)" required error={kg && !Number(kg) ? 'Enter a weight above 0' : undefined}><Input value={kg} onChangeText={t => setTypedKg(t.replace(/\D/g, ''))} keyboardType="number-pad" placeholder="e.g. 60" accessibilityLabel="Estimated weight in kilograms" /></Field></View>
+              <View style={{ flex: 1 }}><Field label="Packages"><Input value={packs} onChangeText={setPacks} placeholder="e.g. 3 baskets" /></Field></View>
+            </Row>
+            <T v="xs" muted>An estimate is fine. Transporters use it to price the trip, and only vehicles that can carry this weight can quote. The driver checks the load at pickup.</T>
           </> : <>
             <T v="h3">Your details</T>
             <Field label="Your name"><Input value={name} onChangeText={setName} autoComplete="name" textContentType="name" /></Field>

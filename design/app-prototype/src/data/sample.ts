@@ -55,11 +55,14 @@ export const ORDERS: Order[] = [
   { id: 'OGF-10377', buyer: 'Tunde Bakare', buyerType: 'Individual buyer', item: 'Ripe plantain', qty: '4 bunches', total: 18000, status: 'Collected', when: '20 Nov', code: '' }
 ];
 
+/** Introductory prices (client, 16 Dec 2026). Admin sets prices, plans and the free trial per account type (Settings › Plans and fees). */
 export const PLANS = [
-  { key: 'q', name: 'Quarterly', price: 30000, per: '3 months', monthly: '₦10,000 / month', features: ['Storefront with five category tabs', 'Unlimited product listings', 'Buyer orders and enquiries', 'Order tracking'] },
-  { key: 'h', name: 'Half-yearly', price: 45000, per: '6 months', monthly: '₦7,500 / month', popular: true, features: ['Everything in Quarterly', 'Weekly activity report', 'Sales history summary', 'Renewal reminders'] },
-  { key: 'a', name: 'Annual', price: 80000, per: '12 months', monthly: 'about ₦6,667 / month', features: ['Everything in Half-yearly', 'Monthly summary report', 'Exportable records', 'One payment for the year'] }
+  { key: 'm', name: 'Monthly', price: 5000, per: '1 month', monthly: '₦5,000 / month', features: ['Storefront with five category tabs', 'Unlimited product listings', 'Buyer orders and enquiries', 'Order tracking'] },
+  { key: 'h', name: 'Half-yearly', price: 25000, per: '6 months', monthly: 'about ₦4,167 / month', popular: true, features: ['Everything in Monthly', 'Weekly activity report', 'Sales history summary', 'Renewal reminders'] },
+  { key: 'a', name: 'Annual', price: 40000, per: '12 months', monthly: 'about ₦3,333 / month', features: ['Everything in Half-yearly', 'Monthly summary report', 'Exportable records', 'One payment for the year'] }
 ];
+/** Free trial: one per account, on the plans admin chose. The first payment is taken when it ends. */
+export const TRIAL = { months: 3, plans: ['m'], started: '23 Nov 2026', firstCharge: '23 Feb 2027' };
 
 export const naira = (n: number) => '₦' + n.toLocaleString('en-NG');
 export const initials = (name: string) => name.split(' ').map(w => w[0]).join('').slice(0, 2);

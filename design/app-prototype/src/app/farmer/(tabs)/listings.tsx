@@ -2,13 +2,14 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { WAITING } from '@/data/farmer';
 import { naira, PRODUCTS } from '@/data/sample';
 import { useNav, useScreenState } from '@/proto/Proto';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, size, space } from '@/theme/tokens';
 import { Icon } from '@/ui/Icon';
 import { Badge, Button, Card, Chip, Empty, IconButton, Press, Rise, Row, Status, T } from '@/ui/kit';
-import { ListCard, Photo } from '@/ui/market';
+import { ListCard, ListRow, Photo } from '@/ui/market';
 import { Screen, TabHeader } from '@/ui/screen';
 
 const MINE = PRODUCTS.filter(p => p.farm === 'okafor');
@@ -49,7 +50,8 @@ export default function Listings() {
             ))}
           </ListCard>
         </Rise>
-        <Rise i={1}>
+        <Rise i={1}><ListCard><ListRow first icon="users" title="Waiting list" sub={`${WAITING.reduce((n, w) => n + w.buyers.length, 0)} buyers want produce that is not ready yet`} onPress={() => nav.push('/farmer/waiting-list', 'default')} /></ListCard></Rise>
+        <Rise i={2}>
           <Card tone="soft">
             <Row gap={12} style={{ alignItems: 'flex-start' }}>
               <View style={{ width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: c.card }}><Icon name="clock" size={22} color={c.harvest} /></View>

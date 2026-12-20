@@ -85,7 +85,7 @@ export const DISPUTES: Dispute[] = [
 /* ---------- refunds ---------- */
 export interface Refund { id: string; what: string; who: string; kind: 'Full' | 'Partial'; amount: number; of: number; to: string; reason: string; asked: string; status: string; by?: string }
 export const REFUNDS: Refund[] = [
-  { id: 'RF-1101', what: 'Subscription OGF-SUB-88213', who: 'Emeka Okafor', kind: 'Full', amount: 1525, of: 96525, to: 'Card ending 4417', reason: 'Charged twice: gateway fee duplicated', asked: 'Today, 10:40 am', status: 'Requested' },
+  { id: 'RF-1101', what: 'Subscription OGF-SUB-88213', who: 'Emeka Okafor', kind: 'Full', amount: 700, of: 41400, to: 'Card ending 4417', reason: 'Charged twice: gateway fee duplicated', asked: 'Today, 10:40 am', status: 'Requested' },
   { id: 'RF-1098', what: 'Group G-163 · catfish (did not fill)', who: '3 members', kind: 'Full', amount: 42600, of: 42600, to: 'Original cards', reason: 'Group missed its target by the deadline', asked: '18 Nov', status: 'Refund started', by: 'Automatic · approved by Kelechi Obi' },
   { id: 'RF-1095', what: 'Order OGF-10452 · dispute DSP-2031', who: 'Ngozi Eze', kind: 'Partial', amount: 2800, of: 28013, to: 'Card ending 4417', reason: '8 kg short, loss in transit', asked: 'Today, 4:10 pm', status: 'Requested' },
   { id: 'RF-1090', what: 'Order OGF-10377 · dispute DSP-2017', who: 'Tunde Bakare', kind: 'Partial', amount: 4500, of: 18370, to: 'Bank transfer (original)', reason: 'Plantain overripe', asked: '18 Nov', status: 'Refunded', by: 'Kelechi Obi, 19 Nov' },
@@ -121,7 +121,7 @@ export const PAYOUT_CHANGES: PayoutChange[] = [
 /* ---------- payments ---------- */
 export const PAYMENTS = [
   { id: 'PAY-55102', ref: 'OGF-10461', who: 'Ngozi Eze', what: 'Order · NPK 20 bags', amount: 767000, fee: 2000, status: 'Matched', when: 'Today, 11:02 am', split: 'GreenGrow ₦765,000 · gateway ₦2,000' },
-  { id: 'PAY-55098', ref: 'OGF-SUB-88190', who: 'Grace Ufuoma', what: 'Subscription · Half-yearly', amount: 54000, fee: 0, status: 'Mismatch', when: 'Today, 7:12 am', split: 'Expected ₦45,775 (₦45,000 + ₦775 fee)' },
+  { id: 'PAY-55098', ref: 'OGF-SUB-88190', who: 'Grace Ufuoma', what: 'Subscription · Half-yearly', amount: 45000, fee: 0, status: 'Mismatch', when: 'Today, 7:12 am', split: 'Expected ₦25,475 (₦25,000 + ₦475 fee)' },
   { id: 'PAY-55091', ref: 'OGF-10452', who: 'Ngozi Eze', what: 'Order · tomatoes + delivery', amount: 28013, fee: 513, status: 'Matched', when: 'Today, 11:52 am', split: 'Okafor ₦21,000 · Ike Haulage ₦6,500 · gateway ₦513' },
   { id: 'PAY-55087', ref: 'G-208', who: 'Amaka Obi', what: 'Group share · 2 shares', amount: 15325, fee: 325, status: 'Matched', when: 'Today, 8:40 am', split: 'Okafor ₦15,000 · gateway ₦325' },
   { id: 'PAY-55080', ref: 'OGF-10399', who: 'Mama Put Kitchen', what: 'Order · peppers', amount: 12240, fee: 240, status: 'Failed', when: 'Yesterday', split: 'Bank declined. No money taken.' }
@@ -129,17 +129,25 @@ export const PAYMENTS = [
 
 /* ---------- subscriptions ---------- */
 export const PLANS = [
-  { name: 'Quarterly', length: '3 months', price: 30000, active: 41 },
-  { name: 'Half-yearly', length: '6 months', price: 45000, active: 63 },
-  { name: 'Annual', length: '12 months', price: 80000, active: 44 }
+  { name: 'Monthly', length: '1 month', price: 5000, active: 41 },
+  { name: 'Half-yearly', length: '6 months', price: 25000, active: 63 },
+  { name: 'Annual', length: '12 months', price: 40000, active: 44 }
 ];
+/** What admin controls per account type: is a plan needed, which plans, prices and the free trial. */
+export interface PlanSetup { paid: boolean; plans: { name: string; length: string; price: number; on: boolean }[]; trial: boolean; months: number; trialOn: string[] }
+const setup = (paid: boolean): PlanSetup => ({ paid, plans: PLANS.map(({ name, length, price }) => ({ name, length, price, on: true })), trial: paid, months: 3, trialOn: ['Monthly'] });
+export const PLAN_SETUP: Record<string, PlanSetup> = {
+  'Farmer': setup(true), 'Farm supplier': setup(true), 'Farm owner': setup(true),
+  'Business buyer': setup(false), 'Transporter': setup(false), 'Consultant': setup(false)
+};
 export const SUBS = [
   { who: 'Emeka Okafor', type: 'Farmer', plan: 'Annual', until: '23 Nov 2027', renew: 'Auto-renew on', status: 'Active' },
   { who: 'Grace Ufuoma', type: 'Farmer', plan: 'Half-yearly', until: 'Not started', renew: 'Manual', status: 'Payment pending' },
-  { who: 'Ese Oghene', type: 'Farmer', plan: 'Quarterly', until: '7 Dec 2026', renew: 'Reminder sent (7 days)', status: 'Expiring' },
+  { who: 'Chika Nwosu', type: 'Farmer', plan: 'Monthly', until: '2 Mar 2027', renew: 'First payment 2 Mar 2027 · ₦5,175', status: 'Free trial' },
+  { who: 'Ese Oghene', type: 'Farmer', plan: 'Monthly', until: '7 Dec 2026', renew: 'Reminder sent (7 days)', status: 'Expiring' },
   { who: 'Asaba Grain Hub', type: 'Farmer', plan: 'Annual', until: '2 Dec 2026', renew: 'Renewal failed · retry 5 Dec', status: 'Grace period' },
   { who: 'GreenGrow Agro Inputs', type: 'Supplier', plan: 'Supplier annual', until: '5 May 2027', renew: 'Auto-renew on', status: 'Active' },
-  { who: 'Oghara Greens', type: 'Farmer', plan: 'Quarterly', until: '20 Nov 2026', renew: 'Renewal off', status: 'Expired' }
+  { who: 'Oghara Greens', type: 'Farmer', plan: 'Monthly', until: '20 Nov 2026', renew: 'Renewal off', status: 'Expired' }
 ];
 
 /* ---------- groups and rescue ---------- */
@@ -210,7 +218,7 @@ export const AUDIT: [string, string, string, string, string][] = [
   ['Today, 10:58 am', 'Kelechi Obi', 'Payouts', 'Released PO-7738 to GreenGrow (₦196,000)', '102.89.14.9'],
   ['Today, 10:31 am', 'Zainab Musa', 'Deliveries', 'Resent delivery code for OGF-10448 to the buyer’s email and app', '102.89.14.3'],
   ['Today, 9:47 am', 'Ifeoma Nnaji', 'Listings', 'Hid REP-882 Weed killer, 1 litre (Bayo Agrochem)', '102.89.14.5'],
-  ['Today, 9:02 am', 'Tunde Adeyemi', 'Settings', 'Changed 6-month plan price ₦54,000 → ₦45,000', '102.89.14.1'],
+  ['Today, 9:02 am', 'Tunde Adeyemi', 'Settings', 'Changed Half-yearly price for farmers ₦45,000 → ₦25,000', '102.89.14.1'],
   ['Yesterday, 5:10 pm', 'Kelechi Obi', 'Refunds', 'Approved RF-1090 partial refund ₦4,500', '102.89.14.9'],
   ['Yesterday, 4:12 pm', 'Ifeoma Nnaji', 'Users', 'Suspended Bayo Agrochem · reason sent to user', '102.89.14.5'],
   ['Yesterday, 2:30 pm', 'Zainab Musa', 'Privacy', 'Confirmed identity for DEL-0091', '102.89.14.3']

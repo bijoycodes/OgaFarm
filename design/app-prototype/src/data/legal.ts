@@ -21,7 +21,9 @@ export const LEGAL: LegalPage[] = [
     'Privacy questions and requests: privacy@farmoga.com.'
   ] },
   { key: 'Billing', title: 'Subscription, billing and refunds', icon: 'receipt', effective: 'April 2027', points: [
-    'Farmer plans: 3 months ₦30,000, 6 months ₦45,000, 12 months ₦80,000, in naira. The gateway fee is shown and paid by you.',
+    'Introductory plans: 1 month ₦5,000, 6 months ₦25,000, 12 months ₦40,000, in naira. Prices can differ by account type; yours is shown before you pay. The gateway fee is shown and paid by you.',
+    'Where a free trial is offered, we show the first payment date and amount before you start. The first payment is taken automatically when the trial ends, unless you cancel before then.',
+    'A price change never affects a period you already paid for. We tell you at least 30 days before a new price applies to your renewal.',
     'Before you pay we show the price, currency, tax, length, renewal, how to cancel and refund terms.',
     'Renewal reminders go out 7 days and 1 day before your plan ends.',
     'Cancel future renewals any time. You keep access until the end date. Cancelling alone gives no refund.',
