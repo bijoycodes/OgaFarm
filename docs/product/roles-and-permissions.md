@@ -10,7 +10,7 @@ Part of the [PRD](prd-summary.md). The server enforces every permission below. H
 | Farmer / Agrofarmer | `farmer` | Paid | Verified email, completed profile and farm details, verification approved, settled subscription | Publishing listings, receiving orders/RFQs, posting jobs |
 | Farm Supplier | `supplier` | Paid | Verified email, business profile, categories, verification approved, settled subscription | Publishing the catalogue, quoting, posting jobs |
 | Farm Owner / Hiring Client | `farm_owner` | Paid | Verified email, farm details, verification approved, settled subscription | Posting jobs, receiving worker matches |
-| Business Buyer | `business_buyer` | Free | Verified business email, business type | Placing orders, publishing RFQs |
+| Business Buyer | `business_buyer` | Free | Verified email, business type (business email optional, F09 R2) | Placing orders, publishing RFQs |
 | Individual Buyer | `individual_buyer` | Free | Verified email | Placing orders |
 | Group Buyer | `group_buyer` | Free | Verified email | Creating or joining group orders |
 | Diaspora Buyer | `diaspora_buyer` | Free | Verified email, plus recipient details per order | Placing orders for recipients |

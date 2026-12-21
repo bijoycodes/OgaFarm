@@ -17,7 +17,8 @@
 - [roadmap.md](roadmap.md): agile increments, stories and the delivery order
 - [design/prototype](../../design/prototype/README.md): clickable UI prototype, one folder per release version (V1 MVP built)
 - [recommendations.md](recommendations.md): our proposed improvements for the client. Not part of the scope until the client approves them
-- Screen specs: `docs/specs/screens/S01–S13`. Acceptance tests: `docs/acceptance/`
+- Screens: the app and admin prototypes and the Figma export (`design/figma-export`)
+- Technical design (planned, Phase 2): [architecture overview](../architecture/overview.md), [database schema](../architecture/database-schema.md), [state machines](../architecture/state-machines.md), [sequence diagrams](../architecture/sequences.md), [API](../architecture/api.md), [environment variables](../runbooks/env-variables.md), [deployment and recovery](../runbooks/deployment-and-recovery.md), [acceptance tests](../acceptance/acceptance-tests.md)
 
 **Sources, in order of precedence**
 1. Signed contract and approved scope exhibits. These control commercial obligations.
