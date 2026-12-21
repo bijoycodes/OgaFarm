@@ -146,12 +146,13 @@ Each recommendation has the same layout:
 - **Today:** farmers and suppliers must pay before their account is activated.
 - **We recommend:** a farmer can sign up for free, build their storefront and add products **as a draft**. Paying the subscription **publishes** the storefront. Optional: a short free period for pilot farmers.
 - **Why it is better for you:**
-  - A marketplace needs sellers before buyers will come. Asking for ₦30,000 before a farmer has seen anything is the biggest barrier to that.
+  - A marketplace needs sellers before buyers will come. Asking for payment before a farmer has seen anything is the biggest barrier to that.
   - When the farmer sees their own storefront ready to go, paying feels like a small final step, not a leap of faith.
   - Your team can help farmers set up during onboarding visits, then they pay to go live.
 - **Trade-off:** some free accounts never pay. Drafts are private, so this costs nothing beyond storage.
 - **Your decision:** approve draft-before-pay, and decide whether to offer a pilot free period.
 - **Status (23 Nov 2026):** draft-before-pay adopted by the team (PRD D16). No pilot area (D19).
+- **Update (20 Dec 2026):** the client added a 3-month free trial on the Monthly plan (D52), with prices from ₦5,000 a month (D51).
 
 ### 10. Faster onboarding: sell once paid, with "Verified" added after review
 - **Today:** farmers cannot publish until manual verification is complete.

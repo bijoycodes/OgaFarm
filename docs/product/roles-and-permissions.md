@@ -38,10 +38,10 @@ Part of the [PRD](prd-summary.md). The server enforces every permission below. H
 
 | Sub-role | Scope |
 |---|---|
-| `admin.super` | All modules, user and role management, configuration. Limited to named staff |
+| `admin.super` | All modules, user and role management, configuration, **plan settings** (paid plan on or off, plans, prices and free trial per account type). Limited to named staff |
 | `admin.verification` | Verification queue and private documents (read through signed URLs), approve or reject |
 | `admin.moderation` | Listings, reviews, review appeals, markets, jobs, consultant directory |
-| `admin.finance` | Payments, reconciliation, subscriptions, refund approval (full or partial), payout holds and releases, partner memberships |
+| `admin.finance` | Payments, reconciliation, subscriptions (read plan settings, not change them), refund approval (full or partial), payout holds and releases, partner memberships |
 | `admin.support` | Users (read), orders (read), disputes, delivery-code help, listing and product reports, suspension appeals, privacy and deletion requests, feedback, notifications |
 
 All admin actions are audited. Private documents are never visible to support.

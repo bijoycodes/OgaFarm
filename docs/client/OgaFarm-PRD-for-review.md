@@ -5,7 +5,7 @@
 | Product | OgaFarm, an agricultural marketplace for Nigeria |
 | Website | farmoga.com |
 | Prepared by | Forazi Tech |
-| Version | 1.0, 23 November 2026 |
+| Version | 1.1, 21 December 2026 (first version 23 November 2026) |
 | Status | **Draft for your review** |
 
 **What we need from you:** please read this document and tell us if anything is wrong, missing or not what you want. You can reply with the section number and your comment (for example "5.3: farmers should also be able to…"). Once you confirm, this becomes the agreed plan we build from.
@@ -97,9 +97,12 @@ Please check these carefully. They shape how the whole system works.
 - **Payment gateway:** you named Stripe and Flutterwave. Stripe doesn't open accounts for Nigerian businesses or pay out in naira to Nigerian banks. We suggest **Paystack** (owned by Stripe) or **Flutterwave**, both of which support marketplace splits. Which one? **Answered: Flutterwave.**
 - **Refund timing:** your note says "one to two-five business days". Is it "refunds start within 5 business days of approval", as in your Billing policy?
 - **Failed group refund:** is the gateway fee refunded too?
-- **Automatic renewal:** offer it at launch, or manual renewal only?
+- **Automatic renewal:** offer it at launch, or manual renewal only? **Answered: automatic after the free trial and on the Monthly plan; the user chooses on longer plans.**
 - **Account types in the Terms:** add individual, group and diaspora buyers, Farm Owner, Job Seeker and Consultant?
-- **Policy details:** privacy, security and legal emails, registered address, effective dates, and supplier and Farm Owner plan prices.
+- **Policy details:** privacy, security and legal emails, registered address and effective dates. (Supplier and Farm Owner plans start with the Farmer prices; admin can change them.)
+- **Free trial setup:** we started with 3 months on the Monthly plan only, card added at the start, once per account. Is that right?
+- **Transporter and cargo quotes:** please send the document on the transporter workflow and cargo quotes you mentioned in the 12 Dec meeting.
+- **Billing policy update:** the policy still has the old prices and no free trial. Can your legal team add the new prices, the free trial and the automatic first payment?
 - **Payment legal check:** who reviews the marketplace payment setup, and when?
 - **Company name:** your message says "Chatpliance Consultancy Inc", but the policies say "Chatpliance Inc.". Which exact name should every page use?
 - **Team members:** paid sellers giving staff their own login (their own password, limited access, no payouts or billing). Is this in scope, and should there be a staff limit per plan?
@@ -158,7 +161,9 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 - Admin can approve, reject with a reason, or ask for more information.
 
 ### 5.4 Plans and payments (paid users)
-- Choose Monthly, Half-yearly or Annual and pay online.
+- Choose Monthly (₦5,000), Half-yearly (₦25,000) or Annual (₦40,000) and pay online.
+- **Free trial:** the Monthly plan starts with 3 months free. A card is added at the start, reminders come 7 days and 1 day before the trial ends, and the first payment is then taken automatically. Cancelling before the end costs nothing. One trial per account.
+- **Admin plan settings:** for each account type (Farmer, Supplier, Farm Owner), admin chooses whether a paid plan is needed, which plans are sold, their prices and the free trial. Supplier and Farm Owner start with the Farmer prices. Changes need no app update and give existing users 30 days' notice.
 - The plan is activated only after the payment gateway confirms the payment.
 - Before paying, the user sees the price, currency, taxes, the gateway fee, the plan length, how renewal and cancelling work, and when refunds apply.
 - Reminders 7 days and 1 day before the plan ends, payment history and receipts.
@@ -175,6 +180,7 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 - Selling units cover crops, livestock and packed goods: kg, metric tonne, bags, sack, crate, tray, dozen, carton, pack, box, bottle, litre, gallon, jerrycan, Derica, Mudu, paint bucket, basket, bunch, piece, whole, bird and animal.
 - Availability options: Available now, Expected soon, Recurring, Seasonal, Reserved, Sold out, Temporarily unavailable. Each product shows when its stock was **last confirmed**.
 - Dashboard with quick actions: add product, view orders, share my storefront (WhatsApp, copy link) and renew plan.
+- **Waiting list:** when a product is sold out or expected soon, buyers can join its waiting list with the quantity and date they want (for example 1,000 yam tubers for September). The farmer sees the list and can tell everyone when stock is back. Joining never reserves stock or takes payment.
 
 ### 5.6 Marketplace and search
 - Search produce, livestock and farm inputs.
@@ -191,7 +197,8 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 - Diaspora buyers enter the recipient's name, phone and address in Nigeria.
 
 ### 5.8 Delivery and transporters (V2)
-- The buyer requests delivery quotes. Verified transporters send prices. The buyer picks one.
+- The buyer requests delivery quotes and enters the **estimated weight in kg** (and the number of packages if known; package size for air cargo). Verified transporters see the weight and send prices. The buyer picks one.
+- No direct connection to DHL or Swift Express at launch.
 - The buyer sees the driver's name and phone after assignment.
 - Proof of delivery: quantity, condition, photos and the receiver's PIN or one-time code. The driver can't finish the delivery without it, so a driver can't leave with the buyer's goods. If the buyer can't give the code, the driver asks OgaFarm support.
 - Transporters are paid after the delivery is verified.
