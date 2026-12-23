@@ -3,13 +3,13 @@
 import type { IconName } from '@/ui/Icon';
 import { DELIVERY as D } from './delivery';
 
-export interface Request { id: string; from: string; to: string; cargo: string; weight: string; when: string; dist: string; quotes: string; perishable: boolean; today: boolean; fits: boolean; state: string }
+export interface Request { id: string; from: string; to: string; cargo: string; weight: string; when: string; dist: string; quotes: string; perishable: boolean; today: boolean; fits: boolean; state: string; /** Declared value of the goods, in naira */ value: number }
 
 export const REQUESTS: Request[] = [
-  { id: 'DR-3301', from: 'Issele-Uku', to: 'Asaba', cargo: `${D.item} · ${D.packing}`, weight: D.qty, when: 'Today, by 4:00 pm', dist: D.distance, quotes: '3 quotes so far', perishable: true, today: true, fits: true, state: 'default' },
-  { id: 'DR-3298', from: 'Agbor', to: 'Issele-Uku', cargo: 'Layer eggs · 10 crates', weight: '20 kg', when: 'Tomorrow, morning', dist: '52 km', quotes: '1 quote so far', perishable: true, today: false, fits: true, state: 'default' },
-  { id: 'DR-3290', from: 'Ibusa', to: 'Asaba', cargo: 'Yellow maize · 24 × 100 kg bags', weight: '2,400 kg', when: 'Fri 28 Nov', dist: '21 km', quotes: 'No quotes yet', perishable: false, today: false, fits: false, state: 'too heavy' },
-  { id: 'DR-3287', from: 'Issele-Uku', to: 'Ogwashi-Uku', cargo: 'Ripe plantain · 30 bunches', weight: '450 kg', when: 'Sat 29 Nov', dist: '17 km', quotes: '2 quotes so far', perishable: false, today: false, fits: true, state: 'default' }
+  { id: 'DR-3301', from: 'Issele-Uku', to: 'Asaba', cargo: `${D.item} · ${D.packing}`, weight: D.qty, when: 'Today, by 4:00 pm', dist: D.distance, quotes: '3 quotes so far', perishable: true, today: true, fits: true, state: 'default', value: D.subtotal },
+  { id: 'DR-3298', from: 'Agbor', to: 'Issele-Uku', cargo: 'Layer eggs · 10 crates', weight: '20 kg', when: 'Tomorrow, morning', dist: '52 km', quotes: '1 quote so far', perishable: true, today: false, fits: true, state: 'default', value: 52000 },
+  { id: 'DR-3290', from: 'Ibusa', to: 'Asaba', cargo: 'Yellow maize · 24 × 100 kg bags', weight: '2,400 kg', when: 'Fri 28 Nov', dist: '21 km', quotes: 'No quotes yet', perishable: false, today: false, fits: false, state: 'too heavy', value: 1440000 },
+  { id: 'DR-3287', from: 'Issele-Uku', to: 'Ogwashi-Uku', cargo: 'Ripe plantain · 30 bunches', weight: '450 kg', when: 'Sat 29 Nov', dist: '17 km', quotes: '2 quotes so far', perishable: false, today: false, fits: true, state: 'default', value: 135000 }
 ];
 
 /** Jobs: the active one plus finished ones. `state` = which demo state the job screen opens in. */

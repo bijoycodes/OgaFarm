@@ -27,7 +27,7 @@ const STATES = {
   denied: [S('Finance officer opens Settings', '#/settings', { role: 'finance' })],
   overview: [S('Super admin', '#/overview'), S('Verification reviewer', '#/overview', { role: 'verification' }), S('Content moderator', '#/overview', { role: 'moderation' }), S('Finance officer', '#/overview', { role: 'finance' }), S('Support agent', '#/overview', { role: 'support' })],
   users: [S('List', '#/users'), S('Account detail', '#/users/U-1008'), S('Suspend dialog', '#/users/U-1002', { click: ['Suspend'] })],
-  verification: [S('Waiting', '#/verification'), S('Needs info', '#/verification', { click: ['Needs info'] }), S('Review', '#/verification/VER-3311'), S('Reject dialog', '#/verification/VER-3311', { click: ['Reject'] })],
+  verification: [S('Waiting', '#/verification'), S('Needs info', '#/verification', { click: ['Needs info'] }), S('Review', '#/verification/VER-3311'), S('Review company', '#/verification/VER-3287'), S('Reject dialog', '#/verification/VER-3311', { click: ['Reject'] })],
   appeals: [S('List', '#/appeals'), S('Appeal', '#/appeals/APL-0041')],
   listings: [S('Open reports', '#/listings'), S('Stale stock', '#/listings', { click: ['Stale stock'] }), S('Report', '#/listings/REP-882'), S('Remove dialog', '#/listings/REP-876', { click: ['Remove'] })],
   reviews: [S('List', '#/reviews'), S('Review check', '#/reviews/RV-410'), S('Redact part', '#/reviews/RV-407')],

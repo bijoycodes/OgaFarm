@@ -40,6 +40,7 @@ Not in the client's list, but they guard the business rules most likely to cause
 | OGF-06 | Delivery can't be completed without the buyer's code (or a recorded support override) | BR-TRN-06 | I2 |
 | OGF-07 | Payout becomes eligible only 48 h after handover with no dispute; a dispute holds only that order's amount | BR-PAY-09, 12 | I2 |
 | OGF-08 | Bid rejected when the load weight is over the vehicle's payload; the request stays open for others | BR-TRN-03, 08, 10 | I2 |
+| OGF-08a | A company signs up without a vehicle, is approved on its CAC certificate and contact ID, gets a request by email with no receiver contact details, quotes, and can't complete the delivery without the buyer's code | BR-TRN-02, 06, 11 | I2 |
 | OGF-09 | Payout account change: password + email code, 48-hour hold, "This wasn't me" freezes payouts, one change per 30 days | BR-PAY-16 | I2 |
 | OGF-10 | Group misses its target → every paid member gets a full refund | BR-GRP-04 | I4 |
 | OGF-11 | Waiting list never reserves stock; "Tell them it is ready" notifies everyone on the list | BR-PRM-03 | I1+ |

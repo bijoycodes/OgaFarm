@@ -33,7 +33,7 @@ export default function Quotes() {
 
   useEffect(() => {
     if (!waiting) return;
-    const t = setTimeout(() => { haptic.success(); setState('ready'); toast('2 more quotes arrived'); }, 4000);
+    const t = setTimeout(() => { haptic.success(); setState('ready'); toast(`${QUOTES.length - 1} more quotes arrived`); }, 4000);
     return () => clearTimeout(t);
   }, [waiting, setState, toast]);
 
@@ -54,22 +54,22 @@ export default function Quotes() {
         <T v="small" muted>{D.item} · {D.qty}, {D.packing} · from {D.farm} to {D.dropArea}</T>
       </Rise>
 
-      {waiting && <Rise><Alert tone="info" icon="clock" title="Asking verified transporters near the farm">Your stock is held while you wait. We notify you as each quote arrives. 1 of 3 quotes received.</Alert></Rise>}
+      {waiting && <Rise><Alert tone="info" icon="clock" title="Asking verified transporters near the farm">Your stock is held while you wait. We notify you as each quote arrives. 1 of {QUOTES.length} quotes received.</Alert></Rise>}
 
       <View style={{ gap: 10 }} accessibilityRole="radiogroup" accessibilityLabel="Delivery quotes">
         {list.map(({ t, price, when, tag }, i) => (
           <Rise key={t.id} i={i}>
             <Choice on={pick === i} onPress={() => setPick(i)} title={t.name}
               right={<Text style={{ fontFamily: fonts.display, fontSize: size.lg, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(price)}</Text>}>
-              <Row gap={6} wrap>{t.verified && <Badge tone="ok" icon="shield">Verified</Badge>}{tag && <Badge tone="gold">{tag}</Badge>}</Row>
-              <T v="xs" muted>{t.vehicle} · up to {t.payload} · {t.jobs} jobs</T>
+              <Row gap={6} wrap>{t.verified && <Badge tone="ok" icon="shield">Verified</Badge>}{t.coverage && <Badge tone="info" icon="briefcase">Company</Badge>}{tag && <Badge tone="gold">{tag}</Badge>}</Row>
+              <T v="xs" muted>{t.coverage ? `Delivers in ${t.coverage}` : `${t.vehicle} · up to ${t.payload}`} · {t.jobs} jobs</T>
               <Rating value={t.rating} count={t.reviews} />
               {!!t.noCarry && <Row gap={6} style={{ alignItems: 'flex-start' }}><Icon name="alert" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>Won't carry: {t.noCarry.replace(/\.$/, '')}</T></Row>}
               <Row gap={6} style={{ alignItems: 'flex-start' }}><Icon name="clock" size={14} color={c.muted} /><T v="xs" muted style={{ flex: 1 }}>{when}</T></Row>
             </Choice>
           </Rise>
         ))}
-        {waiting && [0, 1].map(i => (
+        {waiting && QUOTES.slice(1).map((_, i) => (
           <Card key={i} tight style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
             <Skel w={40} h={40} r={20} />
             <View style={{ flex: 1, gap: 8 }}><Skel w="55%" /><Skel w="35%" h={10} /></View>
@@ -82,7 +82,7 @@ export default function Quotes() {
         {rescue && <Alert tone="ok" icon="check" title="Rescue produce paid and held for you">Now choose a transporter. Delivery is paid separately, to the transporter.</Alert>}
         <PayBreakdown items={rescue ? [] : [[`${D.qty} × ${naira(D.unit)}`, D.subtotal]]} delivery={q.price} recipient={rescue ? `${q.t.name} (delivery)` : `${D.farm} (produce) and ${q.t.name} (delivery)`}
           terms="Cancel free within 30 minutes of payment; after that, requests are reviewed. Each is paid 48 hours after you confirm delivery with your code, if you report no problem." />
-        <TextLink title="How we check transporters" onPress={() => toast('ID, utility bill and a vehicle check before the first job')} />
+        <TextLink title="How we check transporters" onPress={() => toast('Drivers: ID, utility bill and a vehicle check. Companies: CAC certificate and the contact’s ID.')} />
       </Rise>
     </Screen>
   );

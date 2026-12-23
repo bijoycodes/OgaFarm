@@ -117,8 +117,8 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | ID | Rule |
 |---|---|
 | BR-TRN-01 | Only approved transporters can bid or be assigned. The backend rejects anything else with a clear next step (U12). |
-| BR-TRN-02 | Verification needs (1) a driver's licence or National ID and (2) a utility bill, with the registered name matching the ID. Motor vehicles also need a plate number. |
-| BR-TRN-03 | Assignment is blocked when the cargo exceeds the declared payload or bag capacity. |
+| BR-TRN-02 | Verification needs (1) a driver's licence or National ID and (2) a utility bill, with the registered name matching the ID. Motor vehicles also need a plate number. A **company** needs its CAC certificate and number, and the contact person's ID, instead of the utility bill and vehicle. |
+| BR-TRN-03 | Assignment is blocked when the cargo exceeds the declared payload or bag capacity. Not applied to a company (no single vehicle). |
 | BR-TRN-04 | Driver contact is shared with the ordering party only after assignment, using a number the driver agreed to share. |
 | BR-TRN-05 | States: `requested → quoted → assigned → pickup → in_transit → delivered`. Proof of delivery (receiver confirmation plus quantity and condition) is required for `delivered`. |
 | BR-TRN-06 | The transporter **cannot mark an order delivered without the buyer's unique PIN or OTP** (one per order, never reused). The buyer checks every item before giving it. If the code can't be given, the transporter asks OgaFarm support instead. Pickup handover works the same way: the farmer or supplier enters the **driver's job code** and checks the driver's name and plate before handing goods to a transporter. In a group order **every member has their own code**; the farmer (pickup) or the transporter (one drop-off point) works through a list of member names and shares and enters each code. A member may send someone with their code. Farmers and drivers never see codes in advance. |
@@ -126,6 +126,8 @@ Part of the [PRD](prd-summary.md). These rules are **binding**: code and tests m
 | BR-TRN-08 | A request that is too heavy for a driver's vehicle stays open for other drivers straight away. |
 | BR-TRN-09 | Transporter registration is free today. OgaFarm may introduce fees later, with at least **30 days' written notice** by email and in the app. |
 | BR-TRN-10 | A delivery request needs an estimated load weight in kg above 0. It is compared with the vehicle's declared payload (BR-TRN-03). The driver checks the load at pickup. |
+| BR-TRN-11 | A company transporter follows the same rules as a driver: approved before quoting, the buyer's delivery code to complete, and payout after that. Each new request is also emailed to the company's request address, without the receiver's name, phone, email or exact address. Those are shared only after its quote is accepted. |
+| BR-TRN-12 | Receiver email, parcel contents and declared value are optional on a delivery request. The declared value is information for the transporter's price. OgaFarm does not insure goods. |
 
 ## BR-JOB — Jobs and consultants
 

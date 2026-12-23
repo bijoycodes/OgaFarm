@@ -1,8 +1,9 @@
 /* Buyer · Post a buying request (F09 R1): product and grade, quantity and unit, destination, deadline, delivery speed,
-   delivery method, how often, urgent. Your contact stays hidden until you accept a quote. States: default, posted. */
+   delivery method, how often, urgent. Your contact stays hidden until you accept a quote. States: default, air cargo, posted. */
 import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { ParcelFields } from '@/components/parcel';
 import { CATS } from '@/data/delivery';
 import { UNITS } from '@/data/farmer';
 import { FREQUENCIES, INPUT_CATS, METHODS, SPEEDS } from '@/data/supplier';
@@ -20,7 +21,7 @@ const ALL_CATS = [...CATS.map(([value, icon]) => ({ value, icon, sub: 'Produce' 
 
 export default function RfqNew() {
   const { c } = useTheme();
-  const [state, setState] = useScreenState('/buyer/rfq-new', 'Post a buying request', ['default', 'posted']);
+  const [state, setState] = useScreenState('/buyer/rfq-new', 'Post a buying request', ['default', 'air cargo', 'posted']);
   const nav = useNav();
   const { toast } = useProto();
   const [item, setItem] = useState('Sweet peppers (tatashe)');
@@ -31,7 +32,8 @@ export default function RfqNew() {
   const [dest, setDest] = useState('Mama Ngozi Kitchen, Nnebisi Road, Asaba');
   const [deadline, setDeadline] = useState(DEADLINES[2]);
   const [speed, setSpeed] = useState('Within 24 hours');
-  const [method, setMethod] = useState('Road');
+  const [picked, setMethod] = useState<string | null>(null);
+  const method = picked ?? (state === 'air cargo' ? METHODS.find(m => m.startsWith('Air'))! : 'Road');
   const [freq, setFreq] = useState('Weekly');
   const [urgent, setUrgent] = useState(false);
   const [kg, setKg] = useState('90');
@@ -90,6 +92,7 @@ export default function RfqNew() {
           </Row>
           <T v="xs" muted>An estimate is fine. It is used to price the transport and is checked when the goods are handed over.</T>
           {method.startsWith('Air') && <Field label="Size of each package (cm)" hint="Length × width × height. Air cargo is priced by weight and size."><Input value={dims} onChangeText={setDims} placeholder="e.g. 50 × 40 × 30" /></Field>}
+          {method.startsWith('Air') && <ParcelFields desc={item} />}
           {method.startsWith('Air') && <Alert tone="info" icon="lock" title="Air cargo and international" action={<TextLink title="Check the shipping rules first" onPress={() => nav.push('/goods-advisory', 'Canada')} />}>You can pay only after the logistics provider confirms the shipment is allowed and sends the freight quote. Check the Nigerian export and destination import rules before you ask.</Alert>}
           <Field label="Quotes by"><Select label="Quotes by" options={DEADLINES} value={deadline} onChange={setDeadline} /></Field>
         </Card>

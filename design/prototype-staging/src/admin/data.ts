@@ -31,6 +31,8 @@ export const VERIFY: VerifyCase[] = [
     checks: [['Name on ID matches the account', true], ['Utility bill readable', false]] },
   { id: 'VER-3290', who: 'GreenGrow Agro Inputs', kind: 'Farm supplier · NAFDAC renewal', place: 'Agbor, Delta', submitted: '27 Nov', waited: '4 days', status: 'Pending review', docs: ['CAC certificate RC-1882041', 'NAFDAC product list', 'Shop photo'],
     checks: [['CAC number valid', true], ['NAFDAC numbers checked on the register', null]] },
+  { id: 'VER-3287', who: 'Niger Bridge Logistics (Kelechi Umeh)', kind: 'Transporter · company', place: 'Asaba, Delta', submitted: '27 Nov', waited: '4 days', status: 'Pending review', docs: ['CAC certificate RC-2047716', 'Contact person’s National ID', 'Company logo'],
+    checks: [['CAC number valid', true], ['Company name matches the CAC certificate', true], ['Contact’s name matches the ID', null]] },
   { id: 'VER-3281', who: 'Ughelli Fish Farm (Ese Oghene)', kind: 'Farmer', place: 'Ughelli, Delta', submitted: '21 Nov', waited: '—', status: 'Approved', docs: ['National ID', 'Utility bill', 'Farm photos (5)'], checks: [['All checks passed', true]] }
 ];
 

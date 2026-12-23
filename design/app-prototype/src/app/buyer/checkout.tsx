@@ -13,6 +13,7 @@ import { Alert, Button, Card, Chip, Field, Input, Kv, Rise, Row, T } from '@/ui/
 import { Choice, Photo, Stepper } from '@/ui/market';
 import { PhoneInput } from '@/ui/pickers';
 import { Screen } from '@/ui/screen';
+import { ParcelFields } from '@/components/parcel';
 import { PayBreakdown, withFee } from '@/components/policy';
 import { Select } from '@/ui/select';
 
@@ -104,6 +105,7 @@ export default function Checkout() {
               <View style={{ flex: 1 }}><Field label="Packages"><Input value={packs} onChangeText={setPacks} placeholder="e.g. 3 baskets" /></Field></View>
             </Row>
             <T v="xs" muted>An estimate is fine. Transporters use it to price the trip, and only vehicles that can carry this weight can quote. The driver checks the load at pickup.</T>
+            <ParcelFields desc={p.name} value={total} email="ngozi.eze@example.com" />
           </> : <>
             <T v="h3">Your details</T>
             <Field label="Your name"><Input value={name} onChangeText={setName} autoComplete="name" textContentType="name" /></Field>

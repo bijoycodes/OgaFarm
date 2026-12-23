@@ -169,7 +169,7 @@ stateDiagram-v2
   in_transit --> failed : failed delivery
   assigned --> requested : driver unavailable → reopened
 ```
-Assignment is rejected for unapproved transporters (U12) or when the load is over the vehicle's payload (BR-TRN-03); a request too heavy for one driver stays open for others (BR-TRN-08). Past `deliver_by` the job shows **Running late** with a new estimate (BR-TRN-07).
+Assignment is rejected for unapproved transporters (U12) or when the load is over the vehicle's payload (BR-TRN-03, drivers only); a request too heavy for one driver stays open for others (BR-TRN-08). Past `deliver_by` the job shows **Running late** with a new estimate (BR-TRN-07).
 
 ## 15. Dispute (F21)
 

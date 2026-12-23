@@ -5,7 +5,7 @@
 | Product | OgaFarm, an agricultural marketplace for Nigeria |
 | Website | farmoga.com |
 | Prepared by | Forazi Tech |
-| Version | 1.1, 21 December 2026 (first version 23 November 2026) |
+| Version | 1.2, 23 December 2026 (first version 23 November 2026) |
 | Status | **Draft for your review** |
 
 **What we need from you:** please read this document and tell us if anything is wrong, missing or not what you want. You can reply with the section number and your comment (for example "5.3: farmers should also be able to…"). Once you confirm, this becomes the agreed plan we build from.
@@ -154,7 +154,7 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 ### 5.3 Verification
 - Each user type has its own checklist of documents.
 - **Farmer:** farm details and identity documents.
-- **Transporter:** ID (driver's licence or National ID), utility bill, vehicle type, plate number and capacity.
+- **Transporter:** ID (driver's licence or National ID), utility bill, vehicle type, plate number and capacity. A **logistics company** chooses "Company" at sign-up and gives its CAC certificate, contact person's ID, email for delivery requests and where it delivers. No vehicle or weight limit is asked.
 - **Supplier:** business details and categories; extra checks for regulated products.
 - **Consultant:** qualification, institution, licence number and certificate. These are never shown publicly.
 - Documents are stored privately and seen only by your review team.
@@ -198,7 +198,9 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 
 ### 5.8 Delivery and transporters (V2)
 - The buyer requests delivery quotes and enters the **estimated weight in kg** (and the number of packages if known; package size for air cargo). Verified transporters see the weight and send prices. The buyer picks one.
-- No direct connection to DHL or Swift Express at launch.
+- The delivery form also takes the **receiver's email, what is in the parcel and its declared value**. Transporters see the contents and value before they quote.
+- **Logistics companies** quote beside individual drivers and are marked "Company". New requests reach them in the app and by email.
+- No direct connection to a logistics company's own system at launch. The company sends its own tracking.
 - The buyer sees the driver's name and phone after assignment.
 - Proof of delivery: quantity, condition, photos and the receiver's PIN or one-time code. The driver can't finish the delivery without it, so a driver can't leave with the buyer's goods. If the buyer can't give the code, the driver asks OgaFarm support.
 - Transporters are paid after the delivery is verified.

@@ -14,7 +14,7 @@ Part of the [PRD](prd-summary.md). The server enforces every permission below. H
 | Individual Buyer | `individual_buyer` | Free | Verified email | Placing orders |
 | Group Buyer | `group_buyer` | Free | Verified email | Creating or joining group orders |
 | Diaspora Buyer | `diaspora_buyer` | Free | Verified email, plus recipient details per order | Placing orders for recipients |
-| Transporter | `transporter` | Free | Verified email, ID (driver's licence or National ID) plus a utility bill, name matching the ID, vehicle type, plate (motor vehicles), capacity, admin approval | Being listed publicly, bidding, being assigned |
+| Transporter | `transporter` | Free | Verified email, ID (driver's licence or National ID) plus a utility bill, name matching the ID, vehicle type, plate (motor vehicles), capacity, admin approval. A company instead: CAC certificate and number, contact person's ID, admin approval | Being listed publicly, bidding, being assigned |
 | Job Seeker | `job_seeker` | Free | Verified email, availability profile | Applying, publishing availability |
 | Consultant | `consultant` | Free | Verified email, credentials reviewed and approved | Appearing in the directory, offering services |
 | Benefits Partner (P2) | `partner` | Membership fee | Business verification, paid membership, approved offer | Publishing offers, redeeming codes |

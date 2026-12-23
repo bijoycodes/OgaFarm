@@ -229,4 +229,4 @@ The scheduler runs on **one** instance. Every job is idempotent and uses row loc
 
 ## 10. Not in this design
 
-Invite & Share, referrals and Membership Rewards (PRD §14), shipping company accounts, team members (F40), AI assistants (F22), listing import (F35) and P2 features. They will get their own tables and endpoints if the client adds them.
+Invite & Share, referrals and Membership Rewards (PRD §14), shipping company fleet management (drivers and vehicles), team members (F40), AI assistants (F22), listing import (F35) and P2 features. They will get their own tables and endpoints if the client adds them.

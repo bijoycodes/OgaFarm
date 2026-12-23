@@ -65,7 +65,7 @@ export const FAQ: { title: string; items: Faq[] }[] = [
   ] },
   { title: 'Transport', items: [
     { q: 'Who can register as a transporter?', a: 'Independent drivers, vehicle owners and logistics companies. Each driver and vehicle is verified separately.' },
-    { q: 'What documents do transporters need?', a: 'Your National ID or driver’s licence, and a utility bill from the last 3 months. Names must match. Motor vehicles also need a plate number. We may ask for more vehicle, insurance or business documents.' },
+    { q: 'What documents do transporters need?', a: 'Your National ID or driver’s licence, and a utility bill from the last 3 months. Names must match. Motor vehicles also need a plate number. A company registers with its CAC certificate and the contact person’s ID instead. We may ask for more vehicle, insurance or business documents.' },
     { q: 'Which vehicles can join?', a: 'Motorcycle, keke (tricycle), pickup truck, van, small, medium and large trucks, refrigerated vans and air cargo.' },
     { q: 'Who sets the transport price?', a: 'Transporters send quotes based on distance, load, product and delivery needs. You compare the quotes and choose one.' },
     { q: 'Why do you ask for the weight of my load?', a: 'Transporters use it to price the trip and to check that their vehicle can carry it. An estimate in kilograms is fine. The driver checks the load at pickup.' },

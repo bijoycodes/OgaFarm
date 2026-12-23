@@ -162,12 +162,12 @@ Part of the [architecture pack](overview.md). This is the planned endpoint list.
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/delivery-requests` | Buyer asks for quotes: weight kg (required), packages, size for air cargo |
+| POST | `/delivery-requests` | Buyer asks for quotes: weight kg (required), packages, size for air cargo, contents, declared value, receiver email |
 | GET | `/delivery-requests/{public_id}/bids` | Compare bids |
 | POST | `/delivery-bids/{id}/accept` | Accept → pay transport |
-| GET/PATCH | `/transporter/profile` · `/transporter/vehicles` | Onboarding |
+| GET/PATCH | `/transporter/profile` · `/transporter/vehicles` | Onboarding, `kind` = driver or company (a company has no vehicles) |
 | GET | `/transporter/offers` | Open requests in service areas |
-| POST | `/transporter/offers/{public_id}/bids` | Bid (approved only, payload check) |
+| POST | `/transporter/offers/{public_id}/bids` | Bid (approved only; payload check for drivers) |
 | GET | `/transporter/jobs` | Assigned jobs |
 | POST | `/delivery-jobs/{id}/pickup` | Seller enters the driver's job code |
 | POST | `/delivery-jobs/{id}/deliver` | Driver enters the buyer's code, qty, condition, photos |

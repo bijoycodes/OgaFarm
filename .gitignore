@@ -142,3 +142,6 @@ tmp/
 temp/
 *.tmp
 *.bak
+
+# ── Client meeting recordings (over GitHub's 100 MB limit) ──
+docs/reference/**/*.mov

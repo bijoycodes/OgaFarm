@@ -855,7 +855,9 @@ erDiagram
 
 **transporter_profiles** (F12 R1)
 ```
-id PK · user_role_id FK UK · legal_name VARCHAR(120) (as on ID) · display_name VARCHAR(80)
+id PK · user_role_id FK UK · kind VARCHAR(20) DEFAULT 'driver' (driver | company)
+legal_name VARCHAR(120) (as on ID; company: as on CAC certificate) · display_name VARCHAR(80)
+cac_number VARCHAR(20) NULL · contact_name VARCHAR(120) NULL · request_email VARCHAR(190) NULL · coverage VARCHAR(20) NULL (nigeria | international | both) -- company only, all required there
 share_phone_e164 VARCHAR(20) (number the driver agreed to share, BR-TRN-04)
 base_state, base_town VARCHAR · service_areas JSON · bio TEXT NULL · photo_key VARCHAR(255) NULL
 wont_carry VARCHAR(255) NULL · status VARCHAR(20) (pending | approved | suspended) · approved_at NULL · created_at, updated_at
@@ -881,6 +883,9 @@ drop_state, drop_town VARCHAR · drop_address VARCHAR(255)
 weight_kg        DECIMAL(10,2)    -- > 0, required (BR-TRN-10)
 packages         VARCHAR(60) NULL
 package_dims_cm  VARCHAR(40) NULL -- air cargo
+contents         VARCHAR(160) NULL
+declared_value_kobo BIGINT NULL
+receiver_email   VARCHAR(190) NULL -- shared only after a bid is accepted (BR-TRN-11)
 method           VARCHAR(20)      -- road | refrigerated | air_cargo
 needed_by        TIMESTAMP NULL
 status           VARCHAR(20)      -- requested | quoted | assigned | cancelled | expired
@@ -890,11 +895,11 @@ IX(status, pickup_state)
 
 **delivery_bids**
 ```
-id PK · request_id FK · transporter_profile_id FK · vehicle_id FK · price_kobo BIGINT · eta TIMESTAMP · note VARCHAR(255) NULL
+id PK · request_id FK · transporter_profile_id FK · vehicle_id FK NULL (null for a company) · price_kobo BIGINT · eta TIMESTAMP · note VARCHAR(255) NULL
 status VARCHAR(20) (sent | accepted | not_chosen | withdrawn | expired) · created_at
 UK(request_id, transporter_profile_id)
 ```
-Insert is rejected when the transporter isn't approved (BR-TRN-01) or `weight_kg` exceeds the vehicle's payload (BR-TRN-03).
+Insert is rejected when the transporter isn't approved (BR-TRN-01) or `weight_kg` exceeds the vehicle's payload (BR-TRN-03, drivers only). A driver's bid needs a vehicle.
 
 **delivery_jobs** — the accepted bid
 ```
@@ -902,7 +907,7 @@ id                PK
 request_id        FK delivery_requests UK
 bid_id            FK delivery_bids UK
 transporter_profile_id FK
-vehicle_id        FK vehicles
+vehicle_id        FK vehicles NULL   -- null for a company
 price_kobo        BIGINT
 payment_id        FK payments NULL   -- buyer pays transport separately
 status            VARCHAR(20)        -- assigned | pickup | in_transit | delivered | failed | cancelled
