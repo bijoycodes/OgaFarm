@@ -52,6 +52,7 @@ src/app/            screens (Expo Router — every file is a screen, _layout.tsx
   screens.tsx       prototype helper sheet
 src/components/     RoleTabs (native tab bar) + RoleTabs.web (web preview), RoleStack, ScreensButton
 src/ui/             Icon (Phosphor), kit (buttons, cards, fields…), screen (frame, header, toast), pickers (country, role)
+src/i18n/           app text in 6 languages (strings) and the chosen language; Welcome, Sign in, and Account and settings are translated, the rest is English
 src/theme/          tokens (same as web), ThemeProvider (follows the phone, day/night toggle)
 src/data/           sample farms, products, orders, plans, roles, accounts
 src/proto/          prototype state (account, toasts, screen states), haptics, screen registry

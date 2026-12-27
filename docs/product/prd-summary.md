@@ -87,7 +87,7 @@ Full matrix: [roles-and-permissions.md](roles-and-permissions.md).
 
 > The PDF proposes Flutter for mobile. The team chose React Native (Expo). Per PDF §A9 the stack needs written engineering approval from the client (see §11 D1).
 
-**Languages (P1):** English (default), Yorùbá, Igbo and Hausa, as shown in the prototype. French appears in the prototype's language picker; confirm (Q7).
+**Languages:** English (default), French, Yorùbá, Igbo, Hausa and Chinese (D57). Each one goes live once a native speaker has checked its translation.
 **Currency:** NGN (₦). USD appears only in the export calculator (P2).
 **Time zone:** WAT (Africa/Lagos) for display and scheduling. Store timestamps in UTC.
 
@@ -340,8 +340,11 @@ Each feature lists its requirements (**R**) and acceptance references. Binding r
 - R2 Weekly report (Half-yearly and Annual plans) and monthly summary (Annual plan): sales, expenses, orders, enquiries, stock changes, upcoming harvests and actions. User picks the day, time and channel. Status is tracked as generated, sent or failed.
 
 ### F28 Multilingual UI (P1)
-- R1 English, Yorùbá, Igbo and Hausa (French to be confirmed). Language picker on landing and in the profile. Remember the choice.
-- R2 All UI strings go through i18n.
+- R1 English (default), French, Yorùbá, Igbo, Hausa and Chinese (Simplified) (D57). One language picker, opened from Welcome and from Account and settings. Remember the choice.
+- R2 All UI strings go through i18n, one file per language. A line that is not translated yet shows in English.
+- R3 What users write (product names, descriptions, messages) stays as typed. Legal pages stay in English until the client sends approved translations. The admin console is English only.
+- R4 Forazi Tech writes the first translation. A native speaker checks it before that language goes live.
+- As designed: the picker works in the app prototype, with Welcome, Sign in, and Account and settings translated as a sample. The other screens are in English.
 
 ### F29 Offline-tolerant (P1)
 - R1 Mobile caches the last viewed dashboards and listings. Forms are queued while offline and synced on reconnect, with clear "pending sync" status.
@@ -449,7 +452,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | D18 | Grace period | Days after expiry before a storefront is hidden are **set by admin**, default 7 | Team decision, 23 Nov 2026 (answers Q6) |
 | D19 | Launch area | No pilot area. Launch nationwide | Team decision, 23 Nov 2026 |
 | D20 | Email sending | Emails are sent from our own server (SMTP), no third-party email service | Team decision, 23 Nov 2026 (part of Q4) |
-| D21 | Languages | English only at launch | Team decision, 23 Nov 2026 (answers Q7) |
+| D21 | Languages | English only at launch. **Replaced by D57** | Team decision, 23 Nov 2026 (answers Q7) |
 | D22 | Currency | Naira (NGN) only, including diaspora buyers | Team decision, 23 Nov 2026 (answers Q12) |
 | D23 | Product name | **OgaFarm** is the product name; the website is farmoga.com | Team decision, 23 Nov 2026 |
 | D24 | Roles per account | Sign-up creates one role. More roles are added later from the role menu, and the user switches between them in the app (BR-ACC) | Team decision, 24 Nov 2026 |
@@ -484,6 +487,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | D54 | Weight for delivery quotes | Buyers enter an estimated weight in kg before transporters quote. No DHL or Swift Express connection at launch. The client still owes a document on transporter workflow and cargo quotes | Client meeting, 12 Dec 2026 |
 | D55 | WhatsApp contact | +234 810 358 9159, text messages only, shown in Help | Client, 18 Dec 2026 |
 | D56 | Logistics companies at launch | A company is a transporter with different sign-up details (F12 R1a), not a new user type. It quotes like a driver, then delivers with its own system. The buyer's delivery code stays required. No connection to a courier's system, and DHL is never named in the product (no agreement with them) | Client meeting, 22 Dec 2026 |
+| D57 | Languages | English, French, Yorùbá, Igbo, Hausa and Chinese. One picker on Welcome and in Account and settings; user content, legal pages and the admin console are not translated (F28). Replaces D21 | Client's final list, 27 Dec 2026; approach set by Forazi Tech |
 
 ## 12. Open questions for the client
 
@@ -495,7 +499,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | Q4 | SMS, WhatsApp and email providers, and who owns the accounts? **Email: own server (D20). Ownership deferred.** | F02, F16 |
 | Q5 | Farm Owner / Hiring Client pricing: same plans or different? **Answered: D7.** | F04, F13 |
 | Q6 | Grace period length after expiry before listings are hidden? **Answered: D18.** | F04, BR-SUB |
-| Q7 | Languages at launch: is French required? **Answered: D21.** | F28 |
+| Q7 | Languages at launch: is French required? **Answered: yes, French is on the list (D57).** | F28 |
 | Q8 | Native app-store release commitments for Phase 3 (who owns the developer accounts)? **Deferred (team).** | Phase 3 |
 | Q9 | Is the delivery partner named in the prototype under contract, and is integration expected? **Deferred: we will suggest delivery partners to the client later (team, 23 Nov 2026).** | F37 |
 | Q10 | Confirm D2, D4, D6 and D7 above **D2 and D7 answered; D4 and D6 stand.** | Binding behaviour |
@@ -508,7 +512,7 @@ The prototype stores everything in the browser (localStorage, IndexedDB), has no
 | Q17 | Policy placeholders: privacy, security and legal emails, registered address, effective dates. Supplier and Farm Owner plan prices | Legal pages, F04 |
 | Q18 | Who carries out the legal and regulatory check of the marketplace payment structure, and when? Marketplace payments can't go live before it | Launch gate | Note: a design where OgaFarm keeps the buyer's money in its own Flutterwave balance and later transfers it to the seller counts as holding marketplace funds; confirm with the gateway that it can hold and release the seller's share itself.
 | Q19 | Is international shipping (F39) in scope, and which logistics partner does the review, freight quote, documents and tracking? **Partly answered (9 Dec 2026):** the Goods Advisory is in Phase 1 as links only (D49). Still open: the rest of the hub, the logistics partner, and the shipping company account. | F39, F37 |
-| Q20 | Languages: we agreed English only at launch (D21). The client now lists Hausa, Yorùbá, Igbo, Chinese and French. Which, and when? | F28 |
+| Q20 | Languages: we agreed English only at launch (D21). The client now lists Hausa, Yorùbá, Igbo, Chinese and French. Which, and when? **Which: answered, D57. When: each language goes live once its translation is checked; the client has not given a date.** | F28 |
 | Q21 | Partner offers and member rewards were removed on 23 Nov 2026. Should they come back? | F31, §14 |
 | Q22 | Who approves an international shipment: the logistics partner, OgaFarm admin, or both? | F39 |
 | Q23 | Import guidance: show only official links and a disclaimer (recommended), or product-by-product advice? | F39, liability |
@@ -548,7 +552,7 @@ Uche's comments of 24 Nov 2026 and the client's reply of 1 Dec 2026 ask to highl
 | AI chat that remembers the customer's conversation, name and phone (per-farmer assistant) | F22 R2, R4 (P1) | Scope decision. Privacy: consent before chat, 12-month retention, clear-memory control (BR-NOT-09, BR-RET) |
 | Ask OgaFarm assistant with memory | F22 R1 (P1) | Scope decision |
 | AI automation and AI insights | F36 (P2) | Scope decision |
-| Languages: Hausa, Yorùbá, Igbo, **Chinese, French** | F28 (P1) lists four; D21 says English only at launch | Which languages, and when (Q20). Chinese is new |
+| Languages: Hausa, Yorùbá, Igbo, **Chinese, French** | F28, all six languages (D57). Picker and three sample screens designed | A native speaker to check each translation, and which languages are needed on launch day |
 | Export calculator and local cost calculator (live) | F32, F33 (P2) | Scope decision; live FX source |
 | Partner offers and member rewards | F31 (P2). Membership Rewards were **removed from scope** on 23 Nov 2026 (§14) | Should they come back (Q21) |
 | International shipping and import advisory | F39 (proposed) | Scope, logistics partner, who approves shipments (Q19, Q22, Q23) |

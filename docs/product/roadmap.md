@@ -47,7 +47,7 @@ Part of the [PRD](prd-summary.md). Machine-readable backlog for the agent loop: 
 |---|---|---|---|
 | I0-05 | Native local setup (no Docker): MySQL database and user, `.env.example`, Makefile targets, local-setup runbook; remove the unused `docker-compose.yml` | infra | — |
 | I0-01 | Scaffold Laravel API: MySQL, database queue driver, `GET /v1/health`, Pest, Pint, Larastan | api | I0-05 |
-| I0-02 | Scaffold Next.js public web: App Router, TS strict, Tailwind, i18n (en default; yo, ig, ha ready), health page | web | I0-01 |
+| I0-02 | Scaffold Next.js public web: App Router, TS strict, Tailwind, i18n (en default; fr, yo, ig, ha, zh ready), health page | web | I0-01 |
 | I0-03 | Scaffold Next.js admin console with a protected layout placeholder | admin | I0-01 |
 | I0-04 | Scaffold Expo app: Expo Router, i18n, deep-link scheme, health screen | mobile | I0-01 |
 | I0-06 | OpenAPI contract + generated TS client in `packages/shared`; CI drift check | all | I0-02, I0-03, I0-04 |

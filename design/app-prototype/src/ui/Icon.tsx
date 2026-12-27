@@ -28,6 +28,7 @@ import { UploadSimpleIcon } from 'phosphor-react-native/src/icons/UploadSimple';
 import { CaretRightIcon } from 'phosphor-react-native/src/icons/CaretRight';
 import { CaretLeftIcon } from 'phosphor-react-native/src/icons/CaretLeft';
 import { CaretDownIcon } from 'phosphor-react-native/src/icons/CaretDown';
+import { GlobeIcon } from 'phosphor-react-native/src/icons/Globe';
 import { ArrowLeftIcon } from 'phosphor-react-native/src/icons/ArrowLeft';
 import { WarningIcon } from 'phosphor-react-native/src/icons/Warning';
 import { InfoIcon } from 'phosphor-react-native/src/icons/Info';
@@ -98,6 +99,7 @@ const MAP = {
   chev: CaretRightIcon,
   chevLeft: CaretLeftIcon,
   chevDown: CaretDownIcon,
+  globe: GlobeIcon,
   back: ArrowLeftIcon,
   alert: WarningIcon,
   info: InfoIcon,

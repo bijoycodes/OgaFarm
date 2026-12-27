@@ -21,7 +21,7 @@ for (const m of registrySrc.matchAll(/\{ title: '([^']+)', screens: \[([\s\S]*?)
   groups.push({ title: m[1] === 'Account and sign-in' ? 'Sign-in & account' : m[1], screens });
 }
 // Sheets and menus the app's list leaves out
-const EXTRA = { '/buyer/browse': [{ href: '/buyer/filters', title: 'Filters (sheet)', version: 'V1' }], '/account': [{ href: '/role-menu?from=buyer', title: 'Avatar menu (sheet)', version: 'V1' }] };
+const EXTRA = { '/auth/welcome': [{ href: '/language', title: 'Language (sheet)', version: 'V1' }], '/buyer/browse': [{ href: '/buyer/filters', title: 'Filters (sheet)', version: 'V1' }], '/account': [{ href: '/role-menu?from=buyer', title: 'Avatar menu (sheet)', version: 'V1' }] };
 for (const g of groups) g.screens = g.screens.flatMap(s => [s, ...(EXTRA[s.href] ?? []).filter(e => !g.screens.some(x => x.href === e.href))]);
 // Where each screen sits in the app's list (used for numbering)
 const ORDER = new Map();

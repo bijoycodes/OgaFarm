@@ -3,6 +3,7 @@
 import { Children, useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, useWindowDimensions, Text, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useLang } from '@/i18n/Language';
 import { useTheme, type ThemeMode } from '@/theme/ThemeProvider';
 import { fonts, motion, radius, size, space, tap } from '@/theme/tokens';
 import { haptic } from '@/proto/haptics';
@@ -430,10 +431,11 @@ export function TextLink({ title, onPress }: { title: string; onPress: () => voi
 
 /** Day / Night / Match phone switch (role menu and account screens). */
 export function LookSwitch() {
+  const { t } = useLang();
   const { c, mode, setMode } = useTheme();
-  const items: [ThemeMode, string, IconName][] = [['system', 'Match phone', 'monitor'], ['light', 'Day', 'sun'], ['dark', 'Night', 'moon']];
+  const items: [ThemeMode, string, IconName][] = [['system', t.matchPhone, 'monitor'], ['light', t.day, 'sun'], ['dark', t.night, 'moon']];
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel="Look" style={{ flexDirection: 'row', padding: 4, borderRadius: radius.md, backgroundColor: c.sunken, gap: 4 }}>
+    <View accessibilityRole="radiogroup" accessibilityLabel={t.appearance} style={{ flexDirection: 'row', padding: 4, borderRadius: radius.md, backgroundColor: c.sunken, gap: 4 }}>
       {items.map(([m, label, icon]) => (
         <Press key={m} onPress={() => { haptic.select(); setMode(m); }} role="radio" selected={mode === m} label={label}
           style={{ flex: 1, minHeight: 44, flexDirection: 'row', gap: 6, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', backgroundColor: mode === m ? c.card : 'transparent' }}>

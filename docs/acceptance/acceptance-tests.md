@@ -47,6 +47,7 @@ Not in the client's list, but they guard the business rules most likely to cause
 | OGF-12 | Account deletion: switched off at once, can be cancelled for 30 days, then anonymised; money records kept | BR-ACC-12 | I6 |
 | OGF-13 | ID documents open only through a short signed link for `admin.verification`; every view logged; deleted after 90 days | BR-NOT-05, BR-RET | I1 |
 | OGF-14 | Admin can hide or redact a review with a reason, never edit or delete it | BR-REV-03 | I2 |
+| OGF-15 | Picking a language on Welcome or in settings changes the app text at once and is remembered after a restart; a line with no translation shows in English; product names and messages are unchanged | F28, D57 | P1 |
 
 ## 3. Out of scope (referrals and rewards, PRD §14)
 

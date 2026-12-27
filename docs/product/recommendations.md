@@ -33,7 +33,7 @@ Each recommendation has the same layout:
 | 5 | React Native (Expo) for mobile instead of Flutter | Technology | One language across web, admin and mobile, quick fixes without store review, lower long-term cost |
 | 6 | Next.js for public pages and admin, Laravel for the backend | Technology | Shared links look right on WhatsApp and Google; proven, affordable backend |
 | 7 | Build the payment, SMS and messaging connections so the provider can be swapped | Technology | Work starts now even before providers are chosen; no lock-in |
-| 8 | Prepare for Yorùbá, Igbo and Hausa from day one, translate later | Technology | Adding languages later is cheap instead of a rewrite |
+| 8 | Prepare for all six languages from day one, translate step by step | Technology | Adding languages later is cheap instead of a rewrite |
 | 9 | Let farmers set up their storefront before paying, and pay to publish | Business | Fixes the "empty marketplace" problem and makes paying easier to say yes to |
 | 10 | Faster farmer onboarding: publish once paid, with a clear "Verified" badge added after review | Business | Farmers start selling the same day; trust signals stay honest |
 | 11 | A 7-day grace period after a subscription ends | Business | Fewer lost farmers over a late payment |
@@ -131,12 +131,12 @@ Each recommendation has the same layout:
 - **Trade-off:** none.
 - **Your decision:** choose the payment provider before I1 ends, and the messaging providers before I6.
 
-### 8. Prepare for Yorùbá, Igbo and Hausa from day one
-- **Today:** languages are in the later (P1) list.
-- **We recommend:** every word on every screen goes into translation files from the very first screen. English ships first. Yorùbá, Igbo and Hausa (and French if you want it) are added later by translating those files.
+### 8. Prepare for all six languages from day one
+- **Today:** you asked for English, French, Yorùbá, Igbo, Hausa and Chinese (27 Dec 2026). The app design has a language picker, with three screens translated as a sample.
+- **We recommend:** every word on every screen goes into translation files from the very first screen. English is the default. Each other language goes live once a native speaker has checked its file.
 - **Why it is better for you:** adding languages to an app built this way takes days. Adding them to an app that was not built this way means touching every screen.
 - **Trade-off:** none.
-- **Your decision:** confirm whether French is needed at all.
+- **Your decision:** who will check the Yorùbá, Igbo, Hausa, French and Chinese translations.
 
 ---
 

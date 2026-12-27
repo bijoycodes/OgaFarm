@@ -1,4 +1,4 @@
-/* App root: fonts, splash, theme, native stack. Two native sheets: the role menu and the prototype "Screens" helper. */
+/* App root: fonts, splash, theme, native stack. Native sheets: the role menu, the language picker and the prototype "Screens" helper. */
 import { Lora_500Medium, Lora_600SemiBold, Lora_600SemiBold_Italic } from '@expo-google-fonts/lora';
 import { NunitoSans_400Regular, NunitoSans_600SemiBold, NunitoSans_700Bold, NunitoSans_800ExtraBold } from '@expo-google-fonts/nunito-sans';
 import { useFonts } from 'expo-font';
@@ -10,6 +10,7 @@ import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ScreensButton } from '@/components/ScreensButton';
+import { LanguageProvider } from '@/i18n/Language';
 import { ProtoProvider } from '@/proto/Proto';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 import { fonts, stackHeader } from '@/theme/tokens';
@@ -47,6 +48,7 @@ function Root() {
           <Stack.Screen name="goods-advisory" options={{ ...stackHeader(c), headerShown: true, title: 'Goods advisory' }} />
           <Stack.Screen name="suspended" options={{ ...stackHeader(c), headerShown: true, title: 'Account restricted' }} />
           <Stack.Screen name="role-menu" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.62, 0.95], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />
+          <Stack.Screen name="language" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.72, 0.95], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />
           <Stack.Screen name="screens" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.8, 1], sheetGrabberVisible: true, sheetCornerRadius: 20, contentStyle: { backgroundColor: c.bg } }} />
         </Stack>
         <ScreensButton />
@@ -64,9 +66,11 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <ThemeProvider>
-          <ProtoProvider>
-            <Root />
-          </ProtoProvider>
+          <LanguageProvider>
+            <ProtoProvider>
+              <Root />
+            </ProtoProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

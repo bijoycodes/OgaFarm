@@ -5,7 +5,7 @@
 | Product | OgaFarm, an agricultural marketplace for Nigeria |
 | Website | farmoga.com |
 | Prepared by | Forazi Tech |
-| Version | 1.3, 27 December 2026 (first version 23 November 2026) |
+| Version | 1.4, 27 December 2026 (first version 23 November 2026) |
 | Status | **Draft for your review** |
 
 **What we need from you:** please read this document and tell us if anything is wrong, missing or not what you want. You can reply with the section number and your comment (for example "5.3: farmers should also be able to…"). Once you confirm, this becomes the agreed plan we build from.
@@ -68,7 +68,7 @@ Please check these carefully. They shape how the whole system works.
 | 3.7 | **Early renewal:** the new period starts when the current one ends, so no paid day is lost |
 | 3.8 | **Email and password:** users sign in with their email and password. A code is sent **by email** only once at sign-up (to confirm the email) and when resetting a password, never by SMS. Phone numbers are kept as contact details |
 | 3.9 | **Currency:** Naira (₦) only, including for diaspora buyers |
-| 3.10 | **Language:** English at launch |
+| 3.10 | **Languages:** English (default), French, Yorùbá, Igbo, Hausa and Chinese (your list). Users pick a language on the first screen or in settings. Product descriptions and messages stay as users write them, and legal pages stay in English until you send approved translations. Each language goes live once a native speaker has checked it |
 | 3.11 | **Launch area:** all of Nigeria at once (no pilot area) |
 | 3.12 | **Transport prices:** farmers never set delivery prices. Transporters give a quote, the buyer accepts it, and delivery is always shown as a separate cost |
 | 3.13 | **Job seeker privacy:** employers see only anonymous matches (skill and area). Contact details are shared only when the job seeker agrees |
@@ -108,8 +108,8 @@ Please check these carefully. They shape how the whole system works.
 - **Team members:** paid sellers giving staff their own login (their own password, limited access, no payouts or billing). Is this in scope, and should there be a staff limit per plan?
 - **Payout engine and Flutterwave:** the release rules you found match ours (payment verified, delivery done, code checked, 48 hours, no dispute). But if OgaFarm keeps the money in its own Flutterwave balance and transfers it later, that is holding sellers' money, which your Marketplace policy says needs the legal check first. Can Flutterwave hold and release the seller's share itself?
 - **Billing policy:** please add the 7-day refund window to the policy document too, so the app and the policy match.
-- **New requests from 24 Nov and 1 Dec:** AI chat with memory, Ask OgaFarm, AI insights, more languages, the export and cost calculators, partner rewards, and international shipping with an import check. These need a scope and budget decision before we design them. Which are in the current quote, and which are a change request?
-- **Languages:** we agreed English only at launch. You now list Hausa, Yorùbá, Igbo, Chinese and French. Which ones, and when?
+- **New requests from 24 Nov and 1 Dec:** AI chat with memory, Ask OgaFarm, AI insights, the export and cost calculators, partner rewards, and international shipping with an import check. These need a scope and budget decision before we design them. Which are in the current quote, and which are a change request?
+- **Languages:** which ones, and when? **Answered: English, French, Yorùbá, Igbo, Hausa and Chinese.** Still open: who will check the translations, and which languages do you need on launch day?
 - **Partner rewards** were removed on 23 Nov. Should they come back?
 - **International shipping:** which logistics partner reviews shipments, gives freight quotes and handles documents and tracking? Who approves a shipment?
 - **Import guidance:** we suggest showing only the official links and a disclaimer, not item-by-item advice, because official rules change and the pages don't name items like pomo, crayfish or seasoning cubes. Agree? **Answered (9 Dec): agreed for Phase 1.** The Goods Advisory shows the official Nigeria export links (Trade Portal, NAQS, Customs, NAFDAC, NEPC) and the Canada, UK and US import links, with no automatic check.

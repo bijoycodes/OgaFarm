@@ -1,6 +1,6 @@
 # OgaFarm → Figma
 
-Every screen of the OgaFarm **mobile app** and every page of the **admin web console**, in every demo state, in **day and night**, ready to drop into Figma.
+Every screen of the OgaFarm **mobile app** and every page of the **admin web console**, in every demo state, in **day and night**, ready to drop into Figma. Images are in English only; the language picker is shown as its own screen.
 
 ## What's in `output/`
 ```
@@ -12,7 +12,7 @@ output/
 ### `output/app/`: mobile app
 | File | What it is |
 |---|---|
-| `OgaFarm-app-01-sign-in-account.svg` | Board: welcome, sign up, confirm email, sign in, forgot password, account and settings, avatar menu, messages, notifications, legal, privacy, refunds, delete account, suspension appeal |
+| `OgaFarm-app-01-sign-in-account.svg` | Board: welcome, language picker, sign up, confirm email, sign in, forgot password, account and settings, avatar menu, messages, notifications, legal, privacy, refunds, delete account, suspension appeal |
 | `OgaFarm-app-02-buyer.svg` | Board: all buyer screens (browse, checkout, delivery, groups, rescue, buying requests, supplier quotes) |
 | `OgaFarm-app-03-farmer.svg` | Board: all farmer screens (incl. payouts, jobs, consultants, markets) |
 | `OgaFarm-app-04-transporter.svg` | Board: all transporter screens |

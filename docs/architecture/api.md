@@ -13,7 +13,7 @@ Part of the [architecture pack](overview.md). This is the planned endpoint list.
 | Active role | `X-Active-Role: farmer` header; the server checks the user holds it and that it is active (BR-ACC-04) |
 | Idempotency | `Idempotency-Key` header required on every POST that creates money movement (payments, orders, subscriptions, refunds, payouts) |
 | Pagination | Cursor: `?cursor=…&limit=20` (max 100), response `meta.next_cursor` |
-| Language | `Accept-Language: en` (English only at launch, D21) |
+| Language | `Accept-Language: en`, `fr`, `yo`, `ig`, `ha` or `zh`, from the user's `locale` (D57). Text not translated yet is returned in English |
 | Rate limits | 429 with `Retry-After`. Per IP and per account (BR-NOT-10) |
 
 **Errors**
