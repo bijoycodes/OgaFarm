@@ -162,7 +162,7 @@ Part of the [architecture pack](overview.md). This is the planned endpoint list.
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/delivery-requests` | Buyer asks for quotes: weight kg (required), packages, size for air cargo, contents, declared value, receiver email |
+| POST | `/delivery-requests` | Buyer asks for quotes: weight kg (required), packages, size for air cargo, contents, declared value, special instructions, receiver email |
 | GET | `/delivery-requests/{public_id}/bids` | Compare bids |
 | POST | `/delivery-bids/{id}/accept` | Accept → pay transport |
 | GET/PATCH | `/transporter/profile` · `/transporter/vehicles` | Onboarding, `kind` = driver or company (a company has no vehicles) |
@@ -210,7 +210,7 @@ Part of the [architecture pack](overview.md). This is the planned endpoint list.
 | Refunds | `GET /admin/refunds`, `POST /admin/refunds/{id}/decision` | finance |
 | Payouts | `POST /admin/payouts/{id}/hold`, `/release`, `/confirm-delivery` | finance |
 | Subscriptions | `GET /admin/subscriptions`, `POST /admin/subscriptions/{id}/adjust` (reason required) | finance |
-| Plan settings | `GET /admin/plan-settings`, `PUT /admin/plan-settings/{account_type}` (paid on/off, plans, prices with start date, trial) | super (finance read-only) |
+| Plan settings | `GET /admin/plan-settings`, `PUT /admin/plan-settings/{account_type}` (paid on/off, plans, prices with start date, trial days and plans) | super (finance read-only) |
 | Disputes | `GET /admin/disputes`, `POST /admin/disputes/{id}/decision` | support, finance |
 | Deliveries | `POST /admin/delivery-jobs/{id}/override` (code help), `POST /admin/delivery-requests/{id}/assign` (verified only) | support |
 | Privacy | deletion and privacy requests, legal holds | support, super |

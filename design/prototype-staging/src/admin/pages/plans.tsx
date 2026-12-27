@@ -30,7 +30,7 @@ export function PlanSettings() {
   const plan = (name: string, v: Partial<PlanSetup['plans'][number]>) => setF({ ...f, plans: f.plans.map(p => p.name === name ? { ...p, ...v } : p) });
   const sold = f.plans.filter(p => p.on);
   const trialPlans = sold.filter(p => f.trialOn.includes(p.name));
-  const problem = !f.paid ? '' : !sold.length ? 'Turn on at least one plan.' : sold.some(p => !p.price) ? 'Enter a price for every plan that is on.' : f.trial && (!f.months || !trialPlans.length) ? 'Choose the trial length and at least one plan for it.' : '';
+  const problem = !f.paid ? '' : !sold.length ? 'Turn on at least one plan.' : sold.some(p => !p.price) ? 'Enter a price for every plan that is on.' : f.trial && (!f.days || !trialPlans.length) ? 'Choose the trial length and at least one plan for it.' : '';
   const changes = f.plans.flatMap(p => { const o = saved.plans.find(x => x.name === p.name)!; return o.price !== p.price ? [`${p.name} ${naira(o.price)} → ${naira(p.price)}`] : []; });
 
   const save = () => confirm({
@@ -56,7 +56,7 @@ export function PlanSettings() {
       {f.paid && <Section title={`Free trial for ${type.toLowerCase()}s`}>
         <Switch label="Offer a free trial" sub="Once per account. A card is added at the start." on={f.trial} onChange={trial => setF({ ...f, trial })} />
         {f.trial && <>
-          <Field label="Free months"><input className="input num" type="number" min={1} max={12} value={f.months || ''} onChange={e => setF({ ...f, months: Math.min(12, Math.max(0, Math.floor(Number(e.target.value)))) })} /></Field>
+          <Field label="Free days" hint="1 to 365. Trials already started keep their end date."><input className="input num" type="number" min={1} max={365} value={f.days || ''} onChange={e => setF({ ...f, days: Math.min(365, Math.max(0, Math.floor(Number(e.target.value)))) })} /></Field>
           <div className="stack"><b className="small">Plans with the trial</b>
             {sold.map(p => <Check key={p.name} label={p.name} on={f.trialOn.includes(p.name)} onChange={on => setF({ ...f, trialOn: on ? [...f.trialOn, p.name] : f.trialOn.filter(n => n !== p.name) })} />)}</div>
           <p className="xs muted">The first payment is taken automatically when the trial ends. Users are reminded 7 days and 1 day before, and pay nothing if they cancel.</p>

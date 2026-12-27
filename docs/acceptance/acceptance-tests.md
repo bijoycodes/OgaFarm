@@ -33,7 +33,7 @@ Not in the client's list, but they guard the business rules most likely to cause
 | ID | Check | Rule | Increment |
 |---|---|---|---|
 | OGF-01 | A success screen without a verified webhook never activates a plan or confirms an order | BR-PAY-01, 02 | I1 |
-| OGF-02 | Free trial: card saved, nothing charged; first charge taken on the trial end date; cancelling before then charges nothing; a second trial on the same account is refused | BR-SUB-12 | I1 |
+| OGF-02 | Free trial: card saved, nothing charged; first charge taken on the trial end date (60 days by default, Monthly only); cancelling before then charges nothing; a second trial on the same account is refused | BR-SUB-12 | I1 |
 | OGF-03 | A new plan price applies to renewals only after 30 days' notice; a paid period never changes | BR-SUB-13 | I1 |
 | OGF-04 | Order cancelled within 30 minutes is refunded in full; after 30 minutes it becomes a request | BR-ORD-10 | I1 |
 | OGF-05 | Seller can't start preparing before payment is verified and the 30 minutes pass | BR-PAY-09 | I1 |

@@ -1,6 +1,6 @@
 {
   "app": "http://localhost:8090",
-  "captured": "2026-12-23T08:51:58.935Z",
+  "captured": "2026-12-27T04:39:04.635Z",
   "screens": [
     {
       "group": "Sign-in & account",
@@ -590,7 +590,7 @@
       "look": "Day",
       "file": "037-sign-in-account--help-and-faq--all-answers--day.png",
       "width": 390,
-      "height": 7412,
+      "height": 7452,
       "scale": 2,
       "serial": 37
     },
@@ -606,7 +606,7 @@
       "look": "Night",
       "file": "038-sign-in-account--help-and-faq--all-answers--night.png",
       "width": 390,
-      "height": 7412,
+      "height": 7452,
       "scale": 2,
       "serial": 38
     },
@@ -1678,7 +1678,7 @@
       "look": "Day",
       "file": "105-buyer--checkout-pickup-or-delivery--delivery--day.png",
       "width": 390,
-      "height": 2163,
+      "height": 2294,
       "scale": 2,
       "serial": 105
     },
@@ -1694,7 +1694,7 @@
       "look": "Night",
       "file": "106-buyer--checkout-pickup-or-delivery--delivery--night.png",
       "width": 390,
-      "height": 2163,
+      "height": 2294,
       "scale": 2,
       "serial": 106
     },
@@ -2894,7 +2894,7 @@
       "look": "Day",
       "file": "181-buyer--post-a-buying-request--air-cargo--day.png",
       "width": 390,
-      "height": 2246,
+      "height": 2377,
       "scale": 2,
       "serial": 181
     },
@@ -2910,7 +2910,7 @@
       "look": "Night",
       "file": "182-buyer--post-a-buying-request--air-cargo--night.png",
       "width": 390,
-      "height": 2246,
+      "height": 2377,
       "scale": 2,
       "serial": 182
     },
@@ -6702,7 +6702,7 @@
       "look": "Day",
       "file": "419-transporter--send-a-quote--default--day.png",
       "width": 390,
-      "height": 1290,
+      "height": 1319,
       "scale": 2,
       "serial": 419
     },
@@ -6718,7 +6718,7 @@
       "look": "Night",
       "file": "420-transporter--send-a-quote--default--night.png",
       "width": 390,
-      "height": 1290,
+      "height": 1319,
       "scale": 2,
       "serial": 420
     },
@@ -6766,7 +6766,7 @@
       "look": "Day",
       "file": "423-transporter--send-a-quote--company--day.png",
       "width": 390,
-      "height": 1209,
+      "height": 1238,
       "scale": 2,
       "serial": 423
     },
@@ -6782,7 +6782,7 @@
       "look": "Night",
       "file": "424-transporter--send-a-quote--company--night.png",
       "width": 390,
-      "height": 1209,
+      "height": 1238,
       "scale": 2,
       "serial": 424
     },
@@ -6798,7 +6798,7 @@
       "look": "Day",
       "file": "425-transporter--send-a-quote--sent--day.png",
       "width": 390,
-      "height": 1046,
+      "height": 1075,
       "scale": 2,
       "serial": 425
     },
@@ -6814,7 +6814,7 @@
       "look": "Night",
       "file": "426-transporter--send-a-quote--sent--night.png",
       "width": 390,
-      "height": 1046,
+      "height": 1075,
       "scale": 2,
       "serial": 426
     },

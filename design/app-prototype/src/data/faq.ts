@@ -39,7 +39,7 @@ export const FAQ: { title: string; items: Faq[] }[] = [
     { q: 'Why should a farmer pay for a plan?', a: 'A plan gives you a storefront, product listings, buyer requests and orders. We show exactly what each plan includes before you pay, so you can judge whether the buyers you can reach are worth it.' },
     { q: 'What does my plan cover?', a: 'Product listings, buyer opportunities, buying requests, business visibility, farm jobs and account tools.' },
     { q: 'Does my plan cover transport costs?', a: 'No. Transport is separate from your plan.' },
-    { q: 'Is there a free trial?', a: 'Yes, where it is offered. The Monthly plan starts with 3 free months, once per account. You add a card at the start and nothing is taken that day. The first payment is taken automatically when the trial ends. Cancel before that date and you pay nothing.' },
+    { q: 'Is there a free trial?', a: 'Yes, where it is offered. The Monthly plan starts with 60 free days, once per account. You add a card at the start and nothing is taken that day. The first payment is taken automatically when the trial ends. Cancel before that date and you pay nothing.' },
     { q: 'Will my plan renew automatically?', a: 'The Monthly plan renews every month until you turn off auto-renew. On longer plans, auto-renew is your choice. We remind you 7 days and 1 day before any payment.' },
     { q: 'What happens if the price of my plan changes?', a: 'The period you already paid for does not change. We tell you at least 30 days before a new price applies to your renewal.' },
     { q: 'Can I cancel my plan?', a: 'Yes. Cancel future renewals in your account. You keep access until the end of the period you paid for.' },

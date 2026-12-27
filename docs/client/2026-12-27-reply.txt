@@ -1,0 +1,44 @@
+Hi Uche,
+
+Here is our update after Tuesday's meeting and your messages. The design is updated.
+
+*1. Logistics companies (added)*
+
+Transporter sign-up now has two choices: *Individual driver* or *Company*. A company like Swift Express adds its company details, CAC certificate, email, logo and where it delivers (Nigeria, international or both). We do not ask a company for a vehicle or weight limit.
+
+*2. Delivery form (updated)*
+
+We checked the request format you sent. The customer can now add:
+- Receiver's email
+- What is in the parcel
+- Declared value
+- Special instructions
+
+Receiver's name, phone, address, weight and number of packages were already there. The sender is the farm, so the customer does not need to type those details.
+
+*3. How it works*
+
+The company gets the request in the app and by email, then sends a price. The customer accepts and pays in OgaFarm. The company delivers with its own system and sends the tracking by email. DHL's name is not shown anywhere in the app.
+
+*4. Free trial (updated)*
+
+- It is now *60 days*, on the Monthly plan only.
+- The card is added at sign-up and nothing is taken that day.
+- After 60 days, ₦5,000 plus the payment gateway fee is taken automatically every month, unless they cancel before then.
+- Half-yearly ₦25,000 and Annual ₦40,000 have no free trial.
+- You can change the prices and the number of free days from the admin panel, for each type of user.
+
+*5. Languages*
+
+To answer your question: right now the app is in English only. The other languages are not added yet.
+
+You mentioned Yoruba, Igbo, Hausa, Chinese and French. Is this the full list, or do you want to add or remove any? And do you need all of them at launch, or can some come later?
+
+Please send us the final list, and we will check the work and time needed.
+
+*What we need from you*
+
+1. The final list of languages.
+2. Please check the design in Figma and confirm it, so we can start the backend.
+
+Thank you!

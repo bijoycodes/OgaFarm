@@ -42,7 +42,7 @@ sequenceDiagram
   participant Q as Scheduler
   F->>C: choose Monthly (trial eligible)
   C->>API: GET /v1/billing/plans?account_type=farmer
-  API-->>C: plans, prices, trial: 3 months, first charge date and amount incl. fee
+  API-->>C: plans, prices, trial: 60 days, first charge date and amount incl. fee
   F->>C: agree to first payment date and amount
   C->>API: POST /v1/billing/subscriptions {plan, start_trial: true} + Idempotency-Key
   API->>DB: subscriptions (pending), payments (initiated, card verification only)

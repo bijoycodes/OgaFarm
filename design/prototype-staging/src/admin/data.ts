@@ -136,8 +136,8 @@ export const PLANS = [
   { name: 'Annual', length: '12 months', price: 40000, active: 44 }
 ];
 /** What admin controls per account type: is a plan needed, which plans, prices and the free trial. */
-export interface PlanSetup { paid: boolean; plans: { name: string; length: string; price: number; on: boolean }[]; trial: boolean; months: number; trialOn: string[] }
-const setup = (paid: boolean): PlanSetup => ({ paid, plans: PLANS.map(({ name, length, price }) => ({ name, length, price, on: true })), trial: paid, months: 3, trialOn: ['Monthly'] });
+export interface PlanSetup { paid: boolean; plans: { name: string; length: string; price: number; on: boolean }[]; trial: boolean; days: number; trialOn: string[] }
+const setup = (paid: boolean): PlanSetup => ({ paid, plans: PLANS.map(({ name, length, price }) => ({ name, length, price, on: true })), trial: paid, days: 60, trialOn: ['Monthly'] });
 export const PLAN_SETUP: Record<string, PlanSetup> = {
   'Farmer': setup(true), 'Farm supplier': setup(true), 'Farm owner': setup(true),
   'Business buyer': setup(false), 'Transporter': setup(false), 'Consultant': setup(false)
@@ -145,7 +145,7 @@ export const PLAN_SETUP: Record<string, PlanSetup> = {
 export const SUBS = [
   { who: 'Emeka Okafor', type: 'Farmer', plan: 'Annual', until: '23 Nov 2027', renew: 'Auto-renew on', status: 'Active' },
   { who: 'Grace Ufuoma', type: 'Farmer', plan: 'Half-yearly', until: 'Not started', renew: 'Manual', status: 'Payment pending' },
-  { who: 'Chika Nwosu', type: 'Farmer', plan: 'Monthly', until: '2 Mar 2027', renew: 'First payment 2 Mar 2027 · ₦5,175', status: 'Free trial' },
+  { who: 'Chika Nwosu', type: 'Farmer', plan: 'Monthly', until: '31 Jan 2027', renew: 'First payment 31 Jan 2027 · ₦5,175', status: 'Free trial' },
   { who: 'Ese Oghene', type: 'Farmer', plan: 'Monthly', until: '7 Dec 2026', renew: 'Reminder sent (7 days)', status: 'Expiring' },
   { who: 'Asaba Grain Hub', type: 'Farmer', plan: 'Annual', until: '2 Dec 2026', renew: 'Renewal failed · retry 5 Dec', status: 'Grace period' },
   { who: 'GreenGrow Agro Inputs', type: 'Supplier', plan: 'Supplier annual', until: '5 May 2027', renew: 'Auto-renew on', status: 'Active' },

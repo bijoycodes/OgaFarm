@@ -264,7 +264,7 @@ id                PK
 account_type      VARCHAR(32) UK  -- farmer | supplier | farm_owner | business_buyer | transporter | consultant
 paid_required     BOOLEAN         -- default true for farmer, supplier, farm_owner
 trial_enabled     BOOLEAN
-trial_months      TINYINT         -- default 3
+trial_days        SMALLINT        -- default 60 (1 to 365)
 grace_days        TINYINT         -- default 7 (D18)
 updated_by_admin_id FK admin_users
 updated_at
@@ -321,7 +321,7 @@ id             PK
 user_id        FK users UK
 subscription_id FK subscriptions
 started_at     TIMESTAMP
-ends_at        TIMESTAMP        -- calendar months
+ends_at        TIMESTAMP        -- started_at + plan_settings.trial_days, fixed at the start
 first_charge_kobo BIGINT        -- authorised amount incl. gateway fee
 authorised_at  TIMESTAMP        -- user agreed to date and amount
 outcome        VARCHAR(20) NULL -- converted | cancelled | charge_failed
@@ -885,6 +885,7 @@ packages         VARCHAR(60) NULL
 package_dims_cm  VARCHAR(40) NULL -- air cargo
 contents         VARCHAR(160) NULL
 declared_value_kobo BIGINT NULL
+instructions     VARCHAR(300) NULL
 receiver_email   VARCHAR(190) NULL -- shared only after a bid is accepted (BR-TRN-11)
 method           VARCHAR(20)      -- road | refrigerated | air_cargo
 needed_by        TIMESTAMP NULL

@@ -45,7 +45,7 @@ export default function Payment() {
             <Button title="Continue to verification" onPress={() => nav.replace('/farmer/verification', 'default')} style={{ alignSelf: 'stretch' }} />
           </>}
           {state === 'trial started' && <>
-            <T v="h2" center>Your {TRIAL.months} free months have started</T>
+            <T v="h2" center>Your {TRIAL.days} free days have started</T>
             <T v="small" muted center>Nothing was taken today. Next, verify your account so buyers can see your storefront.</T>
             <View style={{ alignSelf: 'stretch' }}><Kv rows={[['Plan', 'Monthly'], ['Paid today', naira(0)], ['Free until', TRIAL.firstCharge], ['First payment', `${naira(5000 + gatewayFee(5000))} on ${TRIAL.firstCharge}`], ['Card', 'Ending 4417']]} /></View>
             <T v="xs" muted center>We remind you 7 days and 1 day before. Cancel before {TRIAL.firstCharge} in Subscription and you pay nothing.</T>

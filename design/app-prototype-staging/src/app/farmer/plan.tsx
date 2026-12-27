@@ -32,7 +32,7 @@ export default function Plan() {
     <Screen footer={<>
       <Row between><View><T v="label">{plan.name} plan</T><T v="xs" muted>{trial ? `Then ${naira(total)} a month from ${TRIAL.firstCharge}` : `${plan.per} · ${plan.monthly}`}</T></View>
         <View style={{ alignItems: 'flex-end' }}><Text style={{ fontFamily: fonts.display, fontSize: size.xl, color: c.ink, fontVariant: ['tabular-nums'] }}>{naira(trial ? 0 : total)}</Text><T v="xs" muted>{trial ? 'Due today' : 'Incl. taxes and gateway fees'}</T></View></Row>
-      <Button title={trial ? `Start ${TRIAL.months} months free` : `Pay ${naira(total)}`} icon="lock" loading={paying} onPress={pay} />
+      <Button title={trial ? `Start ${TRIAL.days} days free` : `Pay ${naira(total)}`} icon="lock" loading={paying} onPress={pay} />
     </>}>
       <Stack.Screen options={{ title: '' }} />
       {first && <Rise><SetupSteps n={1} label="Plan" /></Rise>}
@@ -50,7 +50,7 @@ export default function Plan() {
                 style={{ padding: space[4], gap: 10, borderRadius: radius.lg, borderWidth: on ? 2 : 1, margin: on ? 0 : 1, borderColor: on ? c.primary : c.line, backgroundColor: on ? c.primarySoft : c.card }}>
                 <Row between style={{ alignItems: 'flex-start' }}>
                   <View style={{ flex: 1, gap: 4 }}>
-                    <Row gap={8} wrap><T v="h3">{p.name}</T>{p.popular && <Badge tone="gold" align="center">Most popular</Badge>}{p.key === 'a' && <Badge tone="ok" align="center">Lowest per month</Badge>}{hasTrial(p.key) && <Badge tone="ok" align="center">{`${TRIAL.months} months free`}</Badge>}</Row>
+                    <Row gap={8} wrap><T v="h3">{p.name}</T>{p.popular && <Badge tone="gold" align="center">Most popular</Badge>}{p.key === 'a' && <Badge tone="ok" align="center">Lowest per month</Badge>}{hasTrial(p.key) && <Badge tone="ok" align="center">{`${TRIAL.days} days free`}</Badge>}</Row>
                     <T v="xs" muted>{p.per} · {p.monthly}</T>
                   </View>
                   <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: on ? c.primary : c.lineStrong, alignItems: 'center', justifyContent: 'center' }}>
@@ -71,7 +71,7 @@ export default function Plan() {
         <Card tone="sunken">
           <T v="h3">{trial ? 'Before you start' : 'Before you pay'}</T>
           <Kv rows={trial
-            ? [['Free trial', `${TRIAL.months} months, until ${TRIAL.firstCharge}`], ['First payment', `${naira(total)} on ${TRIAL.firstCharge}`], ['After that', `${naira(total)} every month`], ['Taxes and gateway fees', 'Included in the total'], ['Currency', 'Nigerian naira (NGN)']]
+            ? [['Free trial', `${TRIAL.days} days, until ${TRIAL.firstCharge}`], ['First payment', `${naira(total)} on ${TRIAL.firstCharge}`], ['After that', `${naira(total)} every month`], ['Taxes and gateway fees', 'Included in the total'], ['Currency', 'Nigerian naira (NGN)']]
             : [[`${plan.name} plan · ${plan.per}`, naira(plan.price)], ['Taxes and gateway fees', 'Included in the total'], ['Currency', 'Nigerian naira (NGN)']]} />
           <Divider />
           <Row between><T v="label">Total today</T><T v="label">{naira(trial ? 0 : total)}</T></Row>

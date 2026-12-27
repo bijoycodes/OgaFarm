@@ -64,7 +64,7 @@ export default function Bid() {
       <Rise i={2}>
         <Card>
           <T v="h3">Cargo</T>
-          <Kv rows={[['Item', r.cargo], ['Weight', `${r.weight} · estimated by the buyer`], ['Declared value', naira(r.value)], ['Handling', heavy ? 'Dry, keep covered' : 'Perishable. Keep shaded, do not stack baskets']]} />
+          <Kv rows={[['Item', r.cargo], ['Weight', `${r.weight} · estimated by the buyer`], ['Declared value', naira(r.value)], ['Handling', heavy ? 'Dry, keep covered' : 'Perishable. Keep shaded, do not stack baskets'], ...(heavy ? [] : [['Instructions', 'Call before you arrive'] as [string, string]])]} />
         </Card>
       </Rise>
 

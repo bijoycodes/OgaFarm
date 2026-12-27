@@ -152,7 +152,7 @@ Each recommendation has the same layout:
 - **Trade-off:** some free accounts never pay. Drafts are private, so this costs nothing beyond storage.
 - **Your decision:** approve draft-before-pay, and decide whether to offer a pilot free period.
 - **Status (23 Nov 2026):** draft-before-pay adopted by the team (PRD D16). No pilot area (D19).
-- **Update (20 Dec 2026):** the client added a 3-month free trial on the Monthly plan (D52), with prices from ₦5,000 a month (D51).
+- **Update (20 Dec 2026):** the client added a free trial on the Monthly plan (D52; 60 days since 24 Dec 2026), with prices from ₦5,000 a month (D51).
 
 ### 10. Faster onboarding: sell once paid, with "Verified" added after review
 - **Today:** farmers cannot publish until manual verification is complete.

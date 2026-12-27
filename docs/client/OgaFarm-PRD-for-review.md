@@ -5,7 +5,7 @@
 | Product | OgaFarm, an agricultural marketplace for Nigeria |
 | Website | farmoga.com |
 | Prepared by | Forazi Tech |
-| Version | 1.2, 23 December 2026 (first version 23 November 2026) |
+| Version | 1.3, 27 December 2026 (first version 23 November 2026) |
 | Status | **Draft for your review** |
 
 **What we need from you:** please read this document and tell us if anything is wrong, missing or not what you want. You can reply with the section number and your comment (for example "5.3: farmers should also be able to…"). Once you confirm, this becomes the agreed plan we build from.
@@ -59,7 +59,7 @@ Please check these carefully. They shape how the whole system works.
 
 | # | Decision |
 |---|---|
-| 3.1 | **Plans and prices for paid users:** Monthly ₦5,000, Half-yearly ₦25,000, Annual ₦40,000 (introductory prices, your message of 16 Dec). The Monthly plan starts with a 3-month free trial. **Admin can change prices and the free trial for each account type** from the admin panel, with 30 days' notice to existing users |
+| 3.1 | **Plans and prices for paid users:** Monthly ₦5,000, Half-yearly ₦25,000, Annual ₦40,000 (introductory prices, your message of 16 Dec). The Monthly plan starts with a 60-day free trial. **Admin can change prices and the free trial for each account type** from the admin panel, with 30 days' notice to existing users |
 | 3.2 | **Farm Owner / Hiring Client** prices are separate from farmer prices and are **set by admin** |
 | 3.3 | **No commission** on sales. OgaFarm earns from subscriptions only |
 | 3.4 | **Free draft first:** farmers can sign up, build their storefront and add products **for free**. Paying a plan is what makes the storefront visible to buyers |
@@ -100,7 +100,7 @@ Please check these carefully. They shape how the whole system works.
 - **Automatic renewal:** offer it at launch, or manual renewal only? **Answered: automatic after the free trial and on the Monthly plan; the user chooses on longer plans.**
 - **Account types in the Terms:** add individual, group and diaspora buyers, Farm Owner, Job Seeker and Consultant?
 - **Policy details:** privacy, security and legal emails, registered address and effective dates. (Supplier and Farm Owner plans start with the Farmer prices; admin can change them.)
-- **Free trial setup:** we started with 3 months on the Monthly plan only, card added at the start, once per account. Is that right?
+- **Free trial setup:** how should it work? **Answered (24 Dec): 60 days, Monthly plan only, card collected at the start and charged automatically after the trial.**
 - **Transporter and cargo quotes:** please send the document on the transporter workflow and cargo quotes you mentioned in the 12 Dec meeting.
 - **Billing policy update:** the policy still has the old prices and no free trial. Can your legal team add the new prices, the free trial and the automatic first payment?
 - **Payment legal check:** who reviews the marketplace payment setup, and when?
@@ -162,8 +162,8 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 
 ### 5.4 Plans and payments (paid users)
 - Choose Monthly (₦5,000), Half-yearly (₦25,000) or Annual (₦40,000) and pay online.
-- **Free trial:** the Monthly plan starts with 3 months free. A card is added at the start, reminders come 7 days and 1 day before the trial ends, and the first payment is then taken automatically. Cancelling before the end costs nothing. One trial per account.
-- **Admin plan settings:** for each account type (Farmer, Supplier, Farm Owner), admin chooses whether a paid plan is needed, which plans are sold, their prices and the free trial. Supplier and Farm Owner start with the Farmer prices. Changes need no app update and give existing users 30 days' notice.
+- **Free trial:** the Monthly plan starts with 60 days free. The Half-yearly and Annual plans have no trial. A card is added at the start, reminders come 7 days and 1 day before the trial ends, and the first payment is then taken automatically. Cancelling before the end costs nothing. One trial per account.
+- **Admin plan settings:** for each account type (Farmer, Supplier, Farm Owner), admin chooses whether a paid plan is needed, which plans are sold, their prices and the free trial (length in days). Supplier and Farm Owner start with the Farmer prices. Changes need no app update and give existing users 30 days' notice.
 - The plan is activated only after the payment gateway confirms the payment.
 - Before paying, the user sees the price, currency, taxes, the gateway fee, the plan length, how renewal and cancelling work, and when refunds apply.
 - Reminders 7 days and 1 day before the plan ends, payment history and receipts.
@@ -198,7 +198,7 @@ We build OgaFarm **in small releases**, not all at once. After each release you 
 
 ### 5.8 Delivery and transporters (V2)
 - The buyer requests delivery quotes and enters the **estimated weight in kg** (and the number of packages if known; package size for air cargo). Verified transporters see the weight and send prices. The buyer picks one.
-- The delivery form also takes the **receiver's email, what is in the parcel and its declared value**. Transporters see the contents and value before they quote.
+- The delivery form also takes the **receiver's email, what is in the parcel, its declared value and special instructions**. Transporters see the contents, value and instructions before they quote.
 - **Logistics companies** quote beside individual drivers and are marked "Company". New requests reach them in the app and by email.
 - No direct connection to a logistics company's own system at launch. The company sends its own tracking.
 - The buyer sees the driver's name and phone after assignment.

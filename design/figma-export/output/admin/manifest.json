@@ -1,6 +1,6 @@
 {
   "app": "http://localhost:5174",
-  "captured": "2026-12-23T08:50:40.847Z",
+  "captured": "2026-12-27T04:36:55.944Z",
   "screens": [
     {
       "group": "Sign-in & access",
@@ -1902,7 +1902,7 @@
       "look": "Day",
       "file": "119-compliance--settings--plans-and-fees--day.png",
       "width": 1440,
-      "height": 1612,
+      "height": 1636,
       "scale": 2,
       "serial": 119
     },
@@ -1918,7 +1918,7 @@
       "look": "Night",
       "file": "120-compliance--settings--plans-and-fees--night.png",
       "width": 1440,
-      "height": 1612,
+      "height": 1636,
       "scale": 2,
       "serial": 120
     },

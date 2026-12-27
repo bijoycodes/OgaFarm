@@ -61,8 +61,8 @@ export const PLANS = [
   { key: 'h', name: 'Half-yearly', price: 25000, per: '6 months', monthly: 'about ₦4,167 / month', popular: true, features: ['Everything in Monthly', 'Weekly activity report', 'Sales history summary', 'Renewal reminders'] },
   { key: 'a', name: 'Annual', price: 40000, per: '12 months', monthly: 'about ₦3,333 / month', features: ['Everything in Half-yearly', 'Monthly summary report', 'Exportable records', 'One payment for the year'] }
 ];
-/** Free trial: one per account, on the plans admin chose. The first payment is taken when it ends. */
-export const TRIAL = { months: 3, plans: ['m'], started: '23 Nov 2026', firstCharge: '23 Feb 2027' };
+/** Free trial: 60 days on Monthly only (client, 24 Dec 2026). One per account, on the plans admin chose. The first payment is taken when it ends. */
+export const TRIAL = { days: 60, plans: ['m'], started: '23 Nov 2026', firstCharge: '22 Jan 2027' };
 
 export const naira = (n: number) => '₦' + n.toLocaleString('en-NG');
 export const initials = (name: string) => name.split(' ').map(w => w[0]).join('').slice(0, 2);

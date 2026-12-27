@@ -1,0 +1,17 @@
+Hi,
+
+Here is our update from yesterday's meeting.
+
+*1. Company option (added)*
+Transporter sign-up now has two choices: *Individual driver* or *Company*. A company like Swift Express adds its company details, CAC certificate, email and where it delivers. No vehicle or weight limit is asked.
+
+*2. Delivery form (updated)*
+We added the receiver's email, what is in the parcel, and the declared value. Weight in kg is already there.
+
+*3. How it works*
+The company gets the request in the app and by email, then sends a quote. The customer accepts and pays in OgaFarm. The company ships it with their own system and tracking. DHL's name is not shown anywhere in the app.
+
+*What we need from you*
+Please check the Buyer and Transporter pages in Figma and confirm the design, so we can start the backend.
+
+Thank you!
